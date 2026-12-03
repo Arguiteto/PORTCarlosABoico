@@ -4394,8 +4394,9 @@ body {
     /* Rodapé com a mesma margem lateral do resto do site */
     footer { padding-inline: var(--edge); }
     /* ── HALL DE PÔSTERES (substitui o carrossel de setas) ───────────── */
-    :root { --hp-bg: #f1eeea; --hp-ink: #1d1b22; --hp-mute: #6d6a73; }
-    @media (prefers-color-scheme: dark) { :root { --hp-bg: #15141b; --hp-ink: #a9a6b3; --hp-mute: #7d7a87; } }
+    :root { --hp-bg: #f4efe8; --hp-ink: #1d1b22; --hp-mute: #6d6a73; }   /* mesmo fundo do resto do site */
+    /* Selos/Referências fora do hall (continuam no código para as outras páginas) */
+    body:has(main.home-view:not(.is-hidden)) .mesa-selos { display: none !important; }
     html body.page-home, html body.page-home main.home-view { background: var(--hp-bg) !important; }
     .hall-posteres .carousel-shell[hidden] { display: none !important; }
     .home-header.site-header {
@@ -4487,7 +4488,7 @@ body {
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <filter id="hpPano" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="2" seed="7" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="1" seed="7" />
           <feDisplacementMap id="hpDesloc" in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
@@ -7467,7 +7468,7 @@ body {
       return b;
     });
 
-    let pos = 0, alvo = 0, vel = 0, ativo = -1;
+    let pos = 0, alvo = 0, vel = 0, mola = 0, ativo = -1;
     let arrastando = false, inicioX = 0, inicioPos = 0, moveu = false, alvoToque = null;
     let ultX = 0, ultT = 0, velToque = 0;
     let ultimaInteracao = 0, ultimoAuto = performance.now(), rodaAcum = 0, rodaTimer = null;
@@ -7505,9 +7506,9 @@ body {
     function desenhar() {
       const passo = larguraPasso();
       const v = calmo.matches ? 0 : vel;                       // pôsteres por quadro
-      const forca = Math.min(1, Math.abs(v) / 0.11);
+      const forca = Math.min(1, Math.abs(v) / 0.09);
       desloc.setAttribute('scale', (3 + forca * 43).toFixed(1));
-      const skew = Math.max(-9, Math.min(9, v * 70));
+      const skew = Math.max(-6, Math.min(6, v * 50));
       posters.forEach((b, i) => {
         let d = i - pos;
         d = d - N * Math.round(d / N);                          // laço infinito
@@ -7519,9 +7520,9 @@ body {
           return;
         }
         const ad = Math.min(1, Math.abs(d));
-        const sk = skew * (0.35 + 0.65 * ad);                   // ativo deforma menos
-        b.style.transform = 'perspective(1100px) translateX(' + (d * passo) + 'px) rotateY(' + (-d * 14) + 'deg) skewY(' + sk + 'deg) scale(' + (1 - 0.05 * ad) + ')';
-        b.firstChild.style.filter = forca > 0.04 ? 'url(#hpPano)' : 'none';   // no img: filtro no botão com 3D some no Chrome
+        const sk = skew * (0.5 + 0.5 * ad);                   // ativo deforma menos
+        b.style.transform = 'perspective(1100px) translateX(' + (d * passo) + 'px) rotateY(' + (-Math.max(-1, Math.min(1, d)) * 14 * forca) + 'deg) skewY(' + sk + 'deg) scale(' + (1 - 0.05 * ad) + ')';
+        b.firstChild.style.filter = forca > 0.08 && Math.abs(d) < 1.6 ? 'url(#hpPano)' : 'none';   // no img: filtro no botão com 3D some no Chrome
       });
       atualizarLegenda();
     }
@@ -7534,9 +7535,14 @@ body {
             alvo = Math.round(alvo) + 1; ultimoAuto = t;
           }
           const antes = pos;
-          pos += (alvo - pos) * (calmo.matches ? 1 : 0.12);
-          if (Math.abs(alvo - pos) < 0.0005) pos = alvo;
-          vel = vel * 0.6 + (pos - antes) * 0.4;
+          if (calmo.matches) { pos = alvo; mola = 0; }
+          else {
+            mola += (alvo - pos) * 0.022;   // rigidez
+            mola *= 0.80;                   // amortecimento (sem quique)
+            pos += mola;
+            if (Math.abs(alvo - pos) < 0.0005 && Math.abs(mola) < 0.0005) { pos = alvo; mola = 0; }
+          }
+          vel = vel * 0.82 + (pos - antes) * 0.18;
         } else {
           vel *= 0.85;
         }
@@ -7568,7 +7574,7 @@ body {
       const dt = Math.max(1, e.timeStamp - ultT);
       velToque = (e.clientX - ultX) / dt;                       // px/ms
       ultX = e.clientX; ultT = e.timeStamp;
-      vel = vel * 0.5 + (pos - antes) * 0.5;
+      vel = vel * 0.8 + (pos - antes) * 0.2;
       parado();
     });
     function soltar(e) {
@@ -7577,6 +7583,7 @@ body {
       if (moveu) {
         const lanc = -velToque * 180 / larguraPasso();          // arremesso
         alvo = Math.round(pos + Math.max(-1.5, Math.min(1.5, lanc)));
+        mola = (pos - inicioPos) ? Math.max(-0.08, Math.min(0.08, -velToque * 16 / larguraPasso())) : 0;
       } else if (e.type === 'pointerup' && alvoToque) {
         const i = +alvoToque.dataset.i;
         if (i === mod(Math.round(pos))) abrir(i);
