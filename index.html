@@ -4394,23 +4394,24 @@ body {
     :root { --hp-bg: #f4efe8; --hp-ink: #1d1b22; --hp-mute: #6d6a73; }   /* mesmo fundo do resto do site */
     /* Selos/Referências fora do hall (continuam no código para as outras páginas) */
     body:has(main.home-view:not(.is-hidden)) .mesa-selos { display: none !important; }
-    html body.page-home, html body.page-home main.home-view { background: var(--hp-bg) !important; }
+    html body.page-home:has(main.home-view:not(.is-hidden)), html body.page-home main.home-view { background: var(--hp-bg) !important; }
     .hall-posteres .carousel-shell[hidden] { display: none !important; }
-    .home-header.site-header {
+    body:has(main.home-view:not(.is-hidden)) .home-header.site-header {
       background: var(--hp-bg) !important; color: var(--hp-ink) !important;
       padding-top: env(safe-area-inset-top) !important; border: 0 !important; box-shadow: none !important;
     }
-    .home-header .harlequin-stripe,
-    .home-header .top-link:not([data-system-page="sobre"]) { display: none !important; }
-    .home-header .site-header-inner {
+    body:has(main.home-view:not(.is-hidden)) .home-header .harlequin-stripe,
+    body:has(main.home-view:not(.is-hidden)) .home-header .top-link[data-system-page="contato"] { display: none !important; }
+    body:has(main.home-view:not(.is-hidden)) .home-header .top-actions { display: flex !important; gap: 22px !important; }
+    body:has(main.home-view:not(.is-hidden)) .home-header .site-header-inner {
       display: flex !important; justify-content: space-between !important; align-items: center !important;
       padding: 14px max(18px, env(safe-area-inset-right)) 14px max(18px, env(safe-area-inset-left)) !important;
     }
-    .home-header .logo img { display: none !important; }
-    .home-header .site-header-inner { width: 100% !important; max-width: none !important; box-sizing: border-box !important; margin: 0 !important; }
-    .home-header .logo, .home-header .top-actions { white-space: nowrap !important; width: auto !important; flex: 0 0 auto !important; }
-    .home-header .logo::after { content: "Carlos A. Boico"; }
-    .home-header .logo, .home-header .top-link {
+    body:has(main.home-view:not(.is-hidden)) .home-header .logo img { display: none !important; }
+    body:has(main.home-view:not(.is-hidden)) .home-header .site-header-inner { width: 100% !important; max-width: none !important; box-sizing: border-box !important; margin: 0 !important; }
+    body:has(main.home-view:not(.is-hidden)) .home-header .logo, body:has(main.home-view:not(.is-hidden)) .home-header .top-actions { white-space: nowrap !important; width: auto !important; flex: 0 0 auto !important; }
+    body:has(main.home-view:not(.is-hidden)) .home-header .logo::after { content: "Carlos A. Boico"; }
+    body:has(main.home-view:not(.is-hidden)) .home-header .logo, body:has(main.home-view:not(.is-hidden)) .home-header .top-link {
       font: 500 11px/1 Helvetica, "Helvetica Neue", Arial, sans-serif !important;
       text-transform: uppercase !important; letter-spacing: .08em !important;
       color: var(--hp-ink) !important; background: none !important; border: 0 !important;
@@ -4437,12 +4438,37 @@ body {
       padding: 0; border: 0; background: #ddd8d1; overflow: hidden; cursor: inherit;
       transform-origin: 50% 50%; -webkit-tap-highlight-color: transparent;
     }
-    .hp-poster img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+    .hp-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%; pointer-events: none; -webkit-user-drag: none; }
     .hp-poster:focus-visible { outline: 3px solid var(--hp-ink); outline-offset: 4px; }
-    .hp-legenda { text-align: center; min-height: 52px; }
-    .hp-titulo { margin: 0; font-size: 15px; font-weight: 700; text-transform: lowercase; letter-spacing: -.01em; color: var(--hp-ink); }
-    .hp-traco { display: block; width: 34px; height: 8px; margin: 5px auto 4px; color: var(--hp-ink); }
-    .hp-sub { margin: 0; font-size: 11px; color: var(--hp-mute); }
+    /* Capas em vetor: animação ao passar o mouse (o SVG entra direto na página) */
+    .hp-poster svg.hp-svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .hp-svg .anim { transform-box: fill-box; }
+    @keyframes hpBalanca { 0%,100% { transform: rotate(calc(var(--g, 3deg) * -.4)) } 50% { transform: rotate(var(--g, 3deg)) } }
+    @keyframes hpFlutua  { 0%,100% { transform: translateY(0) } 50% { transform: translateY(var(--y, -12px)) } }
+    @keyframes hpPulsa   { 0%,100% { transform: scale(1) } 50% { transform: scale(var(--s, 1.15)) } }
+    @keyframes hpPula    { 0%,100% { transform: translateY(0) scale(1, 1) } 12% { transform: translateY(0) scale(1.08, .9) }
+                           40% { transform: translateY(var(--y, -16px)) scale(.94, 1.07) } 70% { transform: translateY(0) scale(1.06, .94) } 85% { transform: scale(.98, 1.02) } }
+    @keyframes hpVaiVem  { 0%,100% { transform: translateX(calc(var(--x, 20px) * -1)) } 50% { transform: translateX(var(--x, 20px)) } }
+    @keyframes hpImprime { 0% { transform: scaleY(.15) } 70%,100% { transform: scaleY(1) } }
+    @keyframes hpAbre    { 0%,100% { transform: translateX(0) } 40%,60% { transform: translateX(var(--x, 10px)) } }
+    @keyframes hpBrilho  { 0%,100% { filter: brightness(1) } 50% { filter: brightness(1.25) drop-shadow(0 0 10px rgba(255,220,120,.8)) } }
+    @keyframes hpEntra   { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .hp-poster:hover .anim, .hp-poster:focus-visible .anim {
+        animation: var(--a) var(--t, 1.6s) var(--e, cubic-bezier(.45, 0, .55, 1)) var(--d, 0s) infinite;
+      }
+      .hp-poster img { transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
+      .hp-poster:hover img { transform: scale(1.06) !important; }   /* fotos: zoom lento */
+    }
+    /* Inclinação ao passar o mouse, igual aos selos: brilho segue o cursor e a sombra vai para o lado oposto */
+    .hp-poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--brilho, 0);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.38), rgba(255,255,255,0) 55%);
+      mix-blend-mode: soft-light; transition: opacity .25s; }
+    .hp-poster { box-shadow: var(--sx, 0px) var(--sy, 0px) var(--sb, 0px) rgba(40, 30, 20, .22); }
+    .hp-legenda { text-align: center; min-height: 72px; padding-inline: 16px; }
+    .hp-titulo { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; color: var(--hp-ink); }
+    .hp-traco { display: block; width: 44px; height: 10px; margin: 6px auto 6px; color: var(--hp-ink); }
+    .hp-sub { margin: 0; font-size: clamp(13px, 1.2vw, 15px); letter-spacing: .02em; color: var(--hp-mute); }
 </style>
 </head>
 
@@ -4487,7 +4513,7 @@ body {
       </div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <filter id="hpPano" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="1" seed="7" />
+          <feTurbulence id="hpOnda" type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="1" seed="7" />
           <feDisplacementMap id="hpDesloc" in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
@@ -4547,7 +4573,7 @@ body {
       </ul>
     </article>
     <article>
-      <h3>Quarto Maria</h3>
+      <h3>Quarto Residencial</h3>
       <p>Reforma · Interiores e paisagismo · Quarto e jardim externo</p>
       <p>Reforma de um quarto de 9,50 m² com paisagismo no recuo externo. Dentro, cada parede tem um papel: a roxa recebe a bancada suspensa de maquiagem e estudo, os espelhos orgânicos e a arara aparente; a azul-marinho marca a cabeceira. A janela de madeira em arco enquadra o jardim criado junto ao muro, com deck em módulos sobre seixos claros e vasos de concreto em um banco contínuo.</p>
       <dl>
@@ -4559,15 +4585,15 @@ body {
         <dt>Programas</dt><dd>SketchUp e Enscape</dd>
       </dl>
       <ul>
-        <li><a href="assets/quarto-maria-paisagismo-externo-1.jpg">Vista ortogonal da fachada do Quarto Maria: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-1.jpg">Render do Quarto Maria: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-2.jpg">Render noturno do Quarto Maria: arandela acesa sobre a cabeceira azul-marinho, almofadas estampadas e a janela de madeira voltada para o jardim</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-3.jpg">Render noturno do Quarto Maria: arandela acesa na cabeceira azul-marinho, cama com almofadas azuis e brancas e a porta de madeira</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-4.jpg">Render noturno do Quarto Maria: bancada de maquiagem com espelhos orgânicos que refletem a cama, poltrona clara e baú</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-5.jpg">Render do Quarto Maria: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo</a></li>
-        <li><a href="assets/quarto-maria-paisagismo-externo-2.jpg">Vista ortogonal do jardim do Quarto Maria: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco</a></li>
-        <li><a href="assets/quarto-maria-paisagismo-externo-3.jpg">Vista ortogonal em perspectiva do Quarto Maria: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos</a></li>
-        <li><a href="assets/quarto-maria-vista-ortogonal-reforma.jpg">Vista ortogonal em corte do Quarto Maria: interior com janela em arco, pendente de rattan, cama, bancada e arara</a></li>
+        <li><a href="assets/quarto-maria-paisagismo-externo-1.jpg">Vista ortogonal da fachada do Quarto Residencial: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco</a></li>
+        <li><a href="assets/quarto-maria-vista-interna-1.jpg">Render do Quarto Residencial: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco</a></li>
+        <li><a href="assets/quarto-maria-vista-interna-2.jpg">Render noturno do Quarto Residencial: arandela acesa sobre a cabeceira azul-marinho, almofadas estampadas e a janela de madeira voltada para o jardim</a></li>
+        <li><a href="assets/quarto-maria-vista-interna-3.jpg">Render noturno do Quarto Residencial: arandela acesa na cabeceira azul-marinho, cama com almofadas azuis e brancas e a porta de madeira</a></li>
+        <li><a href="assets/quarto-maria-vista-interna-4.jpg">Render noturno do Quarto Residencial: bancada de maquiagem com espelhos orgânicos que refletem a cama, poltrona clara e baú</a></li>
+        <li><a href="assets/quarto-maria-vista-interna-5.jpg">Render do Quarto Residencial: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo</a></li>
+        <li><a href="assets/quarto-maria-paisagismo-externo-2.jpg">Vista ortogonal do jardim do Quarto Residencial: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco</a></li>
+        <li><a href="assets/quarto-maria-paisagismo-externo-3.jpg">Vista ortogonal em perspectiva do Quarto Residencial: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos</a></li>
+        <li><a href="assets/quarto-maria-vista-ortogonal-reforma.jpg">Vista ortogonal em corte do Quarto Residencial: interior com janela em arco, pendente de rattan, cama, bancada e arara</a></li>
       </ul>
     </article>
     <article>
@@ -4945,7 +4971,7 @@ body {
         // REVISTA do Salão Vitalina: seção abaixo das fotos, com as imagens em páginas de revista.
         // Os números em "foto" e "fotos" são a posição da imagem na lista "images" acima
         // (0 = Projeto final, 1 = 1º Render, 2 = Render Conceito, 3 = Angular, 4 = Planta baixa).
-        // Os tipos de página e o que cada um aceita estão explicados no bloco do Quarto Maria
+        // Os tipos de página e o que cada um aceita estão explicados no bloco do Quarto Residencial
         // e no README_EDICAO.md. Para tirar a revista deste projeto, apague o bloco inteiro.
         revista: {
           titulo: 'Salão Vitalina, página a página',
@@ -4981,10 +5007,10 @@ body {
           ]
         }
       },
-      // PROJETO 02 — Quarto Maria (reforma de quarto + paisagismo externo)
+      // PROJETO 02 — Quarto Residencial (reforma de quarto + paisagismo externo)
       {
         id: 'quarto-maria',
-        title: 'Quarto Maria',
+        title: 'Quarto Residencial',
         apelido: 'quarto',
         meta: 'Reforma · Interiores e paisagismo',
         category: 'Quarto e jardim externo',
@@ -5011,30 +5037,30 @@ body {
         // "foco" (opcional) diz qual ponto da foto fica à mostra quando ela é cortada na revista.
         images: [
           /* 0 */ { title: 'Vista Ortogonal da reforma Paisagismo externo', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-1.jpg',
-            alt: 'Vista ortogonal da fachada do Quarto Maria: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco' },
+            alt: 'Vista ortogonal da fachada do Quarto Residencial: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco' },
           /* 1 */ { title: 'Vista interna 1', type: 'Render', src: 'assets/quarto-maria-vista-interna-1.jpg',
-            alt: 'Render do Quarto Maria: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco' },
+            alt: 'Render do Quarto Residencial: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco' },
           /* 2 */ { title: 'Vista interna 2', type: 'Render', src: 'assets/quarto-maria-vista-interna-2.jpg', foco: '74% 50%',
-            alt: 'Render noturno do Quarto Maria: arandela acesa sobre a cabeceira azul-marinho, almofadas estampadas e a janela de madeira voltada para o jardim' },
+            alt: 'Render noturno do Quarto Residencial: arandela acesa sobre a cabeceira azul-marinho, almofadas estampadas e a janela de madeira voltada para o jardim' },
           /* 3 */ { title: 'Vista interna 3', type: 'Render', src: 'assets/quarto-maria-vista-interna-3.jpg', foco: '0% 50%',   // encostada à esquerda: a arandela da cabeceira aparece
-            alt: 'Render noturno do Quarto Maria: arandela acesa na cabeceira azul-marinho, cama com almofadas azuis e brancas e a porta de madeira' },
+            alt: 'Render noturno do Quarto Residencial: arandela acesa na cabeceira azul-marinho, cama com almofadas azuis e brancas e a porta de madeira' },
           /* 4 */ { title: 'Vista interna 4', type: 'Render', src: 'assets/quarto-maria-vista-interna-4.jpg', foco: '62% 50%',
-            alt: 'Render noturno do Quarto Maria: bancada de maquiagem com espelhos orgânicos que refletem a cama, poltrona clara e baú' },
+            alt: 'Render noturno do Quarto Residencial: bancada de maquiagem com espelhos orgânicos que refletem a cama, poltrona clara e baú' },
           /* 5 */ { title: 'Vista interna 5', type: 'Render', src: 'assets/quarto-maria-vista-interna-5.jpg', foco: '56% 50%',
-            alt: 'Render do Quarto Maria: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo' },
+            alt: 'Render do Quarto Residencial: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo' },
           /* 6 */ { title: 'Vista Ortogonal da reforma Paisagismo externo 2', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-2.jpg',
-            alt: 'Vista ortogonal do jardim do Quarto Maria: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco' },
+            alt: 'Vista ortogonal do jardim do Quarto Residencial: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco' },
           /* 7 */ { title: 'Vista Ortogonal da reforma Paisagismo externo 3', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-3.jpg',
-            alt: 'Vista ortogonal em perspectiva do Quarto Maria: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos' },
+            alt: 'Vista ortogonal em perspectiva do Quarto Residencial: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos' },
           /* 8 */ { title: 'Vista Ortogonal da Reforma', type: 'Render', src: 'assets/quarto-maria-vista-ortogonal-reforma.jpg',
-            alt: 'Vista ortogonal em corte do Quarto Maria: interior com janela em arco, pendente de rattan, cama, bancada e arara' }
+            alt: 'Vista ortogonal em corte do Quarto Residencial: interior com janela em arco, pendente de rattan, cama, bancada e arara' }
         ],
         // DESENHOS: a planta baixa e as vistas ortogonais abrem inteiras, sem corte, no painel
         // "Desenhos". O painel mostra estes quatro e, em seguida, todas as outras fotos do projeto.
         // "bg" é a cor de fundo da prancha: preenche as sobras em volta do desenho.
         drawings: [
           { title: 'Planta baixa', src: 'assets/quarto-maria-planta-baixa.jpg', bg: '#082F4E',
-            alt: 'Planta baixa do Quarto Maria, em escala 1:25, com os pontos de elétrica: quarto de 3,40 × 2,80 m, porta de 0,80 m, janela de 1,50 m, cama de casal e bancadas junto às paredes' },
+            alt: 'Planta baixa do Quarto Residencial, em escala 1:25, com os pontos de elétrica: quarto de 3,40 × 2,80 m, porta de 0,80 m, janela de 1,50 m, cama de casal e bancadas junto às paredes' },
           { title: 'Vista Ortogonal da reforma Paisagismo externo', src: 'assets/quarto-maria-paisagismo-externo-1.jpg', bg: '#F4F7FE' },
           { title: 'Vista Ortogonal da reforma Paisagismo externo 3', src: 'assets/quarto-maria-paisagismo-externo-3.jpg', bg: '#F4F7FE' },
           { title: 'Vista Ortogonal da Reforma', src: 'assets/quarto-maria-vista-ortogonal-reforma.jpg', bg: '#F4F7FE' }
@@ -5054,7 +5080,7 @@ body {
         // Página que aponta para foto que não existe é pulada. Projeto com "andamento: true" não mostra a revista.
         // Para tirar a revista deste projeto, apague o bloco "revista" inteiro.
         revista: {
-          titulo: 'Quarto Maria, página a página',
+          titulo: 'Quarto Residencial, página a página',
           edicao: 'Nº 02 · 2026',
           // SELOS nas laterais da revista (só no computador): imagem + título.
           selos: [
@@ -5130,7 +5156,7 @@ body {
         //      com menos de 3 fotos nas páginas, a revista não aparece;
         //   3. na página de texto, sem a linha "texto" entra a descrição do projeto. Para
         //      escrever outro: texto: ['Primeiro parágrafo.', 'Segundo parágrafo.'].
-        // Os tipos de página estão explicados no projeto "Quarto Maria" e no README_EDICAO.md.
+        // Os tipos de página estão explicados no projeto "Quarto Residencial" e no README_EDICAO.md.
         revista: {
           titulo: 'Reforma Unifamiliar, página a página',
           edicao: 'Nº 03 · 2026',
@@ -7467,7 +7493,84 @@ body {
       return b;
     });
 
-    let pos = 0, alvo = 0, vel = 0, mola = 0, ativo = -1;
+
+    /* Capas SVG: troca o <img> pelo SVG na página e marca as partes que se mexem no hover */
+    /* [seletor, animação, origem do giro, variáveis]. Origem em px = coordenada do desenho (600 × 980). */
+    const ANIMA = {
+      'capa-interiores.svg': [
+        ['circle[fill="#FFC53D"]', 'hpFlutua', 'center', '--y:-18px;--t:3s'],
+        ['circle[fill="#FFC53D"]', 'hpBrilho', 'center', '--t:3s', true],
+        ['g[stroke="#1F8A55"]', 'hpBalanca', '48px 648px', '--g:7deg;--t:2.2s'],
+        ['g[fill="#2FB872"]', 'hpBalanca', '48px 648px', '--g:7deg;--t:2.2s'],
+        ['ellipse[fill="#FF9A4A"], ellipse[fill="#FF7A1A"], rect[fill="#FF7A1A"]', 'hpPula', '330px 764px', '--y:-14px;--t:1.4s;--d:0s'],
+        ['rect[fill="#2F55D4"]', 'hpPulsa', 'center bottom', '--s:1.03;--t:2.2s'],
+        ['polygon[fill="#FFD84D"]', 'hpBrilho', 'center', '--t:3s;--d:.4s'],
+      ],
+      'capa-moveis-planejados.svg': [
+        ['path[fill="#FF7A1A"]', 'hpPula', 'center bottom', '--t:1.5s'],
+        ['polygon[fill="#FFD84D"], polygon[fill="#E0B92E"]', 'hpPula', '200px 330px', '--t:1.5s;--d:.12s'],
+        ['circle[fill="#F59AB5"]', 'hpPula', 'center bottom', '--t:1.5s;--d:.24s'],
+        ['rect[x="92"][y="400"], rect[x="100"][y="408"]', 'hpPula', '110px 436px', '--t:1.5s;--d:.36s'],
+        ['path[fill="#F2E4C6"]', 'hpPula', 'center bottom', '--t:1.5s;--d:.48s'],
+        ['ellipse[fill="#2FB872"]', 'hpPula', 'center bottom', '--t:1.5s;--d:.6s'],
+        ['rect[x="456"][y="440"], polygon[points="464,470 476,470 470,482"]', 'hpVaiVem', 'center', '--x:22px;--t:1.2s'],
+        ['path[fill="#FF9A4A"]', 'hpImprime', 'center bottom', '--t:2.4s;--e:linear'],
+        ['circle[fill="#FFD84D"]', 'hpBrilho', 'center', '--t:1.2s'],
+        ['g[fill="#D9A36A"] rect', 'hpAbre', 'center', '--x:8px;--t:2.4s'],
+        ['g[fill="#161214"] rect[height="5"]', 'hpAbre', 'center', '--x:8px;--t:2.4s'],
+      ],
+      'capa-paisagismo.svg': [
+        ['g[fill="#2F4A2E"]', 'hpBalanca', '90px 420px', '--g:2.5deg;--t:3.2s'],
+        ['g[fill="#3F6340"]', 'hpBalanca', '90px 420px', '--g:3.5deg;--t:3.2s;--d:.15s'],
+        ['g[fill="#F2C14E"] circle', 'hpPula', 'center bottom', '--y:-8px;--t:1.6s'],
+        ['g[fill="#E8674F"] circle', 'hpPula', 'center bottom', '--y:-8px;--t:1.6s'],
+        ['g[stroke="#2F4A2E"] path', 'hpBalanca', 'center bottom', '--g:5deg;--t:1.8s'],
+        ['ellipse[rx="13"]', 'hpPulsa', 'center', '--s:1.3;--t:1.8s'],
+        ['circle[r="6"][fill="#E8674F"]', 'hpPulsa', 'center', '--s:1.5;--t:1.8s'],
+        ['rect[x="116"][y="372"], text[x="151"]', 'hpBalanca', '151px 372px', '--g:6deg;--t:1.6s'],
+      ],
+      'capa-reforma-unifamiliar.svg': [
+        ['g[clip-path] line', 'hpBalanca', '120px 760px', '--g:6deg;--t:2.6s;--d:0s'],
+        ['g[clip-path] circle', 'hpPulsa', 'center', '--s:1.2;--t:2.6s'],
+        ['circle[cx="300"][cy="540"], line[x1="270"][y1="540"]', 'hpGira', '300px 540px', '--t:4s;--e:linear'],
+        ['rect[width="12"][height="206"]', 'hpPulsa', 'center', '--s:1.25;--t:1.4s'],
+        ['rect[fill="#F2E4C6"][x="408"]', 'hpBrilho', 'center', '--t:2.8s'],
+      ],
+    };
+    posters.forEach((b, i) => {
+      const src = projects[i].src || '';
+      const nome = src.split('/').pop();
+      if (!/\.svg$/i.test(src)) return;
+      fetch(src).then((r) => r.ok ? r.text() : Promise.reject()).then((txt) => {
+        const pref = 'hp' + i + '-';   // ids únicos (várias capas usam "grao")
+        txt = txt.replace(/id="([^"]+)"/g, 'id="' + pref + '$1"').replace(/url\(#([^)]+)\)/g, 'url(#' + pref + '$1)');
+        const tmp = document.createElement('div');
+        tmp.innerHTML = txt;
+        const svg = tmp.querySelector('svg');
+        if (!svg) return;
+        svg.classList.add('hp-svg');
+        svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.removeAttribute('width'); svg.removeAttribute('height');
+        (ANIMA[nome] || []).forEach(([sel, anim, origem, vars, extra]) => {
+          svg.querySelectorAll(sel).forEach((el, k) => {
+            if (extra) {   // segunda animação no mesmo elemento: embrulha num <g>
+              const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+              el.parentNode.insertBefore(g, el); g.appendChild(el); el = g;
+            }
+            el.classList.add('anim');
+            const px = /px/.test(origem);   // origem em coordenada do desenho
+            el.style.cssText += ';--a:' + anim + ';transform-box:' + (px ? 'view-box' : 'fill-box') + ';transform-origin:' + origem + ';' + vars +
+              (k && !/--d/.test(vars) ? ';--d:' + (k * 0.12).toFixed(2) + 's' : '');
+          });
+        });
+        b.replaceChild(svg, b.firstChild);
+      }).catch(() => {});   // sem rede/arquivo: fica a imagem normal
+    });
+
+    let pos = 0, alvo = 0, vel = 0, mola = 0, ativo = -1, tecido = 0, balanco = 0, inclina = 0;
+    const tilt = projects.map(() => ({ rx: 0, ry: 0, s: 0, arx: 0, ary: 0, as: 0 }));   // inclinação ao passar o mouse
+    const onda = document.getElementById('hpOnda');
     let arrastando = false, inicioX = 0, inicioPos = 0, moveu = false, alvoToque = null;
     let ultX = 0, ultT = 0, velToque = 0;
     let ultimaInteracao = 0, ultimoAuto = performance.now(), rodaAcum = 0, rodaTimer = null;
@@ -7479,14 +7582,14 @@ body {
     const LETRAS = 'abcdefghijklmnopqrstuvwxyz';
     let embaralhoId = 0;
     function embaralhar(texto) {
-      const id = ++embaralhoId, alvoTxt = texto.toLowerCase(), t0 = performance.now();
+      const id = ++embaralhoId, alvoTxt = texto, t0 = performance.now();
       if (calmo.matches) { tituloEl.textContent = alvoTxt; return; }
       (function passo(t) {
         if (id !== embaralhoId) return;
         const k = Math.min(1, (t - t0) / 500);
         const fixas = Math.floor(alvoTxt.length * k);
         tituloEl.textContent = [...alvoTxt].map((c, i) =>
-          i < fixas || c === ' ' ? c : LETRAS[Math.random() * 26 | 0]).join('');
+          i < fixas || c === ' ' ? c : (c === c.toUpperCase() ? LETRAS[Math.random() * 26 | 0].toUpperCase() : LETRAS[Math.random() * 26 | 0])).join('');
         if (k < 1) requestAnimationFrame(passo);
       })(t0);
     }
@@ -7505,9 +7608,17 @@ body {
     function desenhar() {
       const passo = larguraPasso();
       const v = calmo.matches ? 0 : vel;                       // pôsteres por quadro
-      const forca = Math.min(1, Math.abs(v) / 0.09);
-      desloc.setAttribute('scale', (3 + forca * 43).toFixed(1));
-      const skew = Math.max(-6, Math.min(6, v * 50));
+      /* Tecido: sobe rápido com a velocidade e assenta devagar depois que o card para */
+      const alvoTecido = Math.min(1, Math.abs(v) / 0.07);
+      tecido += (alvoTecido - tecido) * (alvoTecido > tecido ? 0.35 : 0.06);
+      const forca = tecido;
+      /* Balanço: mola própria que segue a velocidade e oscila um pouco ao parar (como pano pendurado) */
+      balanco += (v * 55 - inclina) * 0.18; balanco *= 0.78; inclina += balanco;
+      const skew = Math.max(-7, Math.min(7, inclina));
+      /* Onda que corre pelo pano enquanto ele se mexe */
+      const tt = performance.now() / 1000;
+      onda.setAttribute('baseFrequency', (0.009 + 0.003 * Math.sin(tt * 2.1)).toFixed(4) + ' ' + (0.026 + 0.008 * Math.sin(tt * 3.3 + 1)).toFixed(4));
+      desloc.setAttribute('scale', (2 + forca * 30).toFixed(1));
       posters.forEach((b, i) => {
         let d = i - pos;
         d = d - N * Math.round(d / N);                          // laço infinito
@@ -7519,9 +7630,24 @@ body {
           return;
         }
         const ad = Math.min(1, Math.abs(d));
-        const sk = skew * (0.5 + 0.5 * ad);                   // ativo deforma menos
-        b.style.transform = 'perspective(1100px) translateX(' + (d * passo) + 'px) rotateY(' + (-Math.max(-1, Math.min(1, d)) * 14 * forca) + 'deg) skewY(' + sk + 'deg) scale(' + (1 - 0.05 * ad * forca) + ')';
-        b.firstChild.style.filter = forca > 0.08 && Math.abs(d) < 1.6 ? 'url(#hpPano)' : 'none';   // no img: filtro no botão com 3D some no Chrome
+        const x = d * passo;
+        const img = b.firstChild;
+        {
+          /* Pano leve: ondulação só durante o movimento, sem giro */
+          const tl = tilt[i];
+          tl.rx += (tl.arx - tl.rx) * 0.12; tl.ry += (tl.ary - tl.ry) * 0.12; tl.s += (tl.as - tl.s) * 0.12;
+          const temTilt = Math.abs(tl.rx) + Math.abs(tl.ry) + tl.s > 0.02;
+          b.style.transform = 'translateX(' + x + 'px)' +
+            (temTilt ? ' perspective(900px) rotateX(' + tl.rx.toFixed(2) + 'deg) rotateY(' + tl.ry.toFixed(2) + 'deg) scale(' + (1 + 0.03 * tl.s).toFixed(3) + ')' : '') +
+            ' skewY(' + (skew * (0.55 + 0.45 * ad)).toFixed(2) + 'deg) scaleY(' + (1 - 0.025 * forca).toFixed(3) + ')';
+          b.style.setProperty('--brilho', tl.s.toFixed(2));
+          b.style.setProperty('--sx', (-tl.ry * 0.8).toFixed(1) + 'px');
+          b.style.setProperty('--sy', (tl.rx * 0.8 + 14 * tl.s).toFixed(1) + 'px');
+          b.style.setProperty('--sb', (30 * tl.s).toFixed(1) + 'px');
+          b.style.opacity = 1;
+          img.style.transform = '';
+          img.style.filter = forca > 0.03 && Math.abs(d) < 1.6 ? 'url(#hpPano)' : 'none';
+        }
       });
       atualizarLegenda();
     }
@@ -7530,7 +7656,7 @@ body {
       const visivel = !homeEl.classList.contains('is-hidden') && !document.hidden;
       if (visivel) {
         if (!arrastando) {
-          if (!calmo.matches && t - ultimaInteracao > 2000 && t - ultimoAuto > 3000) {
+          if (!calmo.matches && !palco.matches(':hover') && t - ultimaInteracao > 2000 && t - ultimoAuto > 3000) {
             alvo = Math.round(alvo) + 1; ultimoAuto = t;
           }
           const antes = pos;
@@ -7594,6 +7720,21 @@ body {
     palco.addEventListener('pointerup', soltar);
     palco.addEventListener('pointercancel', soltar);
     palco.addEventListener('lostpointercapture', soltar);
+
+    /* Mouse em cima do card: inclina para o cursor (como os selos) */
+    palco.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || calmo.matches) return;
+      tilt.forEach((t) => { t.arx = t.ary = t.as = 0; });
+      if (arrastando && moveu) return;
+      const b = e.target.closest('.hp-poster'); if (!b) return;
+      const r = b.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      const t = tilt[+b.dataset.i];
+      t.ary = (x - .5) * 16; t.arx = (.5 - y) * 16; t.as = 1;
+      b.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      b.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    palco.addEventListener('pointerleave', () => tilt.forEach((t) => { t.arx = t.ary = t.as = 0; }));
 
     /* Clique só pelo teclado (Enter/Espaço); toque e mouse já tratados acima */
     palco.addEventListener('click', (e) => {
