@@ -7646,6 +7646,7 @@ body {
           const tl = tilt[i];
           tl.rx += (tl.arx - tl.rx) * 0.12; tl.ry += (tl.ary - tl.ry) * 0.12; tl.s += (tl.as - tl.s) * 0.12;
           const temTilt = Math.abs(tl.rx) + Math.abs(tl.ry) + tl.s > 0.02;
+          if (leve) { b.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; return; }   // celular: deslize seco, sem deformação
           b.style.transform = 'translateX(' + x + 'px)' +
             (temTilt ? ' perspective(900px) rotateX(' + tl.rx.toFixed(2) + 'deg) rotateY(' + tl.ry.toFixed(2) + 'deg) scale(' + (1 + 0.03 * tl.s).toFixed(3) + ')' : '') +
             ' skewY(' + (skew * (0.55 + 0.45 * ad)).toFixed(2) + 'deg) scaleY(' + (1 - 0.025 * forca).toFixed(3) + ')';
