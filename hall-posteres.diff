@@ -1,8 +1,8 @@
 diff --git a/index.html b/index.html
-index 94f2d19..4f1b54c 100644
+index 94f2d19..5d32818 100644
 --- a/index.html
 +++ b/index.html
-@@ -1,7380 +1,7777 @@
+@@ -1,7380 +1,7792 @@
 -<!doctype html>
 -<!--
 -  PORTFÓLIO CARLOS A. BOICO — SISTEMA ORGANIZADO
@@ -11191,6 +11191,9 @@ index 94f2d19..4f1b54c 100644
 +      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.38), rgba(255,255,255,0) 55%);
 +      mix-blend-mode: soft-light; transition: opacity .25s; }
 +    .hp-poster { box-shadow: var(--sx, 0px) var(--sy, 0px) var(--sb, 0px) rgba(40, 30, 20, .22); }
++    /* Versão leve (toque): camada própria na placa de vídeo, sem brilho/sombra */
++    .hp-leve .hp-poster { will-change: transform; box-shadow: none; }
++    .hp-leve .hp-poster::after { display: none; }
 +    .hp-legenda { text-align: center; min-height: 72px; padding-inline: 16px; }
 +    .hp-titulo { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; color: var(--hp-ink); }
 +    .hp-traco { display: block; width: 44px; height: 10px; margin: 6px auto 6px; color: var(--hp-ink); }
@@ -14854,6 +14857,9 @@ index 94f2d19..4f1b54c 100644
 +    const desloc = document.getElementById('hpDesloc');
 +    const homeEl = document.getElementById('inicio');
 +    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
++    /* Celular/toque: versão leve (sem filtro de pano, que redesenha a imagem a cada quadro) */
++    const leve = window.matchMedia('(hover: none), (pointer: coarse)').matches;
++    if (leve) palco.classList.add('hp-leve');
 +    const N = projects.length, GAP = 16, LIMIAR = 4;
 +    const mod = (n) => ((n % N) + N) % N;
 +
@@ -14941,6 +14947,7 @@ index 94f2d19..4f1b54c 100644
 +      }).catch(() => {});   // sem rede/arquivo: fica a imagem normal
 +    });
 +
++    let jaParado = false;
 +    let pos = 0, alvo = 0, vel = 0, mola = 0, ativo = -1, tecido = 0, balanco = 0, inclina = 0;
 +    const tilt = projects.map(() => ({ rx: 0, ry: 0, s: 0, arx: 0, ary: 0, as: 0 }));   // inclinação ao passar o mouse
 +    const onda = document.getElementById('hpOnda');
@@ -14948,7 +14955,9 @@ index 94f2d19..4f1b54c 100644
 +    let ultX = 0, ultT = 0, velToque = 0;
 +    let ultimaInteracao = 0, ultimoAuto = performance.now(), rodaAcum = 0, rodaTimer = null;
 +
-+    const larguraPasso = () => posters[0].offsetWidth + GAP;
++    let passoCache = 0;   // medir a largura a cada quadro força o navegador a recalcular a página
++    const larguraPasso = () => passoCache || (passoCache = posters[0].offsetWidth + GAP);
++    window.addEventListener('resize', () => { passoCache = 0; });
 +    const parado = () => { ultimaInteracao = performance.now(); };
 +
 +    /* Título que embaralha e resolve em ~0,5 s */
@@ -14990,8 +14999,8 @@ index 94f2d19..4f1b54c 100644
 +      const skew = Math.max(-7, Math.min(7, inclina));
 +      /* Onda que corre pelo pano enquanto ele se mexe */
 +      const tt = performance.now() / 1000;
-+      onda.setAttribute('baseFrequency', (0.009 + 0.003 * Math.sin(tt * 2.1)).toFixed(4) + ' ' + (0.026 + 0.008 * Math.sin(tt * 3.3 + 1)).toFixed(4));
-+      desloc.setAttribute('scale', (2 + forca * 30).toFixed(1));
++      if (!leve) onda.setAttribute('baseFrequency', (0.009 + 0.003 * Math.sin(tt * 2.1)).toFixed(4) + ' ' + (0.026 + 0.008 * Math.sin(tt * 3.3 + 1)).toFixed(4));
++      if (!leve) desloc.setAttribute('scale', (2 + forca * 30).toFixed(1));
 +      posters.forEach((b, i) => {
 +        let d = i - pos;
 +        d = d - N * Math.round(d / N);                          // laço infinito
@@ -15013,13 +15022,17 @@ index 94f2d19..4f1b54c 100644
 +          b.style.transform = 'translateX(' + x + 'px)' +
 +            (temTilt ? ' perspective(900px) rotateX(' + tl.rx.toFixed(2) + 'deg) rotateY(' + tl.ry.toFixed(2) + 'deg) scale(' + (1 + 0.03 * tl.s).toFixed(3) + ')' : '') +
 +            ' skewY(' + (skew * (0.55 + 0.45 * ad)).toFixed(2) + 'deg) scaleY(' + (1 - 0.025 * forca).toFixed(3) + ')';
-+          b.style.setProperty('--brilho', tl.s.toFixed(2));
-+          b.style.setProperty('--sx', (-tl.ry * 0.8).toFixed(1) + 'px');
-+          b.style.setProperty('--sy', (tl.rx * 0.8 + 14 * tl.s).toFixed(1) + 'px');
-+          b.style.setProperty('--sb', (30 * tl.s).toFixed(1) + 'px');
++          if (temTilt || b._tilt) {   // só mexe na sombra/brilho quando há inclinação
++            b._tilt = temTilt;
++            b.style.setProperty('--brilho', tl.s.toFixed(2));
++            b.style.setProperty('--sx', (-tl.ry * 0.8).toFixed(1) + 'px');
++            b.style.setProperty('--sy', (tl.rx * 0.8 + 14 * tl.s).toFixed(1) + 'px');
++            b.style.setProperty('--sb', (30 * tl.s).toFixed(1) + 'px');
++          }
 +          b.style.opacity = 1;
 +          img.style.transform = '';
-+          img.style.filter = forca > 0.03 && Math.abs(d) < 1.6 ? 'url(#hpPano)' : 'none';
++          const f = !leve && forca > 0.03 && Math.abs(d) < 1.6 ? 'url(#hpPano)' : 'none';
++          if (img._f !== f) { img.style.filter = f; img._f = f; }
 +        }
 +      });
 +      atualizarLegenda();
@@ -15044,7 +15057,9 @@ index 94f2d19..4f1b54c 100644
 +        } else {
 +          vel *= 0.85;
 +        }
-+        desenhar();
++        const quieto = !arrastando && pos === alvo && tecido < 0.002 && Math.abs(inclina) < 0.01 && !tilt.some((k) => k.as || Math.abs(k.rx) + Math.abs(k.ry) + k.s > 0.02);
++        if (!quieto || !jaParado) desenhar();
++        jaParado = quieto;
 +      } else {
 +        ultimoAuto = t;
 +      }
