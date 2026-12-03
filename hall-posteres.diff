@@ -1,8 +1,8 @@
 diff --git a/index.html b/index.html
-index 94f2d19..afdb085 100644
+index 94f2d19..30095e5 100644
 --- a/index.html
 +++ b/index.html
-@@ -1,7380 +1,7793 @@
+@@ -1,7380 +1,7791 @@
 -<!doctype html>
 -<!--
 -  PORTFÓLIO CARLOS A. BOICO — SISTEMA ORGANIZADO
@@ -11195,8 +11195,7 @@ index 94f2d19..afdb085 100644
 +    .hp-leve .hp-poster { will-change: transform; box-shadow: none; }
 +    .hp-leve .hp-poster::after { display: none; }
 +    .hp-legenda { text-align: center; min-height: 72px; padding-inline: 16px; }
-+    .hp-titulo { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; color: var(--hp-ink); }
-+    .hp-traco { display: block; width: 44px; height: 10px; margin: 6px auto 6px; color: var(--hp-ink); }
++    .hp-titulo { margin: 0 0 6px; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; color: var(--hp-ink); }
 +    .hp-sub { margin: 0; font-size: clamp(13px, 1.2vw, 15px); letter-spacing: .02em; color: var(--hp-mute); }
 +</style>
 +</head>
@@ -11237,7 +11236,6 @@ index 94f2d19..afdb085 100644
 +      </div>
 +      <div class="hp-legenda" aria-live="polite">
 +        <p class="hp-titulo" id="hpTitulo"></p>
-+        <svg class="hp-traco" viewBox="0 0 34 8" aria-hidden="true"><path d="M2 5 Q 9 1 17 4 T 32 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
 +        <p class="hp-sub" id="hpSub"></p>
 +      </div>
 +      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
