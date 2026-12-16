@@ -54,6 +54,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <!-- Fonte da linha de etapas (Jost). Sem internet, o site usa Futura ou Helvetica. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap" />
 
   <style>
     /*
@@ -2699,6 +2703,84 @@
       font-size: 12px;
     }
 
+    /* ── 07E. ETAPAS DO PROJETO (linha do tempo com ramificações) ──
+       Nos projetos em andamento com o bloco "etapas", ocupa a página no lugar da capa e do cartão.
+       No computador a linha fica deitada; no celular, em pé. Desenho: bloco 12E. */
+    .etapas {
+      --futura: Jost, Futura, "Century Gothic", Helvetica, Arial, sans-serif;
+      width: min(100%, 1588px);
+      margin-inline: auto;
+      min-height: calc(100vh - 92px);
+      min-height: calc(100svh - 92px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(14px, 3vh, 48px) var(--edge);
+      font-family: var(--futura);
+      overflow: hidden;
+    }
+    .etapas[hidden] { display: none; }
+    .project-view.so-etapas .project-stage { display: none !important; }
+    .etapas-descricao { margin: 0 0 18px; color: var(--muted); font: 15px/1.7 Arial, Helvetica, sans-serif; }
+    .etapas-prazo {
+      margin: 0 -.2em 0 0; text-align: center; text-transform: uppercase;
+      font-weight: 700; line-height: 1; letter-spacing: .2em;
+      font-size: clamp(34px, 7vw, 104px);
+    }
+    .etapas-prazo.longo { font-size: clamp(26px, 4.2vw, 64px); line-height: 1.15; text-wrap: balance; }
+    .etapas-nome {
+      margin: 0 -.42em 0 0; text-align: center; text-transform: uppercase;
+      font-weight: 700; line-height: 1.35; letter-spacing: .42em;
+      font-size: clamp(17px, 2.3vw, 32px);
+    }
+    .etapas-resumo { margin: 10px 0 0; text-align: center; font-size: 17px; line-height: 1.5; color: var(--muted); }
+    .etapas-linha { position: relative; height: 430px; margin: 8px 0 12px; }
+    .etapas-linha svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .etapas-linha ol { list-style: none; margin: 0; padding: 0; }
+    .etapas-linha li { position: absolute; text-align: center; transform: translateX(-50%); }
+    .etapas-linha li.acima { transform: translate(-50%, -100%); }
+    .etapas-linha li.recuado { transform: translate(-100%, -100%); text-align: right; }
+    .etapas-quando { display: block; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--muted); }
+    .etapas-titulo { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+    .etapas-linha li.agora .etapas-quando { color: var(--purple); }
+    .etapas-traco { fill: none; stroke-linecap: round; }
+    .etapas-pulso { display: none; fill: none; stroke-width: 5; stroke-linecap: round; }
+    .etapas-antigo { font: 500 14px var(--futura); fill: var(--muted); }
+    .etapas-halo { transform-box: fill-box; transform-origin: center; }
+    @media (max-width: 899px) {
+      .etapas { justify-content: flex-start; min-height: 0; padding-block: 30px 36px; }
+      .etapas-linha { height: auto; margin: 34px 0 20px; }
+      .etapas-linha li, .etapas-linha li.acima, .etapas-linha li.recuado {
+        position: relative; transform: none; text-align: left;
+        left: auto !important; top: auto !important; width: auto !important;
+        padding: 0 0 30px 104px; min-height: 80px;
+      }
+      .etapas-titulo { font-size: 19px; }
+      .etapas-linha ol.no-comeco { padding-top: 64px; }   /* espaço para o pulso chegar na primeira etapa */
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .etapas.espera .etapas-linha { visibility: hidden; }
+      .etapas.riscando .etapas-traco { stroke-dasharray: 1; animation: etapasRiscar var(--dur) var(--ini) cubic-bezier(.4,0,.3,1) both; }
+      .etapas.riscando .etapas-ponto,
+      .etapas.riscando .etapas-antigo,
+      .etapas.riscando li { animation: etapasSurgir .45s var(--ini) ease-out both; }
+      .etapas-halo { animation: etapasPulsar var(--ciclo) var(--toque) ease-out infinite; }
+      /* Pulso que corre do começo até a etapa de agora. Velocidade: "const velocidade", no bloco 12E. */
+      .etapas-pulso {
+        display: inline;
+        stroke-dasharray: var(--rastro) var(--vao);
+        animation: etapasCorrer var(--ciclo) 2.4s linear infinite both, etapasSurgir .1s 2.4s both;
+      }
+      @keyframes etapasCorrer {
+        from { stroke-dashoffset: var(--rastro); }
+        to { stroke-dashoffset: var(--chegada); }
+      }
+      @keyframes etapasRiscar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes etapasSurgir { from { opacity: 0; } }
+      /* A bolinha reage quando o pulso chega nela */
+      @keyframes etapasPulsar { 0%, 100% { transform: none; opacity: 1; } 30% { transform: scale(1.5); opacity: .8; } }
+    }
+
     /* ── 08. RESPONSIVO ─────────────────────────────────── */
     @media (max-width: 980px) {
       .hero,
@@ -4735,6 +4817,16 @@ body {
       </div>
     </div>
 
+    <!-- ── ETAPAS DO PROJETO ────────────────────────────── -->
+    <!-- Linha do tempo com ramificações. Nos projetos em andamento com o bloco "etapas"
+         em const projects, ocupa a página no lugar da capa e do cartão. O desenho é montado pelo JavaScript (bloco 12E). -->
+    <section class="etapas" id="etapas" aria-labelledby="etapasPrazo" hidden>
+      <h2 class="etapas-prazo" id="etapasPrazo"></h2>
+      <div class="etapas-linha" id="etapasLinha"></div>
+      <p class="etapas-nome" id="etapasNome"></p>
+      <p class="etapas-resumo" id="etapasResumo"></p>
+    </section>
+
     <!-- ── REVISTA DO PROJETO ───────────────────────────── -->
     <!-- Fica abaixo das fotos e só aparece nos projetos que têm o bloco "revista" em
          const projects. As páginas são montadas pelo JavaScript (bloco 12D). -->
@@ -5142,6 +5234,24 @@ body {
           'Status': 'Em andamento',
           'Ano': '2026'
         },
+        // ETAPAS — linha do tempo com ramificações (passo a passo no README_EDICAO.md).
+        // Etapa terminou? Troque feito: false por feito: true. A bolinha acesa anda sozinha.
+        etapas: {
+          prazo: '8 meses',
+          meses: 8,
+          aviso: 'Aguardando definição do cliente',
+          lista: [
+            { nome: 'Implantação', mes: 1, feito: true },
+            { nome: 'Levantamento', mes: 1, feito: true },
+            { nome: 'Idealização', mes: 2, feito: true },
+            { nome: 'Plano de compra e etapas', mes: 3, feito: true },
+            { nome: 'Alteração do projeto antigo para o novo', mes: 4, feito: true, encerra: 'Projeto antigo' },
+            { nome: 'Confirmação do projeto', mes: 5, feito: true },
+            { nome: '3D', mes: 6, feito: false },
+            { nome: 'Detalhamento técnico dos espaços internos e revestimentos', mes: 7, feito: false, ramo: 'cima' },
+            { nome: 'Paisagismo da área gourmet', mes: 8, feito: false, ramo: 'baixo' }
+          ]
+        },
         images: [
           { title: 'Capa ilustrada', type: 'Ilustração', src: 'assets/capa-reforma-unifamiliar.svg', capa: true, bg: '#D6A44E',
             alt: 'Capa ilustrada do projeto Reforma Unifamiliar: fachada de casa com porta em arco, janela redonda e painel de ripas' }
@@ -5240,6 +5350,15 @@ body {
           'Status': 'Em andamento',
           'Ano': '2026'
         },
+        // ETAPAS — linha do tempo com ramificações (passo a passo no README_EDICAO.md).
+        etapas: {
+          prazo: 'Aguardando alteração do cliente',
+          lista: [
+            { nome: 'Escolher se vai ter mais material', posicao: .24, feito: false, situacao: 'aguardando' },
+            { nome: 'Com mais material', posicao: .66, feito: false, ramo: 'cima', situacao: 'caminho possível' },
+            { nome: 'Sem mais material', posicao: .66, feito: false, ramo: 'baixo', situacao: 'caminho possível' }
+          ]
+        },
         images: [
           { title: 'Capa ilustrada', type: 'Ilustração', src: 'assets/capa-paisagismo.svg', capa: true, bg: '#A9C08F',
             alt: 'Capa ilustrada do projeto Paisagismo Residencial: árvore existente, canteiro com flores e treliça com trepadeira' }
@@ -5279,6 +5398,16 @@ body {
           'Escopo': 'Projeto e construção do mobiliário',
           'Status': 'Em andamento',
           'Ano': '2026'
+        },
+        // ETAPAS — linha do tempo com ramificações (passo a passo no README_EDICAO.md).
+        etapas: {
+          prazo: 'Março 2027',
+          aviso: 'Aguardando definição do cliente',
+          lista: [
+            { nome: 'Quantitativo dos materiais', posicao: .2, feito: false, situacao: 'aguardando' },
+            { nome: 'Produção dos móveis', posicao: .52, feito: false },
+            { nome: 'Conclusão', posicao: .84, feito: false, situacao: 'março de 2027' }
+          ]
         },
         images: [
           { title: 'Capa ilustrada', type: 'Ilustração', src: 'assets/capa-moveis-planejados.svg', capa: true, bg: '#3D4F9E',
@@ -5470,6 +5599,8 @@ body {
 
     const projectActions = projectPage.querySelector('.project-actions');
     const revistaButton = document.getElementById('revistaButton');
+    const etapasSecao = document.getElementById('etapas');
+    const etapasLinha = document.getElementById('etapasLinha');
     const revistaSecao = document.getElementById('revista');
     const revistaTitulo = document.getElementById('revistaTitulo');
     const revistaLivro = document.getElementById('revistaLivro');
@@ -5950,6 +6081,9 @@ body {
 
       // A revista só aparece nos projetos que têm o bloco revista.
       montarRevista();
+
+      // Projeto em andamento com o bloco etapas abre direto na linha do tempo.
+      montarEtapas();
 
       // O painel mostra os desenhos e, em seguida, as fotos do projeto,
       // para dar a opcao de escolher qualquer imagem por miniatura.
@@ -7349,6 +7483,195 @@ body {
     }).observe(projectPage, { attributes: true, attributeFilter: ['class'] });
 
     // Revista do projeto: botão do topo, setas, clique, arraste da folha e teclado.
+    // ── 12E. ETAPAS DO PROJETO ────────────────────────────
+    // Desenha a linha do tempo com ramificações a partir do bloco "etapas" do projeto.
+    // A bolinha acesa vai sozinha para a primeira etapa que ainda não está pronta.
+    let etapasTamanho = '';
+
+    function montarEtapas() {
+      const dados = currentProject.etapas;
+      // Só em projeto em andamento: ao apagar a linha "andamento", a página volta a mostrar as fotos.
+      const tem = Boolean(currentProject.andamento && dados && Array.isArray(dados.lista) && dados.lista.length);
+      etapasSecao.hidden = !tem;
+      projectPage.classList.toggle('so-etapas', tem);
+      etapasLinha.innerHTML = '';
+      etapasTamanho = '';
+      if (!tem) return;
+
+      // A descrição, que ficava no cartão ao lado da capa, vai para o painel Infos
+      terrainList.insertAdjacentHTML('afterbegin', `<p class="etapas-descricao">${escTexto(currentProject.description)}</p>`);
+
+      const lista = dados.lista;
+      const prontas = lista.filter((e) => e.feito).length;
+      const faltam = lista.length - prontas;
+      const agora = lista.findIndex((e) => !e.feito);
+      document.getElementById('etapasPrazo').textContent = dados.prazo;
+      document.getElementById('etapasPrazo').classList.toggle('longo', dados.prazo.length > 14);   // frase comprida: letra menor
+      document.getElementById('etapasNome').textContent = currentProject.title;
+      document.getElementById('etapasResumo').innerHTML = [
+        prontas ? `${prontas} ${prontas === 1 ? 'etapa pronta' : 'etapas prontas'}${faltam ? `, ${faltam === 1 ? 'falta 1' : `faltam ${faltam}`}` : ''}` : '',
+        faltam ? (dados.aviso || '') : ''
+      ].filter(Boolean).map(escTexto).join('<br>');
+
+      // Textos alternam em cima e embaixo da linha; depois de um caminho encerrado
+      // (que desce), ficam em cima. Nos ramos, ficam do lado de fora.
+      let vez = 0;
+      const lados = lista.map((e) => {
+        if (e.ramo) return e.ramo === 'cima' ? 'acima' : 'abaixo';
+        if (e.encerra) vez = -1;
+        if (vez < 0 || !dados.meses) return 'acima';
+        return vez++ % 2 ? 'abaixo' : 'acima';
+      });
+      etapasLinha.innerHTML = `<svg aria-hidden="true"></svg><ol${agora === 0 ? ' class="no-comeco"' : ''}>${lista.map((e, i) => `
+        <li class="${lados[i]}${i === agora ? ' agora' : ''}">
+          <span class="etapas-quando">${escTexto([e.mes ? `Mês ${e.mes}` : '', e.feito ? 'pronto' : (e.situacao || 'falta')].filter(Boolean).join(', ').replace(/^./, (l) => l.toUpperCase()))}</span>
+          <span class="etapas-titulo">${escTexto(e.nome)}</span>
+        </li>`).join('')}</ol>`;
+
+      etapasSecao.classList.remove('riscando');
+      etapasSecao.classList.toggle('espera', 'IntersectionObserver' in window);
+    }
+
+    function desenharEtapas() {
+      const dados = currentProject.etapas;
+      const svg = etapasLinha.querySelector('svg');
+      const L = etapasLinha.clientWidth;
+      const A = etapasLinha.clientHeight;
+      if (etapasSecao.hidden || !svg || !L || etapasTamanho === `${L}x${A}`) return;
+      etapasTamanho = `${L}x${A}`;
+      etapasSecao.classList.remove('riscando');      // redesenho não recomeça a animação
+
+      const lista = dados.lista;
+      const itens = [...etapasLinha.querySelectorAll('li')];
+      const emPe = window.matchMedia('(max-width: 899px)').matches;
+      const fim = emPe ? A : L;                      // comprimento da linha principal
+      const eixo = emPe ? 46 : 225;                  // posição da linha principal
+      const salto = emPe ? 30 : 84;                  // distância dos ramos
+      const passo = L / (dados.meses || 6);
+      const agora = lista.findIndex((e) => !e.feito);
+      const tinta = '#171217', cinza = '#6e6372', roxo = '#6d28d9', fundo = '#f4efe8';
+      // t = ao longo do tempo, d = desvio da linha principal
+      const P = (t, d) => (emPe ? `${eixo - d},${t}` : `${t},${eixo + d}`);
+      const desvio = (ramo) => (ramo === 'cima' ? -salto : salto);
+
+      const t = lista.map((e, i) => {
+        if (emPe) return itens[i].offsetTop + 11;
+        if (!e.mes) return L * e.posicao;
+        const mesmoMes = lista.filter((x) => x.mes === e.mes);
+        return passo * (e.mes - 1 + (mesmoMes.indexOf(e) + .5) / mesmoMes.length);
+      });
+      const tAgora = agora < 0 ? fim : t[agora];
+      const quando = (x) => (x / fim * 2.2).toFixed(2);
+      let defs = '', tracos = '', pontos = '', n = 0;
+
+      const risco = (d, cor, largura, de, ate) => {
+        tracos += `<path class="etapas-traco" pathLength="1" d="${d}" stroke="${cor}" stroke-width="${largura}" style="--ini:${quando(de)}s;--dur:${Math.max(.3, (ate - de) / fim * 2.2).toFixed(2)}s"/>`;
+      };
+      const some = (cor, de, ate) => {               // traço que vai sumindo no final
+        const id = `etapasSome${n++}`;
+        const [x1, y1] = P(de, 0).split(','), [x2, y2] = P(ate, 0).split(',');
+        defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${cor}"/><stop offset=".6" stop-color="${cor}"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></linearGradient>`;
+        return `url(#${id})`;
+      };
+      const curva = (de, compr, d, ate) =>
+        `M${P(de, 0)} C${P(de + compr * .55, 0)} ${P(de + compr * .45, d)} ${P(de + compr, d)} L${P(ate, d)}`;
+
+      // Linha principal: cheia até a etapa de agora, fina no que falta
+      let tronco = agora;                            // etapa de agora num ramo: a linha cheia para de onde ele sai
+      while (tronco >= 0 && lista[tronco].ramo) tronco--;
+      const tCheia = agora < 0 ? fim : (tronco < 0 ? 0 : t[tronco]);
+      risco(`M${P(0, 0)} L${P(tCheia, 0)}`, tinta, 3, 0, tCheia);
+      // Escolha entre caminhos: a linha principal acaba ali, para não parecer mais uma opção
+      const soRamos = !dados.meses && lista.slice(agora + 1).length > 0 && lista.slice(agora + 1).every((e) => e.ramo);
+      if (agora >= 0 && !soRamos) risco(`M${P(tCheia, 0)} L${P(fim, 0)}`, some(tinta, tCheia, fim), 1.5, tCheia, fim);
+
+      // Pulso: sai do começo e para na bolinha da etapa de agora. Só passa dela quando a
+      // etapa fica pronta (feito: true). Com tudo pronto, corre até o final e pelos ramos.
+      const tudoPronto = agora < 0;
+      const naLinha = tudoPronto || !lista[agora].ramo;
+      const caminhos = naLinha ? [[`M${P(0, 0)} L${P(tAgora, 0)}`, tAgora]] : [];
+
+      const semRamos = !lista.some((e) => e.ramo || e.encerra);
+      lista.forEach((e, i) => {
+        if (e.encerra) {
+          const ate = emPe ? t[i] + 92 : t[i] + passo * 1.5;
+          risco(curva(t[i], emPe ? 46 : passo * .5, salto, ate), some(cinza, t[i], ate), 1.5, t[i], ate);
+          if (!emPe) tracos += `<text class="etapas-antigo" x="${t[i] + passo * .5}" y="${eixo + salto + 22}" style="--ini:${quando(ate)}s">${escTexto(e.encerra)}</text>`;
+        }
+        if (e.ramo) {                                // sai da última etapa da linha principal
+          let o = i - 1;
+          while (o >= 0 && lista[o].ramo) o--;
+          const de = o < 0 ? 0 : t[o];
+          const compr = Math.min(emPe ? 56 : passo * .6, t[i] - de);
+          const ate = Math.min(fim, t[i] + (emPe ? 60 : passo));
+          risco(curva(de, compr, desvio(e.ramo), ate), some(tinta, de, ate), e.feito ? 3 : 1.5, de, ate);
+          const alvo = tudoPronto ? ate : t[i];
+          if (tudoPronto || i === agora) caminhos.push([curva(de, compr, desvio(e.ramo), alvo).replace('M', `M${P(0, 0)} L`), alvo]);
+        }
+        if (semRamos && i < lista.length - 1) {      // galhos soltos, só desenho
+          const de = t[i] + (t[i + 1] - t[i]) * .3, ate = de + (emPe ? 44 : passo * .9);
+          const d = (i % 2 ? -1 : 1) * salto * .6;
+          risco(curva(de, (ate - de) * .6, d, ate), some(cinza, de, ate), 1.5, de, ate);
+        }
+      });
+
+      lista.forEach((e, i) => {
+        const [x, y] = P(t[i], e.ramo ? desvio(e.ramo) : 0).split(',');
+        const c = `cx="${x}" cy="${y}"`, ini = `style="--ini:${quando(t[i])}s"`;
+        pontos += i === agora
+          ? `<g class="etapas-ponto" ${ini}><circle class="etapas-halo" ${c} r="20" fill="${roxo}" fill-opacity=".16"/><circle ${c} r="15" fill="${fundo}" stroke="${roxo}" stroke-width="1.5"/><circle ${c} r="10" fill="${roxo}"/></g>`
+          : `<circle class="etapas-ponto" ${c} r="${e.feito ? 6 : 7}" fill="${e.feito ? tinta : fundo}" stroke="${tinta}" stroke-width="${e.feito ? 0 : 2}" ${ini}/>`;
+        const li = itens[i], folga = i === agora ? 28 : 18;
+        li.style.setProperty('--ini', `${quando(t[i])}s`);
+        if (!emPe) {
+          const largura = dados.meses && !e.ramo ? passo - 14 : passo * 1.5;
+          li.style.width = `${largura}px`;
+          // Etapa de onde sai um ramo para cima: o texto termina na bolinha, para o ramo não cortar
+          const abreRamo = !e.ramo && lista[i + 1] && lista[i + 1].ramo === 'cima';
+          li.classList.toggle('recuado', Boolean(abreRamo));
+          li.style.left = `${abreRamo ? t[i] + 14 : Math.min(t[i], L - largura / 2)}px`;
+          li.style.top = `${Number(y) + (lados(li) ? -folga : folga)}px`;
+        }
+      });
+      function lados(li) { return li.classList.contains('acima'); }
+
+      const pulsos = caminhos.map(([d, ate], i) => {
+        if (!tudoPronto) return `<path class="etapas-pulso" d="${d}" stroke="${roxo}"/>`;
+        const [x, y] = P(ate, 0).split(',');
+        const [x0, y0] = P(0, 0).split(',');
+        defs += `<linearGradient id="etapasPulso${i}" gradientUnits="userSpaceOnUse" x1="${x0}" y1="${y0}" x2="${x}" y2="${y}"><stop offset=".86" stop-color="${roxo}"/><stop offset="1" stop-color="${roxo}" stop-opacity="0"/></linearGradient>`;
+        return `<path class="etapas-pulso" d="${d}" stroke="url(#etapasPulso${i})"/>`;
+      }).join('');
+      const rastro = emPe ? 70 : 120;                // comprimento do pulso
+      const percurso = tAgora + (naLinha && !tudoPronto ? 0 : salto);
+      // Velocidade do pulso, em pixels por segundo (celular e computador)
+      const velocidade = emPe ? 420 : 680;
+      // Um pulso sai quando o outro chega. Em linha curta, sai um por segundo, para não piscar demais.
+      const intervalo = Math.max(percurso, velocidade);
+      const ciclo = intervalo / velocidade;
+      svg.style.setProperty('--rastro', `${rastro}px`);
+      svg.style.setProperty('--vao', `${intervalo - rastro}px`);
+      svg.style.setProperty('--chegada', `${rastro - intervalo}px`);
+      svg.style.setProperty('--ciclo', `${ciclo.toFixed(3)}s`);
+      svg.style.setProperty('--toque', `${(2.4 + percurso / velocidade).toFixed(3)}s`);   // quando o pulso encosta na bolinha
+
+      svg.innerHTML = `<defs>${defs}</defs>${tracos}${pulsos}${pontos}`;
+    }
+
+    // Redesenha quando o espaço muda (girar o celular, fonte carregada, página aberta)
+    if ('ResizeObserver' in window) new ResizeObserver(desenharEtapas).observe(etapasLinha);
+    window.addEventListener('resize', desenharEtapas);
+
+    // Começa a riscar a linha quando ela entra na tela
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entradas) => {
+        if (!entradas.some((e) => e.isIntersecting) || !etapasSecao.classList.contains('espera')) return;
+        desenharEtapas();
+        etapasSecao.classList.remove('espera');
+        etapasSecao.classList.add('riscando');
+      }, { rootMargin: '0px 0px -20% 0px' }).observe(etapasLinha);
+    }
+
     revistaButton.addEventListener('click', () => {
       closeAllPanels();
       // Leva até a revista. No computador, se o título e o caderno não cabem juntos na tela,

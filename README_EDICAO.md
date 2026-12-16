@@ -132,6 +132,20 @@ Eles controlam o funcionamento do carrossel, das páginas internas, dos botões 
   - `capa-paisagismo.svg`
   - `capa-moveis-planejados.svg`
 
+## Etapas do projeto (linha do tempo com ramificações)
+
+Projeto com `andamento: true` e o bloco `etapas` abre direto na linha do tempo, no lugar da capa com fitas e do cartão de texto. A descrição fica no botão "Infos". Hoje: Reforma Unifamiliar, Móveis Planejados e Paisagismo Residencial. Sem o bloco, a página continua com a capa e o cartão. Quando a linha `andamento: true` sair, a página volta a mostrar as fotos.
+
+- **Etapa terminou:** troque `feito: false` por `feito: true`. A bolinha roxa anda sozinha para a próxima.
+- `prazo`: o texto grande ("8 meses", "Março 2027").
+- `aviso`: a frase embaixo do nome do projeto. Apague a linha para tirar.
+- `meses` e `mes`: total de meses e o mês de cada etapa. Projeto sem meses usa `posicao`, de 0 (começo da linha) a 1 (fim).
+- `ramo: 'cima'` ou `ramo: 'baixo'`: a etapa sai da linha principal.
+- `encerra: 'Projeto antigo'`: desenha o caminho que ficou para trás naquela etapa.
+- `situacao`: troca a palavra "pronto" ou "falta" por outra, como "aguardando".
+- **Pulso roxo:** corre do começo até a bolinha roxa e para nela. Só passa adiante quando a etapa vira `feito: true`. Com tudo pronto, corre até o final. Velocidade: procure `const velocidade` no `index.html`.
+- **Paisagismo, quando o cliente escolher:** marque a escolha com `feito: true` e apague a linha do caminho que não foi escolhido.
+
 ## Revista do projeto
 
 Seção que aparece abaixo das fotos, com as imagens do projeto diagramadas como páginas de revista de arquitetura.
