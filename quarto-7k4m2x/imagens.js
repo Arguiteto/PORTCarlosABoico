@@ -1,1 +1,0 @@
-window.IMAGENS={"fotos": {"correr": ["bancada", "porta", "cama"], "abrir": ["bancada", "porta", "cama", "cabeceira", "teto"]}, "pano": {"correr": 1, "abrir": 1}, "pranchas": ["prancha_1.webp", "prancha_2.webp", "prancha_3.webp"]};window.PANO_AJUSTE={"camera": [1.52, 1.38, 1.5], "giro": 0, "espelha": false};
