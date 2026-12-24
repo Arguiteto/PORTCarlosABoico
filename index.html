@@ -2353,6 +2353,9 @@
     @media (max-width: 660px) {
       .project-view .project-actions.tem-revista { gap: 8px; }
       .project-view .project-actions.tem-revista .project-action { padding-inline: 15px; font-size: 16px; }
+      /* Com o botão Marcenaria são quatro: menores, para o × continuar na tela. */
+      .project-view .project-actions.tem-marcenaria { gap: 5px !important; }
+      .project-view .project-actions.tem-marcenaria .project-action { padding-inline: 9px !important; font-size: 13px !important; }
     }
 
     /* ── Revista no celular e no tablet: páginas lado a lado, passando com o dedo.
@@ -4834,6 +4837,7 @@ body {
         <button class="project-action" type="button" id="revistaButton" style="display:none">Revista</button>
         <button class="project-action" type="button" id="infoButton">Infos</button>
         <button class="project-action" type="button" id="drawingsButton">Desenhos</button>
+        <button class="project-action" type="button" id="marcenariaButton" style="display:none">Marcenaria</button>
         <button class="project-close" type="button" id="closeProjectPage" aria-label="Fechar projeto">×</button>
       </div>
     </header>
@@ -4928,8 +4932,8 @@ body {
 
   <aside class="drawings-panel" id="drawingsPanel" aria-hidden="true">
     <div class="panel-head">
-      <h2>Desenhos</h2>
-      <button class="panel-close" type="button" id="closeDrawings" aria-label="Fechar desenhos">×</button>
+      <h2 id="drawingsPanelTitle">Desenhos</h2>
+      <button class="panel-close" type="button" id="closeDrawings" aria-label="Fechar painel">×</button>
     </div>
     <div class="panel-body">
       <div class="drawings-grid" id="drawingsGrid"></div>
@@ -5347,11 +5351,25 @@ body {
         ],
         // DESENHOS: abrem inteiros no painel "Desenhos"; em seguida entram as fotos.
         drawings: [
-          { title: 'Antes', src: 'assets/quarto-artista-antes.jpg', alt: 'Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama' },
-          { title: 'Com o projeto', src: 'assets/quarto-desenhista-vista-geral.jpg' },
+          { title: 'Antes', cheio: true, src: 'assets/quarto-artista-antes.jpg', alt: 'Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama' },
+          { title: 'Com o projeto', cheio: true, src: 'assets/quarto-desenhista-vista-geral.jpg' },
           { title: 'Planta humanizada', src: 'assets/quarto-desenhista-planta.jpg', bg: '#F4EFE8', alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' },
           { title: 'Vista ortogonal da bancada', src: 'assets/quarto-desenhista-vista-ortogonal-bancada.jpg', bg: '#F4EFE8' },
           { title: 'Vista ortogonal da cama', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', bg: '#F4EFE8' }
+        ],
+        // ABA MARCENARIA: folhas do projeto de marcenaria (o botão só aparece se a lista existir).
+        marcenaria: [
+          { title: 'Onde fica cada móvel', src: 'assets/quarto-artista-marcenaria-01.webp', alt: 'Folha 1 de 11 do projeto de marcenaria do Quarto de uma Artista: Onde fica cada móvel, com desenhos em escala, cotas e materiais' },
+          { title: 'Vistas das paredes', src: 'assets/quarto-artista-marcenaria-02.webp', alt: 'Folha 2 de 11 do projeto de marcenaria do Quarto de uma Artista: Vistas das paredes, com desenhos em escala, cotas e materiais' },
+          { title: 'Guarda-roupa', src: 'assets/quarto-artista-marcenaria-03.webp', alt: 'Folha 3 de 11 do projeto de marcenaria do Quarto de uma Artista: Guarda-roupa, com desenhos em escala, cotas e materiais' },
+          { title: 'Torre com gavetas', src: 'assets/quarto-artista-marcenaria-04.webp', alt: 'Folha 4 de 11 do projeto de marcenaria do Quarto de uma Artista: Torre com gavetas, com desenhos em escala, cotas e materiais' },
+          { title: 'Torre: ganchos e gaveta', src: 'assets/quarto-artista-marcenaria-05.webp', alt: 'Folha 5 de 11 do projeto de marcenaria do Quarto de uma Artista: Torre: ganchos e gaveta, com desenhos em escala, cotas e materiais' },
+          { title: 'Bancada', src: 'assets/quarto-artista-marcenaria-06.webp', alt: 'Folha 6 de 11 do projeto de marcenaria do Quarto de uma Artista: Bancada, com desenhos em escala, cotas e materiais' },
+          { title: 'Nicho comprido', src: 'assets/quarto-artista-marcenaria-07.webp', alt: 'Folha 7 de 11 do projeto de marcenaria do Quarto de uma Artista: Nicho comprido, com desenhos em escala, cotas e materiais' },
+          { title: 'Puff sapateira', src: 'assets/quarto-artista-marcenaria-08.webp', alt: 'Folha 8 de 11 do projeto de marcenaria do Quarto de uma Artista: Puff sapateira, com desenhos em escala, cotas e materiais' },
+          { title: 'Nicho da cama', src: 'assets/quarto-artista-marcenaria-09.webp', alt: 'Folha 9 de 11 do projeto de marcenaria do Quarto de uma Artista: Nicho da cama, com desenhos em escala, cotas e materiais' },
+          { title: 'Cabeceira estofada', src: 'assets/quarto-artista-marcenaria-10.webp', alt: 'Folha 10 de 11 do projeto de marcenaria do Quarto de uma Artista: Cabeceira estofada, com desenhos em escala, cotas e materiais' },
+          { title: 'Porta de abrir', src: 'assets/quarto-artista-marcenaria-11.webp', alt: 'Folha 11 de 11 do projeto de marcenaria do Quarto de uma Artista: Porta de abrir, com desenhos em escala, cotas e materiais' }
         ],
         // REVISTA: os tipos de página estão explicados no Quarto Residencial, logo acima.
         revista: {
@@ -5737,6 +5755,8 @@ body {
     const panelBackdrop = document.getElementById('panelBackdrop');
     const infoButton = document.getElementById('infoButton');
     const drawingsButton = document.getElementById('drawingsButton');
+    const marcenariaButton = document.getElementById('marcenariaButton');
+    const drawingsPanelTitle = document.getElementById('drawingsPanelTitle');
     const closeProjectPage = document.getElementById('closeProjectPage');
     const infoPanel = document.getElementById('infoPanel');
     const drawingsPanel = document.getElementById('drawingsPanel');
@@ -6272,33 +6292,11 @@ body {
       // Projeto em andamento com o bloco etapas abre direto na linha do tempo.
       montarEtapas();
 
-      // O painel mostra os desenhos e, em seguida, as fotos do projeto,
-      // para dar a opcao de escolher qualquer imagem por miniatura.
-      const painelItens = [
-        ...(currentProject.drawings || []).map((d, i) => ({ item: d, tipo: 'desenho', idx: i })),
-        ...(currentProject.images || []).filter((im) => im.src && !(currentProject.drawings || []).some((d) => d.src === im.src))
-            .map((im) => ({ item: im, tipo: 'foto', idx: currentProject.images.indexOf(im) }))
-      ];
-
-      // Imagem com arquivo usa <img> (nunca esticada).
-      drawingsGrid.innerHTML = painelItens.map(({ item, tipo, idx }) => `
-        <button class="drawing-card ${item.src ? 'has-real-image' : mediaClass(item)} ${tipo === 'foto' ? 'is-foto' : ''}" type="button" data-tipo="${tipo}" data-drawing-index="${idx}" aria-label="Abrir ${item.title}" style="${item.src ? (item.bg ? '--fundo:' + item.bg + ';' : '') : mediaStyle(item)}">
-          ${item.src ? `<img class="drawing-img" src="${item.src}" alt="${escTexto(textoAlt(item, currentProject))}" loading="eager" decoding="async">` : ''}
-          <span class="drawing-title">${item.title}</span>
-        </button>
-      `).join('');
-
-      drawingsGrid.querySelectorAll('.drawing-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const i = Number(card.dataset.drawingIndex);
-          if (card.dataset.tipo === 'foto') {
-            closeDrawingsPanel();
-            openPhotoViewer(i);
-          } else {
-            openDrawingViewer(i);
-          }
-        });
-      });
+      // Aba "Marcenaria": só nos projetos que têm a lista marcenaria.
+      const temMarcenaria = Array.isArray(currentProject.marcenaria) && currentProject.marcenaria.length > 0;
+      marcenariaButton.style.display = temMarcenaria ? '' : 'none';
+      marcenariaButton.parentElement.classList.toggle('tem-marcenaria', temMarcenaria);
+      montarPainelDesenhos('desenhos');
 
       currentPhotoIndex = 0;
       updateVerticalCarousel(true);
@@ -6460,12 +6458,50 @@ body {
       }
     }
 
-    function openDrawingsPanel() {
+    // aba: 'desenhos' (desenhos e fotos) ou 'marcenaria' (folhas da marcenaria).
+    function montarPainelDesenhos(aba) {
+      drawingsPanel.dataset.aba = aba;
+      drawingsPanelTitle.textContent = aba === 'marcenaria' ? 'Marcenaria' : 'Desenhos';
+
+      // O painel mostra os desenhos e, em seguida, as fotos do projeto,
+      // para dar a opcao de escolher qualquer imagem por miniatura.
+      const painelItens = aba === 'marcenaria'
+        ? (currentProject.marcenaria || []).map((d, i) => ({ item: d, tipo: 'marcenaria', idx: i }))
+        : [
+        ...(currentProject.drawings || []).map((d, i) => ({ item: d, tipo: 'desenho', idx: i })),
+        ...(currentProject.images || []).filter((im) => im.src && !(currentProject.drawings || []).some((d) => d.src === im.src))
+            .map((im) => ({ item: im, tipo: 'foto', idx: currentProject.images.indexOf(im) }))
+      ];
+
+      // Imagem com arquivo usa <img> (nunca esticada).
+      drawingsGrid.innerHTML = painelItens.map(({ item, tipo, idx }) => `
+        <button class="drawing-card ${item.src ? 'has-real-image' : mediaClass(item)} ${tipo === 'foto' || item.cheio ? 'is-foto' : ''}" type="button" data-tipo="${tipo}" data-drawing-index="${idx}" aria-label="Abrir ${item.title}" style="${item.src ? (item.bg ? '--fundo:' + item.bg + ';' : '') : mediaStyle(item)}">
+          ${item.src ? `<img class="drawing-img" src="${item.src}" alt="${escTexto(textoAlt(item, currentProject))}" loading="eager" decoding="async">` : ''}
+          <span class="drawing-title">${item.title}</span>
+        </button>
+      `).join('');
+
+      drawingsGrid.querySelectorAll('.drawing-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const i = Number(card.dataset.drawingIndex);
+          if (card.dataset.tipo === 'foto') {
+            closeDrawingsPanel();
+            openPhotoViewer(i);
+          } else {
+            openDrawingViewer(i, card.dataset.tipo === 'marcenaria' ? currentProject.marcenaria : currentProject.drawings);
+          }
+        });
+      });
+    }
+
+    function openDrawingsPanel(aba = 'desenhos') {
       closeInfoPanel();
+      montarPainelDesenhos(aba);
       drawingsPanel.classList.add('is-open');
       drawingsPanel.setAttribute('aria-hidden', 'false');
       panelBackdrop.classList.add('is-open');
-      drawingsButton.classList.add('is-active');
+      drawingsButton.classList.toggle('is-active', aba === 'desenhos');
+      marcenariaButton.classList.toggle('is-active', aba === 'marcenaria');
       document.body.classList.add('panel-open');
     }
 
@@ -6473,6 +6509,7 @@ body {
       drawingsPanel.classList.remove('is-open');
       drawingsPanel.setAttribute('aria-hidden', 'true');
       drawingsButton.classList.remove('is-active');
+      marcenariaButton.classList.remove('is-active');
       if (!infoPanel.classList.contains('is-open')) {
         panelBackdrop.classList.remove('is-open');
         document.body.classList.remove('panel-open');
@@ -6621,8 +6658,8 @@ body {
     }
 
     // ── 12. VISUALIZAÇÃO AMPLA DOS DESENHOS ───────────────
-    function openDrawingViewer(index) {
-      const drawing = currentProject.drawings[index];
+    function openDrawingViewer(index, lista = currentProject.drawings) {
+      const drawing = lista[index];
       if (drawing.src) {
         drawingFullImage.className = 'drawing-full-image has-real-image';
         drawingFullImage.setAttribute('style', drawing.bg ? '--fundo:' + drawing.bg + ';' : '');
@@ -7611,8 +7648,13 @@ body {
     });
 
     drawingsButton.addEventListener('click', () => {
-      if (drawingsPanel.classList.contains('is-open')) closeDrawingsPanel();
-      else openDrawingsPanel();
+      if (drawingsPanel.classList.contains('is-open') && drawingsPanel.dataset.aba === 'desenhos') closeDrawingsPanel();
+      else openDrawingsPanel('desenhos');
+    });
+
+    marcenariaButton.addEventListener('click', () => {
+      if (drawingsPanel.classList.contains('is-open') && drawingsPanel.dataset.aba === 'marcenaria') closeDrawingsPanel();
+      else openDrawingsPanel('marcenaria');
     });
 
     projectPhotoTrack.addEventListener('click', (event) => {

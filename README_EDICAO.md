@@ -381,3 +381,8 @@ Na exportação, espaço no nome vira `_` (`Bloco A` fica `Bloco_A`). Nomes repe
 
 No projeto, `cartaz: { titulo: '...', obra: [{ desde: '2027-01-30', texto: 'Obra em andamento' }] }` escreve no pé da capa.
 A linha da obra troca sozinha na data de `desde`. Obra pronta: acrescente `{ desde: 'AAAA-MM-DD', texto: 'Obra concluída' }`.
+
+## Aba Marcenaria e imagem sem faixa
+
+- `marcenaria: [{ title, src, alt }]` no projeto cria o botão "Marcenaria", com as folhas. Sem a lista, o botão não aparece.
+- Em `drawings`, `cheio: true` faz a imagem preencher o quadro inteiro (para foto e render). Planta e corte ficam sem ele, para não cortar.
