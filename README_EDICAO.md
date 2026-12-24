@@ -146,7 +146,7 @@ Projeto com `andamento: true` e o bloco `etapas` abre direto na linha do tempo, 
 - **Pulso roxo:** corre do começo até a bolinha roxa e para nela. Só passa adiante quando a etapa vira `feito: true`. Com tudo pronto, corre até o final. Velocidade: procure `const velocidade` no `index.html`.
 - `junto: true` (sem `andamento`): a linha aparece abaixo das fotos, sem tirar nada da página. Hoje: Quarto de uma Artista.
 - `quando`: o texto em cima do nome da etapa, como "30 de janeiro de 2027".
-- `fotosProntas`: lugar das fotos da obra. Com `vagas: 0` mostra só o texto; `vagas: 3` mostra três quadros vazios. Quando elas chegarem, ponha as imagens no fim de `images` e escreva os números delas em `fotos: [11, 12, 13]`.
+- `fotosProntas`: lugar das fotos da obra. Com `vagas: 0` mostra só o texto; `vagas: 3` mostra três quadros vazios. Quando elas chegarem, ponha as imagens no fim de `images` e escreva os números delas em `fotos: [12, 13, 14]`.
 - **Paisagismo, quando o cliente escolher:** marque a escolha com `feito: true` e apague a linha do caminho que não foi escolhido.
 
 ## Revista do projeto
@@ -190,6 +190,7 @@ revista: {
 - `colagem`: uma foto larga em cima e três embaixo (duas empilhadas à esquerda, uma em pé à direita). A ordem em `fotos` é: larga, esquerda de cima, esquerda de baixo, em pé. Aceita de 1 a 4 fotos. A legenda com os nomes é montada sozinha.
 - `texto`: `kicker` (linha pequena), `titulo`, `olho` (frase de abertura em itálico), `texto` (parágrafos) e `ficha`. Sem a linha `texto`, entra a descrição do projeto. Em `ficha`, liste as linhas de `info` que entram (`['Área', 'Tipologia']`) ou use `true` para todas.
 - `dupla`: uma foto atravessando as duas páginas, com um quadro de texto (`kicker` e `texto`). Precisa cair em **página par** (a da esquerda); fora disso vira página de foto inteira. No celular aparece como uma página só.
+- `colagem` com duas fotos serve para antes e depois; `etiquetas: ['Antes', 'Com o projeto']` escreve em cima de cada foto e tira a legenda de baixo.
 - `foto-texto`: foto em cima, de ponta a ponta, e texto embaixo. No lugar do texto (ou junto) aceita `lista: [['Assunto', 'Texto'], ...]`, com o visual da ficha.
 - `pranchas`: até 3 imagens inteiras, sem corte, com o nome embaixo de cada uma. Em `fundo`, ponha a cor de fundo das imagens, para a página ficar da mesma cor (sem `fundo`, vale o `bg` da primeira imagem).
 - `foto`: uma foto ocupando a página inteira.

@@ -2069,6 +2069,8 @@
       font: 1.95cqw/1.5 Arial, Helvetica, sans-serif;
     }
 
+    .rv-grade .rv-tarja { left: 2.6cqw; bottom: 2.6cqw; }
+
     .rv-legenda b { color: var(--text); font-weight: 400; }
 
     /* TEXTO */
@@ -4724,6 +4726,7 @@ body {
         <li><a href="assets/quarto-desenhista-vista-ortogonal-bancada.jpg">Vista ortogonal do Quarto de uma Artista em corte: porta de correr, bancada com nicho, guarda-roupa, janela e torre com ganchos</a></li>
         <li><a href="assets/quarto-desenhista-vista-ortogonal-cama.jpg">Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho</a></li>
         <li><a href="assets/quarto-desenhista-planta.jpg">Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto</a></li>
+        <li><a href="assets/quarto-artista-antes.jpg">Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama</a></li>
       </ul>
     </article>
     <article>
@@ -5295,7 +5298,7 @@ body {
             { nome: 'Reforma pronta', posicao: .786, feito: false, quando: 'Meados de março de 2027' },
             { nome: 'Fotos do quarto pronto', posicao: .929, feito: false, quando: 'Depois da reforma' }
           ],
-          // Fotos reais: ponha as imagens no fim de "images" e escreva aqui os números delas, ex.: fotos: [11, 12, 13]
+          // Fotos reais: ponha as imagens no fim de "images" e escreva aqui os números delas, ex.: fotos: [12, 13, 14]
           fotosProntas: { titulo: 'O quarto pronto', aviso: 'Fotos depois da reforma', vagas: 0, fotos: [] }
         },
         images: [
@@ -5320,10 +5323,14 @@ body {
           /* 9 */ { title: 'Vista ortogonal da cama', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', bg: '#F4EFE8',
             alt: 'Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho' },
           /* 10 */ { title: 'Planta humanizada', type: 'Planta', src: 'assets/quarto-desenhista-planta.jpg', bg: '#F4EFE8',
-            alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' }
+            alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' },
+          /* 11 */ { title: 'Antes', type: 'Levantamento em 3D', src: 'assets/quarto-artista-antes.jpg',
+            alt: 'Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama' }
         ],
         // DESENHOS: abrem inteiros no painel "Desenhos"; em seguida entram as fotos.
         drawings: [
+          { title: 'Antes', src: 'assets/quarto-artista-antes.jpg', alt: 'Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama' },
+          { title: 'Com o projeto', src: 'assets/quarto-desenhista-vista-geral.jpg' },
           { title: 'Planta humanizada', src: 'assets/quarto-desenhista-planta.jpg', bg: '#F4EFE8', alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' },
           { title: 'Vista ortogonal da bancada', src: 'assets/quarto-desenhista-vista-ortogonal-bancada.jpg', bg: '#F4EFE8' },
           { title: 'Vista ortogonal da cama', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', bg: '#F4EFE8' }
@@ -5340,7 +5347,7 @@ body {
           ],
           paginas: [
             /* pág. 1 */ { tipo: 'capa', foto: 2, imagem: 'assets/quarto-desenhista-capa.jpg', foco: '50% 0%', chamada: 'Reforma, interiores e marcenaria. Projeto 100% autoral.' },
-            /* pág. 2 */ { tipo: 'colagem', fotos: [0, 1, 6, 4] },
+            /* pág. 2 */ { tipo: 'colagem', fotos: [11, 0], etiquetas: ['Antes', 'Com o projeto'] },
             /* pág. 3 */ { tipo: 'texto',
               kicker: 'O projeto',
               titulo: 'Um quarto que cabe no traço',
@@ -5353,7 +5360,7 @@ body {
             /* págs. 4 e 5 */ { tipo: 'dupla', foto: 3,
               kicker: 'O teto',
               texto: 'As manchas em verde-sálvia da parede da bancada continuam no teto, dentro do rebaixo de gesso em curva com LED na borda.' },
-            /* pág. 6 */ { tipo: 'foto-texto', foto: 2,
+            /* pág. 6 */ { tipo: 'foto-texto', foto: 1,
               kicker: 'A entrevista',
               titulo: 'O que a cliente pediu',
               lista: [
@@ -6753,7 +6760,7 @@ body {
       const alt = opcoes.semAlt ? '' : escTexto(textoAlt(imagem, project));
       return `<button class="rv-foto" type="button" data-rv-foto="${Number(indice)}" data-rv-nome="${escTexto(imagem.title)}" aria-label="Ampliar ${escTexto(imagem.title)}">` +
         `<img src="${escTexto(arquivo)}" alt="${alt}" loading="eager" decoding="async" draggable="false"${foco}>` +
-        (opcoes.tarja ? `<span class="rv-tarja">${escTexto(imagem.title)}</span>` : '') +
+        (opcoes.tarja ? `<span class="rv-tarja">${escTexto(opcoes.tarja === true ? imagem.title : opcoes.tarja)}</span>` : '') +
         '</button>';
     }
 
@@ -6841,8 +6848,8 @@ body {
           if (!fotos.length) return;
           usar(fotos);
           add(`<div class="rv rv-colagem">
-            <div class="rv-grade tem-${fotos.length}">${fotos.map((indice) => rvFoto(project, indice)).join('')}</div>
-            <p class="rv-legenda">${rvLegendaColagem(project, fotos)}</p>
+            <div class="rv-grade tem-${fotos.length}">${fotos.map((indice, i) => rvFoto(project, indice, { tarja: (pagina.etiquetas || [])[i] })).join('')}</div>
+            ${pagina.etiquetas ? '' : `<p class="rv-legenda">${rvLegendaColagem(project, fotos)}</p>`}
             ${rvFolio(project, numero, nomeRevista)}
           </div>`);
           return;
