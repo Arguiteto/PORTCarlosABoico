@@ -1709,6 +1709,38 @@
 
     .revista[hidden] { display: none; }
 
+    /* Chamada "Projeto da marcenaria", acima da revista: texto roxo, setinha e botão. */
+    .chamada-marcenaria {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 20px);
+      width: min(100%, 1920px);
+      margin-inline: auto;
+      padding: 0 var(--edge) clamp(24px, 3vw, 44px);
+      color: var(--purple);
+    }
+    .chamada-marcenaria[hidden] { display: none; }
+    .chamada-marcenaria-texto { margin: 0; font-size: clamp(20px, 2.1vw, 32px); line-height: 1.05; letter-spacing: -.02em; }
+    .chamada-marcenaria-seta { flex: 0 0 auto; width: clamp(38px, 4.4vw, 66px); height: auto; animation: chamadaSeta 1.6s ease-in-out infinite; }
+    .chamada-marcenaria-botao {
+      flex: 0 0 auto;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font: inherit;
+      font-size: 17px;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .chamada-marcenaria-botao:hover { background: var(--purple-dark); }
+    .chamada-marcenaria-botao:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    @keyframes chamadaSeta { 50% { transform: translateX(6px); } }
+    @media (prefers-reduced-motion: reduce) { .chamada-marcenaria-seta { animation: none; } }
+
     .revista-topo {
       display: flex;
       align-items: flex-end;
@@ -4893,6 +4925,13 @@ body {
       <div class="etapas-fotos" id="etapasFotos" hidden></div>
     </section>
 
+    <!-- Chamada da marcenaria: só aparece nos projetos que têm a lista "marcenaria". -->
+    <div class="chamada-marcenaria" id="chamadaMarcenaria" hidden>
+      <p class="chamada-marcenaria-texto">Projeto da marcenaria</p>
+      <svg class="chamada-marcenaria-seta" viewBox="0 0 66 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21C18 5 40 5 61 16M50 6l11 10-14 5"/></svg>
+      <button class="chamada-marcenaria-botao" type="button" id="chamadaMarcenariaBotao">Ver folhas</button>
+    </div>
+
     <!-- ── REVISTA DO PROJETO ───────────────────────────── -->
     <!-- Fica abaixo das fotos e só aparece nos projetos que têm o bloco "revista" em
          const projects. As páginas são montadas pelo JavaScript (bloco 12D). -->
@@ -6295,6 +6334,7 @@ body {
       // Aba "Marcenaria": só nos projetos que têm a lista marcenaria.
       const temMarcenaria = Array.isArray(currentProject.marcenaria) && currentProject.marcenaria.length > 0;
       marcenariaButton.style.display = temMarcenaria ? '' : 'none';
+      document.getElementById('chamadaMarcenaria').hidden = !temMarcenaria;
       marcenariaButton.parentElement.classList.toggle('tem-marcenaria', temMarcenaria);
       montarPainelDesenhos('desenhos');
 
@@ -7652,6 +7692,7 @@ body {
       else openDrawingsPanel('desenhos');
     });
 
+    document.getElementById('chamadaMarcenariaBotao').addEventListener('click', () => openDrawingsPanel('marcenaria'));
     marcenariaButton.addEventListener('click', () => {
       if (drawingsPanel.classList.contains('is-open') && drawingsPanel.dataset.aba === 'marcenaria') closeDrawingsPanel();
       else openDrawingsPanel('marcenaria');

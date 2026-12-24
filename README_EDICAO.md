@@ -386,3 +386,4 @@ A linha da obra troca sozinha na data de `desde`. Obra pronta: acrescente `{ des
 
 - `marcenaria: [{ title, src, alt }]` no projeto cria o botão "Marcenaria", com as folhas. Sem a lista, o botão não aparece.
 - Em `drawings`, `cheio: true` faz a imagem preencher o quadro inteiro (para foto e render). Planta e corte ficam sem ele, para não cortar.
+- Projeto com a lista `marcenaria` também ganha, acima da revista, a chamada roxa "Projeto da marcenaria" com a setinha e o botão "Ver folhas". Aparece sozinha.
