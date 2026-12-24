@@ -146,7 +146,7 @@ Projeto com `andamento: true` e o bloco `etapas` abre direto na linha do tempo, 
 - **Pulso roxo:** corre do começo até a bolinha roxa e para nela. Só passa adiante quando a etapa vira `feito: true`. Com tudo pronto, corre até o final. Velocidade: procure `const velocidade` no `index.html`.
 - `junto: true` (sem `andamento`): a linha aparece abaixo das fotos, sem tirar nada da página. Hoje: Quarto de uma Artista.
 - `quando`: o texto em cima do nome da etapa, como "30 de janeiro de 2027".
-- `fotosProntas`: quadros reservados para as fotos da obra. Quando elas chegarem, ponha as imagens no fim de `images` e escreva os números delas em `fotos: [11, 12, 13]`.
+- `fotosProntas`: lugar das fotos da obra. Com `vagas: 0` mostra só o texto; `vagas: 3` mostra três quadros vazios. Quando elas chegarem, ponha as imagens no fim de `images` e escreva os números delas em `fotos: [11, 12, 13]`.
 - **Paisagismo, quando o cliente escolher:** marque a escolha com `feito: true` e apague a linha do caminho que não foi escolhido.
 
 ## Revista do projeto

@@ -2753,6 +2753,7 @@
     @media (min-width: 900px) { .etapas.junto .etapas-linha { height: 330px; margin-top: -60px; } }
     .etapas-fotos { margin-top: 34px; }
     .etapas-fotos[hidden] { display: none; }
+    .etapas-fotos p { margin: -10px 0 0; text-align: center; font-size: 17px; line-height: 1.5; color: var(--muted); }
     .etapas-fotos h3 { margin: 0 0 14px; font-size: 17px; font-weight: 700; text-align: center; }
     .etapas-fotos-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .etapas-vaga, .etapas-foto { aspect-ratio: 3 / 2; border-radius: 18px; }
@@ -5292,7 +5293,7 @@ body {
             { nome: 'Fotos do quarto pronto', posicao: .87, feito: false, quando: 'Depois da reforma' }
           ],
           // Fotos reais: ponha as imagens no fim de "images" e escreva aqui os números delas, ex.: fotos: [11, 12, 13]
-          fotosProntas: { titulo: 'O quarto pronto', aviso: 'Foto depois da reforma', vagas: 3, fotos: [] }
+          fotosProntas: { titulo: 'O quarto pronto', aviso: 'Fotos depois da reforma', vagas: 0, fotos: [] }
         },
         images: [
           /* 0 */ { title: 'Vista geral', type: 'Render', src: 'assets/quarto-desenhista-vista-geral.jpg',
@@ -7705,10 +7706,15 @@ body {
       caixa.innerHTML = '';
       if (!bloco) return;
       const fotos = (bloco.fotos || []).filter((i) => (currentProject.images || [])[i]);
+      // Sem fotos e com "vagas: 0", fica só o texto.
+      if (!fotos.length && !bloco.vagas) {
+        caixa.innerHTML = `<h3>${escTexto(bloco.titulo)}</h3><p>${escTexto(bloco.aviso || 'Em breve')}</p>`;
+        return;
+      }
       const vaga = `<div class="etapas-vaga"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>${escTexto(bloco.aviso || 'Em breve')}</span></div>`;
       caixa.innerHTML = `<h3>${escTexto(bloco.titulo)}</h3><div class="etapas-fotos-grade">${fotos.length
         ? fotos.map((i) => `<button class="etapas-foto" type="button" data-foto="${i}" aria-label="Ampliar ${escTexto(currentProject.images[i].title)}"><img src="${currentProject.images[i].src}" alt="${escTexto(textoAlt(currentProject.images[i], currentProject))}" loading="lazy"></button>`).join('')
-        : vaga.repeat(bloco.vagas || 3)}</div>`;
+        : vaga.repeat(bloco.vagas)}</div>`;
       caixa.querySelectorAll('.etapas-foto').forEach((b) => b.addEventListener('click', () => openPhotoViewer(Number(b.dataset.foto))));
     }
 
