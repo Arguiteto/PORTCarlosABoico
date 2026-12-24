@@ -376,3 +376,8 @@ Na exportação, espaço no nome vira `_` (`Bloco A` fica `Bloco_A`). Nomes repe
 - O GitHub Pages diferencia maiúsculas de minúsculas: `Modelo.glb` e `modelo.glb` são arquivos diferentes.
 - Para um segundo projeto com outro modelo, copie o `viewer3d-vitalina.html` com o nome do novo projeto (por exemplo `viewer3d-reforma.html`), troque no `CONFIG` a linha `modelo` (por exemplo `assets/reforma-modelo.glb`), as cenas e os ambientes, e aponte a linha `modelo3d` desse projeto para o novo arquivo.
 - No `index.html`, o que é do Modelo 3D está marcado nos blocos "07B. MODELO 3D" (CSS) e "12B. MODELO 3D" (JavaScript).
+
+## Texto no cartaz do hall
+
+No projeto, `cartaz: { titulo: '...', obra: [{ desde: '2027-01-30', texto: 'Obra em andamento' }] }` escreve no pé da capa.
+A linha da obra troca sozinha na data de `desde`. Obra pronta: acrescente `{ desde: 'AAAA-MM-DD', texto: 'Obra concluída' }`.
