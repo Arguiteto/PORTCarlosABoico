@@ -2157,6 +2157,7 @@
     .rv-fototexto .rv-foto { width: 100%; height: 84cqw; }
     .rv-bloco { padding: 6.4cqw 9cqw 13cqw; }
     .rv-bloco h3 { font-size: 7cqw; }
+    .rv-bloco .rv-ficha { margin-top: 3.6cqw; }
 
     /* Texto comprido: quando o texto passa do pé da página, o site aperta um pouco a letra
        só daquela página (a classe "rv-justa" é posta pelo JavaScript, no computador). */
@@ -2746,6 +2747,21 @@
     .etapas-traco { fill: none; stroke-linecap: round; }
     .etapas-pulso { display: none; fill: none; stroke-width: 5; stroke-linecap: round; }
     .etapas-antigo { font: 500 14px var(--futura); fill: var(--muted); }
+    /* "junto: true": a linha fica abaixo das fotos do projeto, menor, e pode ter o espaço das fotos da obra pronta */
+    .etapas.junto { min-height: 0; padding-block: clamp(30px, 6vh, 64px); }
+    .etapas.junto .etapas-prazo { font-size: clamp(24px, 3.2vw, 46px); }
+    @media (min-width: 900px) { .etapas.junto .etapas-linha { height: 330px; margin-top: -60px; } }
+    .etapas-fotos { margin-top: 34px; }
+    .etapas-fotos[hidden] { display: none; }
+    .etapas-fotos h3 { margin: 0 0 14px; font-size: 17px; font-weight: 700; text-align: center; }
+    .etapas-fotos-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .etapas-vaga, .etapas-foto { aspect-ratio: 3 / 2; border-radius: 18px; }
+    .etapas-vaga {
+      display: grid; place-content: center; justify-items: center; gap: 8px;
+      border: 1.5px dashed #b9aebd; color: var(--muted); font-size: 14px; font-weight: 500; text-align: center;
+    }
+    .etapas-foto { padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: none; }
+    .etapas-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .etapas-halo { transform-box: fill-box; transform-origin: center; }
     @media (max-width: 899px) {
       .etapas { justify-content: flex-start; min-height: 0; padding-block: 30px 36px; }
@@ -2756,6 +2772,7 @@
         padding: 0 0 30px 104px; min-height: 80px;
       }
       .etapas-titulo { font-size: 19px; }
+      .etapas-fotos-grade { grid-template-columns: 1fr; }
       .etapas-linha ol.no-comeco { padding-top: 64px; }   /* espaço para o pulso chegar na primeira etapa */
     }
     @media (prefers-reduced-motion: no-preference) {
@@ -4680,6 +4697,35 @@ body {
       </ul>
     </article>
     <article>
+      <h3>Quarto de uma Artista</h3>
+      <p>Reforma · Interiores e marcenaria · Reforma de quarto</p>
+      <p>Reforma de um quarto de 7,56 m² para uma artista. A marcenaria amadeirada fica suspensa a 15 cm do chão e concentra guarda-roupa, bancada, nicho de livros e sapateira. A cabeceira em L, de linho verde, acompanha a cama, e as formas orgânicas em verde-sálvia saem da parede da bancada e continuam no teto, dentro do rebaixo de gesso com LED. O projeto foi estudado com porta de correr e com porta de abrir.</p>
+      <dl>
+        <dt>Área</dt><dd>7,56 m²</dd>
+        <dt>Dimensões</dt><dd>2,70 × 2,80 m, com pé-direito de 2,55 m</dd>
+        <dt>Tipologia</dt><dd>Reforma de quarto</dd>
+        <dt>Marcenaria</dt><dd>MDF amadeirado escuro, suspenso a 15 cm do chão, com puxadores vazados</dd>
+        <dt>Cores e tecidos</dt><dd>Creme, verde-sálvia e linho verde</dd>
+        <dt>Iluminação</dt><dd>LED de 4000 K no rebaixo, na cabeceira e no nicho</dd>
+        <dt>Autoria</dt><dd>Projeto 100% autoral</dd>
+        <dt>Programas</dt><dd>SketchUp e D5 Render</dd>
+        <dt>Ano</dt><dd>2026</dd>
+      </dl>
+      <ul>
+        <li><a href="assets/quarto-desenhista-vista-geral.jpg">Render do Quarto de uma Artista: porta com espelho, bancada com tela de desenho diante da pintura orgânica em verde-sálvia, nicho com LED, guarda-roupa amadeirado e janela</a></li>
+        <li><a href="assets/quarto-desenhista-cabeceira.jpg">Render do Quarto de uma Artista: cama com cabeceira em L de linho verde, LED no topo, quadros de botânica e faixa sálvia de canto redondo</a></li>
+        <li><a href="assets/quarto-desenhista-bancada-porta-de-abrir.jpg">Render do Quarto de uma Artista: bancada com tela de desenho, pintura orgânica na parede, sapateira com rodízios e porta de abrir com espelho nas costas</a></li>
+        <li><a href="assets/quarto-desenhista-teto.jpg">Render do Quarto de uma Artista: rebaixo de gesso em curva com LED na borda e manchas em verde-sálvia pintadas no teto</a></li>
+        <li><a href="assets/quarto-desenhista-cama.jpg">Render do Quarto de uma Artista: cama com base preta, cabeceira de linho verde, nicho suspenso e gavetas da marcenaria</a></li>
+        <li><a href="assets/quarto-desenhista-bancada-porta-de-correr.jpg">Render do Quarto de uma Artista com porta de correr: a folha amadeirada passa por trás da bancada e o espelho vai para a parede ao lado</a></li>
+        <li><a href="assets/quarto-desenhista-cama-e-espelho.jpg">Render do Quarto de uma Artista: cama encostada na parede, quadros e o espelho de corpo inteiro que reflete a bancada</a></li>
+        <li><a href="assets/quarto-desenhista-vista-geral-porta-de-correr.jpg">Render do Quarto de uma Artista com porta de correr aberta, bancada, nicho, guarda-roupa e janela</a></li>
+        <li><a href="assets/quarto-desenhista-vista-ortogonal-bancada.jpg">Vista ortogonal do Quarto de uma Artista em corte: porta de correr, bancada com nicho, guarda-roupa, janela e torre com ganchos</a></li>
+        <li><a href="assets/quarto-desenhista-vista-ortogonal-cama.jpg">Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho</a></li>
+        <li><a href="assets/quarto-desenhista-planta.jpg">Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto</a></li>
+      </ul>
+    </article>
+    <article>
       <h3>Reforma Unifamiliar</h3>
       <p>Arquitetura · Em andamento · Reforma residencial</p>
       <p>Reforma de residência unifamiliar em Campo Grande/MS para uma família de quatro pessoas e seus pets. O projeto parte da arquitetura dos anos 70, com a cozinha em linguagem modernista e muita textura nos acabamentos. A cliente gosta de Art Déco, e o estilo entrou no projeto em arcos, geometrias e detalhes.</p>
@@ -4825,6 +4871,8 @@ body {
       <div class="etapas-linha" id="etapasLinha"></div>
       <p class="etapas-nome" id="etapasNome"></p>
       <p class="etapas-resumo" id="etapasResumo"></p>
+      <!-- Espaço das fotos da obra pronta (bloco "fotosProntas", dentro de "etapas") -->
+      <div class="etapas-fotos" id="etapasFotos" hidden></div>
     </section>
 
     <!-- ── REVISTA DO PROJETO ───────────────────────────── -->
@@ -5166,7 +5214,7 @@ body {
         //   'colagem'    1 foto larga em cima e 3 embaixo    -> fotos: [larga, esquerda de cima, esquerda de baixo, em pé]
         //   'texto'      título, texto e ficha técnica       -> kicker, titulo, olho, texto: [...], ficha: [linhas de "info"]
         //   'dupla'      1 foto atravessando as duas páginas -> foto, kicker, texto (precisa cair em página PAR)
-        //   'foto-texto' foto em cima e texto embaixo        -> foto, kicker, titulo, texto: [...]
+        //   'foto-texto' foto em cima e texto embaixo        -> foto, kicker, titulo, texto: [...]; lista: [['Assunto', 'Texto'], ...] é opcional
         //   'pranchas'   vistas inteiras, sem corte          -> fotos: [...], kicker, fundo (cor de fundo da imagem)
         //   'foto'       1 foto na página inteira            -> foto
         //   'contracapa' assinatura                          -> texto
@@ -5206,7 +5254,117 @@ body {
           ]
         }
       },
-      // PROJETO 03 — Reforma Unifamiliar (em andamento)
+      // PROJETO 03 — Quarto de uma Artista (reforma de quarto)
+      {
+        id: 'quarto-de-uma-artista',
+        title: 'Quarto de uma Artista',
+        apelido: 'artista',
+        meta: 'Reforma · Interiores e marcenaria',
+        category: 'Reforma de quarto',
+        coverClass: 'art-3',
+        // CAPA: render do D5 da bancada, em pé.
+        src: 'assets/quarto-desenhista-capa.jpg',
+        // MODELO 3D: visualizador próprio (cenas Bancada, Cama e Planta).
+        modelo3d: 'viewer3d-quarto-desenhista.html',
+        modelo3dPosicao: 'lado',
+        description: 'Reforma de um quarto de 7,56 m² para uma artista. A marcenaria amadeirada fica suspensa a 15 cm do chão e concentra guarda-roupa, bancada, nicho de livros e sapateira. A cabeceira em L, de linho verde, acompanha a cama, e as formas orgânicas em verde-sálvia saem da parede da bancada e continuam no teto, dentro do rebaixo de gesso com LED. O projeto foi estudado com porta de correr e com porta de abrir.',
+        info: {
+          'Área': '7,56 m²',
+          'Dimensões': '2,70 × 2,80 m, com pé-direito de 2,55 m',
+          'Tipologia': 'Reforma de quarto',
+          'Marcenaria': 'MDF amadeirado escuro, suspenso a 15 cm do chão, com puxadores vazados',
+          'Cores e tecidos': 'Creme, verde-sálvia e linho verde',
+          'Iluminação': 'LED de 4000 K no rebaixo, na cabeceira e no nicho',
+          'Autoria': 'Projeto 100% autoral',
+          'Programas': 'SketchUp e D5 Render',
+          'Ano': '2026'
+        },
+        // ETAPAS abaixo das fotos ("junto: true"; passo a passo no README_EDICAO.md).
+        // Etapa terminou? Troque feito: false por feito: true.
+        etapas: {
+          junto: true,
+          prazo: 'Projeto 100% autoral',
+          aviso: 'Reforma de 1 mês e meio, a partir de 30 de janeiro de 2027',
+          lista: [
+            { nome: 'Projeto', posicao: .13, feito: true, quando: 'Feito' },
+            { nome: 'Início da reforma', posicao: .38, feito: false, quando: '30 de janeiro de 2027' },
+            { nome: 'Reforma pronta', posicao: .63, feito: false, quando: 'Meados de março de 2027' },
+            { nome: 'Fotos do quarto pronto', posicao: .87, feito: false, quando: 'Depois da reforma' }
+          ],
+          // Fotos reais: ponha as imagens no fim de "images" e escreva aqui os números delas, ex.: fotos: [11, 12, 13]
+          fotosProntas: { titulo: 'O quarto pronto', aviso: 'Foto depois da reforma', vagas: 3, fotos: [] }
+        },
+        images: [
+          /* 0 */ { title: 'Vista geral', type: 'Render', src: 'assets/quarto-desenhista-vista-geral.jpg',
+            alt: 'Render do Quarto de uma Artista: porta com espelho, bancada com tela de desenho diante da pintura orgânica em verde-sálvia, nicho com LED, guarda-roupa amadeirado e janela' },
+          /* 1 */ { title: 'Cabeceira', type: 'Render', src: 'assets/quarto-desenhista-cabeceira.jpg', foco: '26% 50%',
+            alt: 'Render do Quarto de uma Artista: cama com cabeceira em L de linho verde, LED no topo, quadros de botânica e faixa sálvia de canto redondo' },
+          /* 2 */ { title: 'Bancada com porta de abrir', type: 'Render', src: 'assets/quarto-desenhista-bancada-porta-de-abrir.jpg', foco: '62% 50%',
+            alt: 'Render do Quarto de uma Artista: bancada com tela de desenho, pintura orgânica na parede, sapateira com rodízios e porta de abrir com espelho nas costas' },
+          /* 3 */ { title: 'Teto', type: 'Render', src: 'assets/quarto-desenhista-teto.jpg', foco: '62% 50%',
+            alt: 'Render do Quarto de uma Artista: rebaixo de gesso em curva com LED na borda e manchas em verde-sálvia pintadas no teto' },
+          /* 4 */ { title: 'Cama', type: 'Render', src: 'assets/quarto-desenhista-cama.jpg', foco: '55% 50%',
+            alt: 'Render do Quarto de uma Artista: cama com base preta, cabeceira de linho verde, nicho suspenso e gavetas da marcenaria' },
+          /* 5 */ { title: 'Bancada com porta de correr', type: 'Render', src: 'assets/quarto-desenhista-bancada-porta-de-correr.jpg', foco: '42% 50%',
+            alt: 'Render do Quarto de uma Artista com porta de correr: a folha amadeirada passa por trás da bancada e o espelho vai para a parede ao lado' },
+          /* 6 */ { title: 'Cama e espelho', type: 'Render', src: 'assets/quarto-desenhista-cama-e-espelho.jpg', foco: '62% 50%',
+            alt: 'Render do Quarto de uma Artista: cama encostada na parede, quadros e o espelho de corpo inteiro que reflete a bancada' },
+          /* 7 */ { title: 'Vista geral com porta de correr', type: 'Render', src: 'assets/quarto-desenhista-vista-geral-porta-de-correr.jpg', foco: '44% 50%',
+            alt: 'Render do Quarto de uma Artista com porta de correr aberta, bancada, nicho, guarda-roupa e janela' },
+          /* 8 */ { title: 'Vista ortogonal da bancada', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-bancada.jpg', bg: '#F4EFE8',
+            alt: 'Vista ortogonal do Quarto de uma Artista em corte: porta de correr, bancada com nicho, guarda-roupa, janela e torre com ganchos' },
+          /* 9 */ { title: 'Vista ortogonal da cama', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', bg: '#F4EFE8',
+            alt: 'Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho' },
+          /* 10 */ { title: 'Planta humanizada', type: 'Planta', src: 'assets/quarto-desenhista-planta.jpg', bg: '#F4EFE8',
+            alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' }
+        ],
+        // DESENHOS: abrem inteiros no painel "Desenhos"; em seguida entram as fotos.
+        drawings: [
+          { title: 'Planta humanizada', src: 'assets/quarto-desenhista-planta.jpg', bg: '#F4EFE8', alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' },
+          { title: 'Vista ortogonal da bancada', src: 'assets/quarto-desenhista-vista-ortogonal-bancada.jpg', bg: '#F4EFE8' },
+          { title: 'Vista ortogonal da cama', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', bg: '#F4EFE8' }
+        ],
+        // REVISTA: os tipos de página estão explicados no Quarto Residencial, logo acima.
+        revista: {
+          titulo: 'Quarto de uma Artista, página a página',
+          edicao: 'Nº 07 · 2026',
+          selos: [
+            { imagem: 'assets/selo-pintura.webp', titulo: 'Pintura' },
+            { imagem: 'assets/selo-linho.webp', titulo: 'Linho' },
+            { imagem: 'assets/selo-madeira.webp', titulo: 'Madeira' },
+            { imagem: 'assets/selo-quadro.webp', titulo: 'Quadro' }
+          ],
+          paginas: [
+            /* pág. 1 */ { tipo: 'capa', foto: 2, imagem: 'assets/quarto-desenhista-capa.jpg', foco: '50% 0%', chamada: 'Reforma, interiores e marcenaria. Projeto 100% autoral.' },
+            /* pág. 2 */ { tipo: 'colagem', fotos: [0, 1, 6, 4] },
+            /* pág. 3 */ { tipo: 'texto',
+              kicker: 'O projeto',
+              titulo: 'Um quarto que cabe no traço',
+              olho: 'Reforma de 7,56 m² em que dormir, guardar e desenhar dividem o mesmo ambiente.',
+              texto: [
+                'A marcenaria amadeirada sobe do piso: fica suspensa a 15 cm do chão e reúne guarda-roupa, nicho de livros e a bancada onde a tela de desenho tem lugar fixo.',
+                'Do outro lado, a cabeceira em L veste o canto da cama com linho verde. A sapateira tem rodízios, estofado em cima e vira banco.'
+              ],
+              ficha: ['Área', 'Dimensões', 'Tipologia', 'Marcenaria', 'Autoria', 'Programas'] },
+            /* págs. 4 e 5 */ { tipo: 'dupla', foto: 3,
+              kicker: 'O teto',
+              texto: 'As manchas em verde-sálvia da parede da bancada continuam no teto, dentro do rebaixo de gesso em curva com LED na borda.' },
+            /* pág. 6 */ { tipo: 'foto-texto', foto: 2,
+              kicker: 'A entrevista',
+              titulo: 'O que a cliente pediu',
+              lista: [
+                ['Cama', 'Virada para a porta'],
+                ['Clean e LED', 'Poucos móveis no chão e luz de LED'],
+                ['Cores', 'As que ela escolheu: creme e tons de verde'],
+                ['Desenho', 'Um lugar só para desenhar, que antes ela não tinha'],
+                ['Tomadas', 'Três duplas, para ligar vários aparelhos dela']
+              ] },
+            /* pág. 7 */ { tipo: 'pranchas', fotos: [10, 9], kicker: 'Planta e vista ortogonal', fundo: '#F4EFE8' },
+            /* pág. 8 */ { tipo: 'contracapa' }
+          ]
+        }
+      },
+      // PROJETO 04 — Reforma Unifamiliar (em andamento)
       // andamento: true coloca a fita vermelha "EM ANDAMENTO" na capa.
       // Quando o projeto terminar, apague essa linha e troque a capa.
       {
@@ -5283,7 +5441,7 @@ body {
           ]
         }
       },
-      // PROJETO 04 — Interiores (em andamento)
+      // PROJETO 05 — Interiores (em andamento)
       {
         id: 'interiores-dopamine',
         title: 'Interiores Dopamine',
@@ -5325,7 +5483,7 @@ body {
           ]
         }
       },
-      // PROJETO 05 — Paisagismo (em andamento)
+      // PROJETO 06 — Paisagismo (em andamento)
       {
         id: 'paisagismo-residencial',
         title: 'Paisagismo Residencial',
@@ -5381,7 +5539,7 @@ body {
           ]
         }
       },
-      // PROJETO 06 — Móveis planejados (em andamento)
+      // PROJETO 07 — Móveis planejados (em andamento)
       {
         id: 'moveis-planejados-studio-3d',
         title: 'Móveis Planejados',
@@ -6703,9 +6861,12 @@ body {
         if (pagina.tipo === 'foto-texto') {
           if (!existe(pagina.foto)) return;
           usar(pagina.foto);
+          // "lista" (opcional): linhas [assunto, texto] embaixo do título, com o visual da ficha.
+          const lista = [].concat(pagina.lista || [])
+            .map(([assunto, texto]) => `<div><dt>${escTexto(assunto)}</dt><dd>${escTexto(texto)}</dd></div>`).join('');
           add(`<div class="rv rv-fluxo rv-fototexto">
             ${rvFoto(project, pagina.foto, { tarja: true })}
-            <div class="rv-bloco">${kicker}${titulo}<div class="rv-corpo">${rvParagrafos(pagina.texto, false)}</div></div>
+            <div class="rv-bloco">${kicker}${titulo}${pagina.texto ? `<div class="rv-corpo">${rvParagrafos(pagina.texto, false)}</div>` : ''}${lista ? `<dl class="rv-ficha">${lista}</dl>` : ''}</div>
             ${rvFolio(project, numero, nomeRevista)}
           </div>`);
           return;
@@ -7491,15 +7652,19 @@ body {
     function montarEtapas() {
       const dados = currentProject.etapas;
       // Só em projeto em andamento: ao apagar a linha "andamento", a página volta a mostrar as fotos.
-      const tem = Boolean(currentProject.andamento && dados && Array.isArray(dados.lista) && dados.lista.length);
+      // Com "junto: true", a linha aparece abaixo das fotos, sem tirar nada da página.
+      const junto = Boolean(dados && dados.junto && !currentProject.andamento);
+      const tem = Boolean((currentProject.andamento || junto) && dados && Array.isArray(dados.lista) && dados.lista.length);
       etapasSecao.hidden = !tem;
-      projectPage.classList.toggle('so-etapas', tem);
+      etapasSecao.classList.toggle('junto', junto);
+      projectPage.classList.toggle('so-etapas', tem && !junto);
+      montarFotosProntas(tem ? dados.fotosProntas : null);
       etapasLinha.innerHTML = '';
       etapasTamanho = '';
       if (!tem) return;
 
       // A descrição, que ficava no cartão ao lado da capa, vai para o painel Infos
-      terrainList.insertAdjacentHTML('afterbegin', `<p class="etapas-descricao">${escTexto(currentProject.description)}</p>`);
+      if (!junto) terrainList.insertAdjacentHTML('afterbegin', `<p class="etapas-descricao">${escTexto(currentProject.description)}</p>`);
 
       const lista = dados.lista;
       const prontas = lista.filter((e) => e.feito).length;
@@ -7524,12 +7689,27 @@ body {
       });
       etapasLinha.innerHTML = `<svg aria-hidden="true"></svg><ol${agora === 0 ? ' class="no-comeco"' : ''}>${lista.map((e, i) => `
         <li class="${lados[i]}${i === agora ? ' agora' : ''}">
-          <span class="etapas-quando">${escTexto([e.mes ? `Mês ${e.mes}` : '', e.feito ? 'pronto' : (e.situacao || 'falta')].filter(Boolean).join(', ').replace(/^./, (l) => l.toUpperCase()))}</span>
+          <span class="etapas-quando">${escTexto([e.mes ? `Mês ${e.mes}` : '', e.quando || (e.feito ? 'pronto' : (e.situacao || 'falta'))].filter(Boolean).join(', ').replace(/^./, (l) => l.toUpperCase()))}</span>
           <span class="etapas-titulo">${escTexto(e.nome)}</span>
         </li>`).join('')}</ol>`;
 
       etapasSecao.classList.remove('riscando');
       etapasSecao.classList.toggle('espera', 'IntersectionObserver' in window);
+    }
+
+    // Fotos da obra pronta: enquanto "fotos" está vazia, mostra os quadros reservados.
+    // Os números de "fotos" são a posição da imagem na lista "images" do projeto.
+    function montarFotosProntas(bloco) {
+      const caixa = document.getElementById('etapasFotos');
+      caixa.hidden = !bloco;
+      caixa.innerHTML = '';
+      if (!bloco) return;
+      const fotos = (bloco.fotos || []).filter((i) => (currentProject.images || [])[i]);
+      const vaga = `<div class="etapas-vaga"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>${escTexto(bloco.aviso || 'Em breve')}</span></div>`;
+      caixa.innerHTML = `<h3>${escTexto(bloco.titulo)}</h3><div class="etapas-fotos-grade">${fotos.length
+        ? fotos.map((i) => `<button class="etapas-foto" type="button" data-foto="${i}" aria-label="Ampliar ${escTexto(currentProject.images[i].title)}"><img src="${currentProject.images[i].src}" alt="${escTexto(textoAlt(currentProject.images[i], currentProject))}" loading="lazy"></button>`).join('')
+        : vaga.repeat(bloco.vagas || 3)}</div>`;
+      caixa.querySelectorAll('.etapas-foto').forEach((b) => b.addEventListener('click', () => openPhotoViewer(Number(b.dataset.foto))));
     }
 
     function desenharEtapas() {
@@ -7610,7 +7790,7 @@ body {
         }
         if (semRamos && i < lista.length - 1) {      // galhos soltos, só desenho
           const de = t[i] + (t[i + 1] - t[i]) * .3, ate = de + (emPe ? 44 : passo * .9);
-          const d = (i % 2 ? -1 : 1) * salto * .6;
+          const d = (i % 2 && (emPe || !dados.junto) ? -1 : 1) * salto * .6;   // "junto": galhos para baixo, longe dos textos
           risco(curva(de, (ate - de) * .6, d, ate), some(cinza, de, ate), 1.5, de, ate);
         }
       });

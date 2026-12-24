@@ -110,7 +110,7 @@ title: 'Salão Vitalina de Beleza',
 apelido: 'vitalina',
 ```
 
-- Com isso o link do projeto fica `.../#vitalina`. Os apelidos de hoje: `vitalina`, `quarto`, `reforma`, `dopamine`, `paisagismo` e `moveis`.
+- Com isso o link do projeto fica `.../#vitalina`. Os apelidos de hoje: `vitalina`, `quarto`, `artista`, `reforma`, `dopamine`, `paisagismo` e `moveis`.
 - O endereço comprido, gerado a partir do título (`#salao-vitalina-de-beleza`), continua abrindo o projeto. Links já enviados não quebram.
 - Use só letras minúsculas, sem acento e sem espaço. Não repita apelido entre projetos e não use `inicio`, `sobre`, `projetos`, `contato` nem `processo`. Se repetir, o projeto fica com o endereço comprido e o Console (F12) mostra um aviso.
 - Projeto sem a linha `apelido` usa o endereço comprido.
@@ -144,6 +144,9 @@ Projeto com `andamento: true` e o bloco `etapas` abre direto na linha do tempo, 
 - `encerra: 'Projeto antigo'`: desenha o caminho que ficou para trás naquela etapa.
 - `situacao`: troca a palavra "pronto" ou "falta" por outra, como "aguardando".
 - **Pulso roxo:** corre do começo até a bolinha roxa e para nela. Só passa adiante quando a etapa vira `feito: true`. Com tudo pronto, corre até o final. Velocidade: procure `const velocidade` no `index.html`.
+- `junto: true` (sem `andamento`): a linha aparece abaixo das fotos, sem tirar nada da página. Hoje: Quarto de uma Artista.
+- `quando`: o texto em cima do nome da etapa, como "30 de janeiro de 2027".
+- `fotosProntas`: quadros reservados para as fotos da obra. Quando elas chegarem, ponha as imagens no fim de `images` e escreva os números delas em `fotos: [11, 12, 13]`.
 - **Paisagismo, quando o cliente escolher:** marque a escolha com `feito: true` e apague a linha do caminho que não foi escolhido.
 
 ## Revista do projeto
@@ -187,7 +190,7 @@ revista: {
 - `colagem`: uma foto larga em cima e três embaixo (duas empilhadas à esquerda, uma em pé à direita). A ordem em `fotos` é: larga, esquerda de cima, esquerda de baixo, em pé. Aceita de 1 a 4 fotos. A legenda com os nomes é montada sozinha.
 - `texto`: `kicker` (linha pequena), `titulo`, `olho` (frase de abertura em itálico), `texto` (parágrafos) e `ficha`. Sem a linha `texto`, entra a descrição do projeto. Em `ficha`, liste as linhas de `info` que entram (`['Área', 'Tipologia']`) ou use `true` para todas.
 - `dupla`: uma foto atravessando as duas páginas, com um quadro de texto (`kicker` e `texto`). Precisa cair em **página par** (a da esquerda); fora disso vira página de foto inteira. No celular aparece como uma página só.
-- `foto-texto`: foto em cima, de ponta a ponta, e texto embaixo.
+- `foto-texto`: foto em cima, de ponta a ponta, e texto embaixo. No lugar do texto (ou junto) aceita `lista: [['Assunto', 'Texto'], ...]`, com o visual da ficha.
 - `pranchas`: até 3 imagens inteiras, sem corte, com o nome embaixo de cada uma. Em `fundo`, ponha a cor de fundo das imagens, para a página ficar da mesma cor (sem `fundo`, vale o `bg` da primeira imagem).
 - `foto`: uma foto ocupando a página inteira.
 - `contracapa`: logo, nome, cidade, uma frase e o Instagram (vêm de `const identidade`). O @ é um botão que abre o Instagram, com o mesmo link do botão da aba Contato. Para trocar a frase: `texto: 'Sua frase.'`.
@@ -319,6 +322,14 @@ modelo3dPosicao: 'lado',
 - O muro do jardim só aparece visto de dentro, para não tampar a fachada.
 - A origem do modelo ficou no canto externo da casa, na fachada da janela: a casa vai de x 0 a 3,70 e de z −3,10 a 0; o jardim, de z 0 a 2,00.
 - O projeto ainda não tem planta baixa em `drawings`, então a cena "Planta" não tem os botões dos cômodos. O comentário `comodos`, no `CONFIG`, mostra como ligar.
+
+### Quarto de uma Artista (reforma)
+
+- Bloco "PROJETO 03" em `const projects`. Fotos, capa e planta: `assets/quarto-desenhista-*.jpg`. Selos da revista: `selo-pintura`, `selo-linho`, `selo-madeira` e `selo-quadro`.
+- Visualizador: `viewer3d-quarto-desenhista.html`. Modelo: `assets/quarto-desenhista-modelo.glb` (4,2 MB), com porta de correr.
+- Cenas: "Bancada", "Cama" e "Planta". Grupos: `Piso`, `Teto`, `LadoPorta`, `LadoJanela`, `LadoCama`, `LadoCabeceira`, `Mobiliario` e `Cabeceira`.
+- A capa é a vista em perspectiva da bancada, em pé (1200 × 1960 px) sobre fundo sálvia claro (`#E2EAE6`), como a do Quarto Maria. A revista segue o mesmo molde de 8 páginas.
+- Quando a porta for escolhida, a pág. 6 da revista ("O que a cliente pediu") não muda; tire de `images` as fotos da porta que não ficou (depois confira os números de `foto` e `fotos`).
 
 ### O que editar no viewer3d-vitalina.html
 
