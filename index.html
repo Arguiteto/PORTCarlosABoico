@@ -4596,6 +4596,23 @@ body {
     .hp-leve .hp-poster { will-change: transform; box-shadow: none; }
     .hp-leve .hp-poster::after { display: none; }
     .hp-legenda { text-align: center; min-height: 72px; padding-inline: 16px; }
+    /* Zoom e proteção das imagens */
+    .lightbox-media .lightbox-img, .drawing-full-image .drawing-full-img { transform-origin: 50% 50%; cursor: zoom-in; }
+    .lightbox-media.is-ampliada, .lightbox-media.is-ampliada .lightbox-img, .drawing-full-image.is-ampliada, .drawing-full-image.is-ampliada .drawing-full-img { cursor: grab; }
+    .is-ampliada.is-movendo, .is-ampliada.is-movendo img { cursor: grabbing !important; }
+    .lightbox-media.is-ampliada .selo-croqui { opacity: 0; }
+    .lightbox, .drawing-full { user-select: none; -webkit-user-select: none; }
+    img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+    .dica-zoom { display: none; }
+    @media (hover: hover) and (pointer: fine) { .dica-zoom { display: inline; opacity: .8; } }
+    .drawing-full .dica-zoom { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font: 12px Arial, Helvetica, sans-serif; color: var(--muted); }
+    @media print {
+      .project-view .media-block, .lightbox, .drawing-full, .drawings-panel, .revista-livro, .etapas-foto, .hp-palco, .project-index-cover { visibility: hidden !important; }
+      .project-view .media-block *, .lightbox *, .drawing-full *, .drawings-panel *, .revista-livro *, .etapas-foto *, .hp-palco *, .project-index-cover * { visibility: hidden !important; }
+    }
+    .project-view .vertical-carousel-track { touch-action: pan-y pinch-zoom; }
+    .cartoes-insta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(28px, 4vw, 44px); }
+    .cartoes-insta .chaos-float { margin-top: 0; box-sizing: border-box; }
     .hp-titulo, .hp-sub { transition: opacity .38s ease; }
     .hp-legenda.is-trocando .hp-titulo, .hp-legenda.is-trocando .hp-sub { opacity: 0; transition: opacity .18s ease; }
     .hp-titulo { margin: 0 0 6px; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; color: var(--hp-ink); }
@@ -4676,9 +4693,14 @@ body {
     .pasta-aba[data-system-page="sobre"], body.page-sobre footer { --letra: var(--letra-sobre); }
     .pasta-aba[data-system-page="contato"], body.page-contato footer { --letra: var(--letra-contato); }
     /* Lista de projetos: capa presa abaixo das abas e, em tela média, nome em cima e dados embaixo */
-    @media (min-width: 761px) { .project-index-cover { top: calc(var(--pasta-h) + 20px) !important; } }
+    /* A moldura tem a proporção do cartaz (600 × 980): a capa aparece inteira e cabe na altura da tela */
+    .project-index-cover { height: auto !important; min-height: 0 !important; aspect-ratio: 600 / 980; }
+    @media (min-width: 761px) {
+      .project-index { --capa-w: max(210px, min(34vw, 470px, calc((100vh - var(--pasta-h) - 44px) / 1.633))); grid-template-columns: var(--capa-w) minmax(0, 1fr) !important; }
+      .project-index-cover { top: calc(var(--pasta-h) + 20px) !important; width: 100%; }
+    }
+    @media (max-width: 760px) { .project-index-cover { width: min(100%, calc(66vh / 1.633)); margin-inline: auto; } }
     @media (min-width: 761px) and (max-width: 1180px) {
-      .project-index { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr) !important; }
       .project-index-row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 8px 18px !important; }
       .project-index-row strong { grid-column: 1 / -1; }
     }
@@ -4922,9 +4944,9 @@ body {
     </article>
 
     <h2>Contato</h2>
-    <p><a href="https://wa.me/message/DAOAAENEEHYBA1">Solicitar orçamento pelo WhatsApp</a></p>
+    <p><a href="https://wa.me/message/DAOAAENEEHYBA1">Consultoria de interiores pelo WhatsApp</a></p>
     <p><a href="mailto:carlos.arquitetocg@hotmail.com">carlos.arquitetocg@hotmail.com</a></p>
-    <p><a href="https://www.instagram.com/boicostar_/">Instagram @boicostar_</a></p>
+    <p><a href="https://www.instagram.com/arg_boicostar/">Instagram @arg_boicostar</a></p>
   </section>
 
   <!-- ── PÁGINAS INTERNAS DO MENU: SOBRE MIM / PROJETOS / CONTATO ── -->
@@ -5072,6 +5094,7 @@ body {
       </div>
       <div class="lightbox-caption">
         <span id="lightboxCaption"></span>
+        <span class="dica-zoom">Ctrl + rolagem para ampliar</span>
         <span id="lightboxCounter"></span>
       </div>
     </div>
@@ -5083,6 +5106,7 @@ body {
       <p class="drawing-full-title" id="drawingFullTitle"></p>
       <button class="drawing-full-close" type="button" id="closeDrawingFull" aria-label="Fechar desenho">×</button>
       <div class="drawing-full-image" id="drawingFullImage"></div>
+      <span class="dica-zoom">Ctrl + rolagem para ampliar</span>
     </div>
   </div>
 
@@ -5878,13 +5902,13 @@ body {
       estado: 'MS',
       areas: ['Arquitetura e Urbanismo', 'Design de interiores', 'Paisagismo', 'Mobiliário', 'Ilustração'],
       // Links dos seus perfis (Instagram, LinkedIn, Behance...), cada um entre aspas, separados por vírgula.
-      // O do Instagram também vira botão na aba Contato.
+      // O do Instagram também vira cartão na aba Contato.
       // Exemplo: perfis: ['https://www.instagram.com/seu_perfil', 'https://www.linkedin.com/in/seu-perfil'],
-      perfis: ['https://www.instagram.com/boicostar_/'],
+      perfis: ['https://www.instagram.com/arg_boicostar/'],
       whatsapp: 'https://wa.me/message/DAOAAENEEHYBA1',
       email: 'carlos.arquitetocg@hotmail.com'
     };
-    // Instagram: o primeiro link de "perfis" que for do Instagram vira botão na aba Contato.
+    // Instagram: o primeiro link de "perfis" que for do Instagram vira cartão na aba Contato.
     const perfilInstagram = (identidade.perfis || []).find((link) => /instagram\.com/i.test(link)) || '';
     const arrobaInstagram = perfilInstagram ? '@' + perfilInstagram.split(/[?#]/)[0].replace(/\/+$/, '').split('/').pop() : '';
 
@@ -5985,6 +6009,7 @@ body {
     let projectAutoRestartTimer = null;
     let autoScrollFrame = null;
     let projectAutoPaused = false;
+    let projectEmbalo = 0;       // muda a cada parada: encerra o embalo do dedo que ainda estiver andando
     let projectAutoX = 0;
     let projectAutoLastTs = 0;
     const projectAutoSpeed = 85; // px por segundo
@@ -6552,14 +6577,25 @@ body {
       `).join('');
       const actionHtml = page.action ? `
         <div class="system-actions">
-          <a class="button primary" href="${identidade.whatsapp}" target="_blank" rel="noopener">Solicitar orçamento</a>
+          <a class="button primary" href="${identidade.whatsapp}" target="_blank" rel="noopener">Consultoria de interiores</a>
           <a class="button" href="mailto:${identidade.email}">${identidade.email}</a>
-          ${perfilInstagram ? `<a class="button" href="${escTexto(perfilInstagram)}" target="_blank" rel="noopener me">Instagram ${escTexto(arrobaInstagram)}</a>` : ''}
         </div>
       ` : '';
 
-      // Botao flutuante do parceiro CHAOS Decor Labs (so na pagina Contato).
+      // Cartões de Instagram (só na página Contato): o perfil do Carlos e o da CHAOS Decor Labs.
+      // A foto do perfil está escrita aqui dentro; para trocar, ponha o caminho de uma imagem, como 'assets/perfil.jpg'.
+      const fotoPerfil = 'data:image/jpeg;base64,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';
       const chaosHtml = pageId === 'contato' ? `
+        <div class="cartoes-insta">
+        ${perfilInstagram ? `<a class="chaos-float" href="${escTexto(perfilInstagram)}"
+           target="_blank" rel="noopener me" aria-label="Abrir o Instagram de Carlos Boico">
+          <span class="chaos-float-logo"><img src="${fotoPerfil}" alt="Carlos Boico" decoding="async"></span>
+          <span class="chaos-float-texto">
+            <strong>Carlos Boico</strong>
+            <span>${escTexto(arrobaInstagram)} no Instagram</span>
+          </span>
+          <span class="chaos-float-seta" aria-hidden="true">&#8599;</span>
+        </a>` : ''}
         <a class="chaos-float" href="https://www.instagram.com/chaos_decorlabs?igsi=dXEwcnMzbzY1dDF5&utm_source=qr"
            target="_blank" rel="noopener noreferrer" aria-label="Abrir o Instagram da CHAOS Decor Labs">
           <span class="chaos-float-logo">
@@ -6571,6 +6607,7 @@ body {
           </span>
           <span class="chaos-float-seta" aria-hidden="true">&#8599;</span>
         </a>
+        </div>
       ` : '';
 
       systemBody.innerHTML = `
@@ -6619,6 +6656,8 @@ body {
 
       renderProjectPage();
       stopAutoCarousel();
+      projectAutoX = 0;                                         // projeto novo começa na primeira foto
+      projectPhotoTrack.style.removeProperty('transform');
 
       homeView.classList.add('is-hidden');
       systemPage.classList.remove('is-active');
@@ -6737,22 +6776,20 @@ body {
       montarPainelDesenhos('desenhos');
 
       currentPhotoIndex = 0;
-      updateVerticalCarousel(true);
+      updateVerticalCarousel();
     }
 
-    function updateVerticalCarousel(instant = false) {
+    function updateVerticalCarousel() {
       const mediaItems = projectPhotoTrack.querySelectorAll('.media-block');
       if (!mediaItems.length) return;
 
       const activeItem = mediaItems[currentPhotoIndex];
       if (activeItem) {
         projectPhotoTrack.classList.remove('is-auto-scrolling');
-        // Só alinha o carrossel quando ele está inteiro na tela. Com a página rolada (por
-        // exemplo, ao ampliar uma foto a partir da revista), alinhar faria a página subir
-        // sozinha por trás da foto ampliada.
-        const quadro = activeItem.getBoundingClientRect();
-        const carrosselNaTela = quadro.top >= 0 && quadro.bottom <= window.innerHeight;
-        if (carrosselNaTela) activeItem.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+        // Leva o carrossel até a foto só na horizontal (a página não rola por trás da foto ampliada).
+        projectPhotoTrack.parentElement.scrollLeft = 0;
+        projectAutoX = Math.max(0, activeItem.offsetLeft - mediaItems[0].offsetLeft);
+        if (currentProject.images.length > 1) applyProjectTrackTransform(projectAutoX);
       }
 
       projectDots.querySelectorAll('button').forEach((dot, index) => {
@@ -6848,24 +6885,23 @@ body {
       // referência e as setas da ampliação voltavam para o começo. Ao fechar a foto, ele recomeça.
       if (photoLightbox.classList.contains('is-open')) return;
       projectAutoPaused = false;
-      if (currentProject.images.length > 1) {
-        projectAutoX = 0;
+      if (currentProject.images.length > 1) {   // continua de onde parou
         projectAutoLastTs = 0;
         projectPhotoTrack.scrollLeft = 0;
         projectPhotoTrack.classList.add('is-auto-scrolling');
-        applyProjectTrackTransform(0);
+        applyProjectTrackTransform(projectAutoX);
         autoScrollFrame = window.requestAnimationFrame(animateProjectCarousel);
       }
     }
 
     function stopAutoCarousel() {
+      projectEmbalo++;
       if (projectAutoRestartTimer) window.clearTimeout(projectAutoRestartTimer);
       projectAutoRestartTimer = null;
       if (autoScrollFrame) window.cancelAnimationFrame(autoScrollFrame);
       autoScrollFrame = null;
       projectAutoLastTs = 0;
       projectPhotoTrack.classList.remove('is-auto-scrolling');
-      projectPhotoTrack.style.removeProperty('transform');
     }
 
     function restartAutoCarousel() {
@@ -7120,6 +7156,79 @@ body {
         document.body.classList.remove('modal-open');
       }
     }
+
+    // ── 12A. ZOOM DAS FOTOS E DESENHOS (Ctrl + rolagem) ───
+    // Com a imagem aberta: Ctrl + rolagem (ou pinça no touchpad) amplia onde está o mouse, arrastar move,
+    // dois cliques ampliam e voltam. Na página do projeto, Ctrl + rolagem em cima da foto já abre ela ampliando.
+    const ZOOM_MAX = 6;
+    const zoomFoto = { img: null, s: 1, x: 0, y: 0 };
+    function quadroDoZoom() {
+      const quadro = drawingFull.classList.contains('is-open') ? drawingFullImage
+        : photoLightbox.classList.contains('is-open') ? lightboxMedia : null;
+      const img = quadro && quadro.querySelector('img');
+      if (!img) return null;
+      if (zoomFoto.img !== img) Object.assign(zoomFoto, { img, s: 1, x: 0, y: 0 });   // imagem nova começa no tamanho normal
+      return quadro;
+    }
+    function ampliarFoto(quadro, escala, clientX, clientY) {
+      const r = quadro.getBoundingClientRect(), z = zoomFoto;
+      const s = Math.max(1, Math.min(ZOOM_MAX, escala));
+      const cx = Math.max(-r.width / 2, Math.min(r.width / 2, clientX - r.left - r.width / 2));
+      const cy = Math.max(-r.height / 2, Math.min(r.height / 2, clientY - r.top - r.height / 2));
+      z.x = cx - (cx - z.x) * s / z.s; z.y = cy - (cy - z.y) * s / z.s; z.s = s;
+      aplicarZoom(quadro);
+    }
+    function aplicarZoom(quadro) {
+      const z = zoomFoto, lx = quadro.clientWidth * (z.s - 1) / 2, ly = quadro.clientHeight * (z.s - 1) / 2;
+      z.x = Math.max(-lx, Math.min(lx, z.x)); z.y = Math.max(-ly, Math.min(ly, z.y));
+      z.img.style.transform = z.s > 1 ? `translate(${z.x.toFixed(1)}px, ${z.y.toFixed(1)}px) scale(${z.s.toFixed(3)})` : '';
+      quadro.classList.toggle('is-ampliada', z.s > 1);
+    }
+    window.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey) return;
+      let quadro = quadroDoZoom();
+      if (!quadro) {
+        const alvo = e.target.closest && e.target.closest('.project-view .media-block, .drawing-card, .etapas-foto, [data-rv-foto]');
+        if (!alvo) return;                                      // fora das imagens, o zoom do navegador continua normal
+        e.preventDefault();
+        if (e.deltaY >= 0) return;
+        if (alvo.dataset.rvFoto !== undefined) openPhotoViewer(Number(alvo.dataset.rvFoto)); else alvo.click();
+        quadro = quadroDoZoom();
+        if (!quadro) return;
+      }
+      e.preventDefault();
+      const passo = Math.max(-60, Math.min(60, e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY));
+      ampliarFoto(quadro, zoomFoto.s * Math.exp(-passo * .005), e.clientX, e.clientY);
+    }, { passive: false });
+    [lightboxMedia, drawingFullImage].forEach((quadro) => {
+      let ini = null;
+      quadro.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || e.button !== 0 || !quadroDoZoom() || zoomFoto.s === 1) return;
+        ini = [e.clientX - zoomFoto.x, e.clientY - zoomFoto.y];
+        try { quadro.setPointerCapture(e.pointerId); } catch (_) {}
+        quadro.classList.add('is-movendo');
+      });
+      quadro.addEventListener('pointermove', (e) => {
+        if (!ini || !quadroDoZoom()) return;
+        zoomFoto.x = e.clientX - ini[0]; zoomFoto.y = e.clientY - ini[1];
+        aplicarZoom(quadro);
+      });
+      const fim = () => { ini = null; quadro.classList.remove('is-movendo'); };
+      quadro.addEventListener('pointerup', fim);
+      quadro.addEventListener('pointercancel', fim);
+      quadro.addEventListener('dblclick', (e) => {
+        if (quadroDoZoom()) ampliarFoto(quadro, zoomFoto.s > 1 ? 1 : 2.5, e.clientX, e.clientY);
+      });
+    });
+
+    // ── 12A-2. PROTEÇÃO DAS IMAGENS ───────────────────────
+    // Tira o "Salvar imagem como", o arrastar para fora e a impressão (CSS @media print).
+    // Isso só dificulta: nenhum site consegue impedir o print da tela.
+    const AREAS_PROTEGIDAS = '.project-view .media-block, .lightbox, .drawing-full, .drawing-card, .revista-livro, .etapas-foto, .hp-poster, .project-index-cover';
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest && !e.target.closest('a') && (e.target.closest(AREAS_PROTEGIDAS) || e.target.tagName === 'IMG')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
     // ── 12B. MODELO 3D ────────────────────────────────────
     // O visualizador (viewer3d-nome.html) roda num iframe dentro do quadro da página
@@ -7981,7 +8090,7 @@ body {
       });
       linhas.push('');
       linhas.push(`<h2>${escTexto(systemPages.contato.title)}</h2>`);
-      linhas.push(`<p><a href="${escTexto(identidade.whatsapp)}">Solicitar orçamento pelo WhatsApp</a></p>`);
+      linhas.push(`<p><a href="${escTexto(identidade.whatsapp)}">Consultoria de interiores pelo WhatsApp</a></p>`);
       linhas.push(`<p><a href="mailto:${escTexto(identidade.email)}">${escTexto(identidade.email)}</a></p>`);
       if (perfilInstagram) linhas.push(`<p><a href="${escTexto(perfilInstagram)}">Instagram ${escTexto(arrobaInstagram)}</a></p>`);
       return linhas.join('\n');
@@ -8105,17 +8214,72 @@ body {
       openPhotoViewer(Number(media.dataset.photoIndex));
     });
 
-    projectPhotoTrack.addEventListener('pointerdown', () => {
+    // No celular: as fotos passam com o dedo e, ao soltar, voltam a andar sozinhas de onde pararam.
+    let dedo = null, fimDoDedo = 0;
+    const irParaX = (x) => {
+      const volta = getProjectLoopDistance() || 1;
+      projectAutoX = ((x % volta) + volta) % volta;
+      applyProjectTrackTransform(projectAutoX);
+    };
+    projectPhotoTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' || !e.isPrimary || currentProject.images.length < 2) return;
+      stopAutoCarousel();
+      dedo = { id: e.pointerId, x0: e.clientX, y0: e.clientY, ini: projectAutoX, ux: e.clientX, ut: e.timeStamp, v: 0, moveu: false };
+    });
+    projectPhotoTrack.addEventListener('pointermove', (e) => {
+      if (!dedo || e.pointerId !== dedo.id) return;
+      if (!dedo.moveu) {
+        if (Math.abs(e.clientX - dedo.x0) < 5) return;
+        dedo.moveu = true; dedo.x0 = e.clientX;
+        try { projectPhotoTrack.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      const dt = Math.max(1, e.timeStamp - dedo.ut);
+      dedo.v = dedo.v * .6 + (e.clientX - dedo.ux) / dt * .4;
+      dedo.ux = e.clientX; dedo.ut = e.timeStamp;
+      irParaX(dedo.ini - (e.clientX - dedo.x0));
+    });
+    const soltarDedo = (e) => {
+      if (!dedo || e.pointerId !== dedo.id) return;
+      const d = dedo; dedo = null;
+      if (!d.moveu) { restartAutoCarousel(); return; }
+      fimDoDedo = performance.now();
+      let v = e.timeStamp - d.ut > 90 ? 0 : Math.max(-2.5, Math.min(2.5, d.v)), ant = performance.now();
+      const meuEmbalo = projectEmbalo;
+      (function desliza(agora) {                                // embalo depois de soltar
+        if (meuEmbalo !== projectEmbalo || !projectPage.classList.contains('is-active')) return;
+        const dt = Math.max(0, Math.min(40, agora - ant)); ant = agora;
+        irParaX(projectAutoX - v * dt); v *= Math.exp(-dt / 260);
+        if (Math.abs(v) > .03) requestAnimationFrame(desliza); else restartAutoCarousel();
+      })(ant);
+    };
+    projectPhotoTrack.addEventListener('pointerup', soltarDedo);
+    projectPhotoTrack.addEventListener('pointercancel', soltarDedo);
+    projectPhotoTrack.addEventListener('click', (e) => {        // passar o dedo não abre a foto
+      if (performance.now() - fimDoDedo < 350) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    let eixoFoto = '';
+    projectPhotoTrack.addEventListener('touchstart', () => { eixoFoto = ''; }, { passive: true });
+    projectPhotoTrack.addEventListener('touchmove', (e) => {
+      if (!dedo || e.touches.length > 1) return;
+      const dx = Math.abs(e.touches[0].clientX - dedo.x0), dy = Math.abs(e.touches[0].clientY - dedo.y0);
+      if (!eixoFoto && Math.max(dx, dy) >= 3) eixoFoto = dedo.moveu || dx > dy * .6 ? 'x' : 'y';
+      if (eixoFoto === 'x' && e.cancelable) e.preventDefault();
+    }, { passive: false });
+
+    projectPhotoTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
       projectAutoPaused = true;
       projectPhotoTrack.classList.add('is-paused');
       stopAutoCarousel();
     });
 
-    projectPhotoTrack.addEventListener('pointerup', () => {
+    projectPhotoTrack.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch') return;
       projectPhotoTrack.classList.remove('is-paused');
       restartAutoCarousel();
     });
-    projectPhotoTrack.addEventListener('pointerleave', () => {
+    projectPhotoTrack.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
       projectPhotoTrack.classList.remove('is-paused');
       restartAutoCarousel();
     });
@@ -8604,7 +8768,13 @@ body {
     let ultimaInteracao = 0, ultimoAuto = performance.now(), rodaAcum = 0, rodaTimer = null;
 
     let passoCache = 0;   // medir a largura a cada quadro força o navegador a recalcular a página
-    const larguraPasso = () => passoCache || (passoCache = posters[0].offsetWidth + GAP);
+    const larguraPasso = () => {
+      if (passoCache) return passoCache;
+      const larg = posters[0].offsetWidth;                    // 0 quando o hall está escondido (dentro de um projeto): não guarda
+      return larg ? (passoCache = larg + GAP) : GAP;
+    };
+    // O hall voltou à tela ou mudou de tamanho: mede de novo e redesenha
+    if (window.ResizeObserver) new ResizeObserver(() => { passoCache = 0; jaParado = false; }).observe(posters[0]);
     window.addEventListener('resize', () => { passoCache = 0; });
     const parado = () => { ultimaInteracao = performance.now(); };
 
@@ -8685,7 +8855,7 @@ body {
       const visivel = !homeEl.classList.contains('is-hidden') && !document.hidden;
       if (visivel) {
         if (!arrastando) {
-          if (!calmo.matches && !palco.matches(':hover') && t - ultimaInteracao > 2000 && t - ultimoAuto > 3000) {
+          if (!calmo.matches && (leve || !palco.matches(':hover')) && t - ultimaInteracao > 2000 && t - ultimoAuto > 3000) {
             alvo = Math.round(alvo) + 1; ultimoAuto = t;
           }
           const antes = pos;
@@ -8732,7 +8902,7 @@ body {
     faixa.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || !e.isPrimary) return;
       if (e.pointerType !== 'touch' && !palco.contains(e.target)) return;
-      base = Math.round(alvo); rastro.length = 0;
+      base = Math.round(alvo); rastro.length = 0; toqueX = e.clientX; toqueY = e.clientY; eixo = '';
       arrastando = true; moveu = false;
       inicioX = ultX = e.clientX; ultT = e.timeStamp; inicioPos = pos; velToque = 0;
       alvoToque = e.target.closest('.hp-poster');
