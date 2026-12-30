@@ -5364,6 +5364,22 @@ body {
         // montada em pé sobre o fundo claro dela, com respiro em volta, para o projeto ser
         // reconhecido de longe. Aparece no hall, na aba Projetos e na capa da revista.
         src: 'assets/quarto-maria-capa.jpg',
+        // CARTAZ DO HALL: aqui a capa é outra (render noturno, com a arandela da cama no centro).
+        cartaz: {
+          imagem: 'assets/quarto-maria-capa-noite.jpg',
+          titulo: 'Projeto 100% autoral'
+        },
+        // ETAPAS abaixo das fotos ("junto: true"). Tudo feito: a linha sai cheia e o pulso corre até o fim.
+        etapas: {
+          junto: true,
+          prazo: 'Projeto 100% autoral',
+          lista: [
+            { nome: 'Início da obra', posicao: .125, feito: true, quando: '10 de outubro de 2026' },
+            { nome: 'Visita técnica', posicao: .375, feito: true, quando: '13 de outubro de 2026' },
+            { nome: 'Pontos elétricos novos', posicao: .625, feito: true, quando: '15 de outubro de 2026' },
+            { nome: 'Obra finalizada e projeto entregue', posicao: .875, feito: true, quando: '15 de outubro de 2026' }
+          ]
+        },
         // MODELO 3D: visualizador próprio do projeto (cenas Fachada e Planta).
         // O modelo fica em assets/quarto-maria-modelo.glb, já aliviado para a web.
         modelo3d: 'viewer3d-quarto-maria.html',
@@ -8667,7 +8683,7 @@ body {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'hp-poster'; b.dataset.i = i;
       b.setAttribute('aria-label', 'Abrir ' + p.title + (p.meta ? ' — ' + p.meta : ''));
-      b.innerHTML = '<img src="' + p.src + '" alt="" draggable="false" decoding="async">';
+      b.innerHTML = '<img src="' + ((p.cartaz && p.cartaz.imagem) || p.src) + '" alt="" draggable="false" decoding="async">';
       if (p.cartaz) {   // texto no pé da capa (o <img> continua sendo o primeiro filho)
         const h = new Date();
         const hoje = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
