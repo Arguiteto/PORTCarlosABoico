@@ -4640,6 +4640,25 @@ body {
       --serra: linear-gradient(#000 0 0) center / calc(100% - var(--s) * 1.3) calc(100% - var(--s) * 1.3) no-repeat, radial-gradient(circle calc(var(--s) * .56) at 50% 50%, #0000 98%, #000) calc(var(--s) * -1) calc(var(--s) * -1) / calc(var(--s) * 2) calc(var(--s) * 2) round; -webkit-mask: var(--serra); mask: var(--serra); }
     .hab-selo .hab-frente svg { margin-bottom: 7px; padding: 19% 14% 10%; border-radius: var(--canto) var(--canto) 0 0; }
     .hab-selo .hab-logo { left: 18%; top: 15%; height: clamp(10px, 1vw, 14px); }
+    /* COMPUTADOR: tudo numa tela, só os cartões, cinco em cima e quatro no meio embaixo. O título fica só para leitor de tela */
+    @media (min-width: 861px) {
+      .system-view[data-page="habilidades"] { box-sizing: border-box; height: max(calc(100svh - var(--pasta-h)), 420px) !important; min-height: 0 !important; padding-bottom: 54px !important; }
+      .system-view[data-page="habilidades"] .system-shell { box-sizing: border-box; height: 100% !important; min-height: 0 !important; padding: clamp(20px, 4.6svh, 50px) clamp(10px, 1.6vw, 30px) !important; }
+      .system-view[data-page="habilidades"] :is(.system-grid, #systemBody) { height: 100%; }
+      body.page-habilidades { position: relative; }
+      body.page-habilidades.pasta-aberta footer { position: absolute; left: 0; right: 0; bottom: 0; padding-block: 0 19px !important; border: 0 !important; }
+      .hab { height: 100%; grid-template: repeat(2, minmax(0, 1fr)) / repeat(10, minmax(0, 1fr)); align-items: stretch; gap: clamp(18px, 5svh, 56px) 0; }
+      .hab-item { grid-column: span 2; margin: 0 clamp(10px, 1.45vw, 28px); } .hab-item:nth-child(6) { grid-column: 2 / span 2; }
+      .hab-pastas { display: contents; }
+      .hab h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .hab-pasta { aspect-ratio: auto; height: 100%; container-type: size; }
+      .hab-frente svg { padding: min(17cqw, 15cqh) 14cqw min(11cqw, 9cqh); }
+      .hab-frente b { font-size: clamp(13px, 7.2cqw, 20px); } .hab-frente span { font-size: clamp(12px, 5.8cqw, 16px); }
+      .hab-cartaz .hab-frente b { font-size: clamp(13.5px, 8.2cqw, 23px); } .hab-cartaz .hab-frente span { font-size: clamp(12px, 6.2cqw, 17px); }
+      .hab-cartaz .hab-frente svg { --l: min(86cqw, 66cqh); width: var(--l); height: var(--l); right: calc(var(--l) * -.24); bottom: calc(var(--l) * -.24); padding: 0; }
+      .hab-selo .hab-frente svg { padding: min(16cqw, 14cqh) 12cqw min(9cqw, 8cqh); }
+    }
+    @media (min-width: 861px) and (min-height: 480px) { html:has(body.page-habilidades.pasta-aberta) { overflow-y: hidden !important; } }
     @media (max-width: 860px) {
       .hab { display: block; }
       .hab-pastas { margin: 24px auto 0; max-width: 560px; gap: 20px 10px; }
@@ -5310,7 +5329,7 @@ body {
       function entrar(itens) {
         if (calmo.matches || !itens[0].animate) return;
         const n = itens.length, solta = 'cubic-bezier(.2, .85, .25, 1)';
-        const centros = itens.map((el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }), [mx, my] = centros[Math.floor(n / 2)];
+        const centros = itens.map((el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }), meio = (k) => (Math.min(...centros.map((c) => c[k])) + Math.max(...centros.map((c) => c[k]))) / 2, mx = meio(0), my = meio(1);
         const leve = 'drop-shadow(0 2px 2px rgba(60, 40, 20, .07))', cheia = 'drop-shadow(0 8px 9px rgba(60, 40, 20, .24))';
         itens.forEach((el, i) => {
           const dx = mx - centros[i][0], dy = my - centros[i][1];
