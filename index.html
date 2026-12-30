@@ -8765,7 +8765,7 @@ body {
     const onda = document.getElementById('hpOnda');
     let arrastando = false, inicioX = 0, inicioPos = 0, moveu = false, alvoToque = null;
     let ultX = 0, ultT = 0, velToque = 0;
-    let ultimaInteracao = 0, ultimoAuto = performance.now(), rodaAcum = 0, rodaTimer = null;
+    let ultimaInteracao = 0, pausa = 2000, ultimoAuto = performance.now(), rodaAcum = 0, rodaTimer = null;
 
     let passoCache = 0;   // medir a largura a cada quadro força o navegador a recalcular a página
     const larguraPasso = () => {
@@ -8855,8 +8855,8 @@ body {
       const visivel = !homeEl.classList.contains('is-hidden') && !document.hidden;
       if (visivel) {
         if (!arrastando) {
-          if (!calmo.matches && (leve || !palco.matches(':hover')) && t - ultimaInteracao > 2000 && t - ultimoAuto > 3000) {
-            alvo = Math.round(alvo) + 1; ultimoAuto = t;
+          if (!calmo.matches && (leve || !palco.matches(':hover')) && t - ultimaInteracao > pausa && t - ultimoAuto > 3000) {
+            alvo = Math.round(alvo) + 1; ultimoAuto = t; giroEm = t;
           }
           const antes = pos;
           if (calmo.matches) { pos = alvo; mola = 0; }
@@ -8884,6 +8884,8 @@ body {
        e o gesto de lado não rola a página. DESLIZE = distância mínima em px. */
     const DESLIZE = 24;
     const faixa = palco.closest('.hall-posteres');
+    let giroEm = -1e9;                                          // hora do último giro automático
+    let pico = 0;                                               // maior distância do dedo no gesto
     let base = 0, toqueX = 0, toqueY = 0, eixo = '';
     const rastro = [];                                          // últimos pontos, para medir a velocidade
     faixa.addEventListener('touchstart', (e) => {
@@ -8902,7 +8904,10 @@ body {
     faixa.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || !e.isPrimary) return;
       if (e.pointerType !== 'touch' && !palco.contains(e.target)) return;
-      base = Math.round(alvo); rastro.length = 0; toqueX = e.clientX; toqueY = e.clientY; eixo = '';
+      // Dedo pousou com o giro automático em curso: vale o cartaz que a pessoa estava vendo antes dele
+      base = Math.round(alvo) - (e.pointerType === 'touch' && performance.now() - giroEm < 600 ? 1 : 0);
+      giroEm = -1e9; pico = 0; pausa = e.pointerType === 'touch' ? 6000 : 2000;
+      rastro.length = 0; toqueX = e.clientX; toqueY = e.clientY; eixo = '';
       arrastando = true; moveu = false;
       inicioX = ultX = e.clientX; ultT = e.timeStamp; inicioPos = pos; velToque = 0;
       alvoToque = e.target.closest('.hp-poster');
@@ -8920,7 +8925,7 @@ body {
       }
       if (!moveu) return;
       const antes = pos;
-      if (toque) { rastro.push([e.timeStamp, e.clientX]); if (rastro.length > 6) rastro.shift(); }
+      if (toque) { if (Math.abs(e.clientX - toqueX) > Math.abs(pico)) pico = e.clientX - toqueX; rastro.push([e.timeStamp, e.clientX]); if (rastro.length > 6) rastro.shift(); }
       pos = inicioPos - (e.clientX - inicioX) / larguraPasso();
       const dt = Math.max(1, e.timeStamp - ultT);
       velToque = (e.clientX - ultX) / dt;                       // px/ms
@@ -8935,9 +8940,11 @@ body {
         const a = rastro[0], z = rastro[rastro.length - 1];
         const v = a && e.timeStamp - z[0] < 80 ? (z[1] - a[1]) / Math.max(1, z[0] - a[0]) : 0;   // px/ms
         const andou = toqueX - z[1];                            // positivo = próximo
-        const lado = Math.abs(v) > 0.25 ? -Math.sign(v) : Math.abs(andou) > DESLIZE ? Math.sign(andou) : 0;
-        const volta = lado && Math.sign(andou) !== lado;        // puxou e devolveu: fica onde estava
-        alvo = !lado || volta ? base : lado > 0 ? Math.max(base + 1, Math.round(pos)) : Math.min(base - 1, Math.round(pos));
+        // O lado é o do caminho do dedo; o gancho do polegar ao soltar não conta. Devolveu quase tudo: fica onde estava.
+        const devolveu = Math.abs(andou) < Math.abs(pico) * 0.5;
+        const minimo = Math.abs(v) > 0.25 ? 10 : DESLIZE;       // deslize rápido pode ser mais curto
+        const lado = !devolveu && Math.abs(andou) > minimo ? Math.sign(andou) : 0;
+        alvo = !lado ? base : lado > 0 ? Math.max(base + 1, Math.round(pos)) : Math.min(base - 1, Math.round(pos));
         mola = Math.max(-0.06, Math.min(0.06, -v * 16 / larguraPasso()));
       } else if (moveu) {
         const lanc = -velToque * 180 / larguraPasso();          // arremesso
@@ -8953,7 +8960,8 @@ body {
     }
     faixa.addEventListener('pointerup', soltar);
     faixa.addEventListener('pointercancel', soltar);
-    palco.addEventListener('lostpointercapture', soltar);
+    // Só quando o próprio palco perde o dedo. O aviso que sobe do cartaz (o toque passando dele para o palco) não é soltar.
+    palco.addEventListener('lostpointercapture', (e) => { if (e.target === palco) soltar(e); });
 
     /* Mouse em cima do card: inclina para o cursor (como os selos) */
     palco.addEventListener('pointermove', (e) => {
