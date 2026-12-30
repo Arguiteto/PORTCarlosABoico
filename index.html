@@ -4546,6 +4546,7 @@ body {
       touch-action: pan-y; user-select: none; -webkit-user-select: none;
       cursor: grab; outline: none;
     }
+    .hall-posteres { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
     .hp-palco.is-arrastando { cursor: grabbing; }
     .hp-palco:focus-visible { outline: 2px solid var(--hp-ink); outline-offset: 6px; border-radius: 4px; }
     .hp-poster {
@@ -4595,6 +4596,8 @@ body {
     .hp-leve .hp-poster { will-change: transform; box-shadow: none; }
     .hp-leve .hp-poster::after { display: none; }
     .hp-legenda { text-align: center; min-height: 72px; padding-inline: 16px; }
+    .hp-titulo, .hp-sub { transition: opacity .38s ease; }
+    .hp-legenda.is-trocando .hp-titulo, .hp-legenda.is-trocando .hp-sub { opacity: 0; transition: opacity .18s ease; }
     .hp-titulo { margin: 0 0 6px; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.15; font-weight: 700; letter-spacing: -.01em; color: var(--hp-ink); }
     .hp-sub { margin: 0; font-size: clamp(13px, 1.2vw, 15px); letter-spacing: .02em; color: var(--hp-mute); }
     /* ── PASTAS DO TOPO: Projetos / Sobre mim / Contato ─────────────────
@@ -8605,27 +8608,21 @@ body {
     window.addEventListener('resize', () => { passoCache = 0; });
     const parado = () => { ultimaInteracao = performance.now(); };
 
-    /* Título que embaralha e resolve em ~0,5 s */
-    const LETRAS = 'abcdefghijklmnopqrstuvwxyz';
-    let embaralhoId = 0;
-    function embaralhar(texto) {
-      const id = ++embaralhoId, alvoTxt = texto, t0 = performance.now();
-      if (calmo.matches) { tituloEl.textContent = alvoTxt; return; }
-      (function passo(t) {
-        if (id !== embaralhoId) return;
-        const k = Math.min(1, (t - t0) / 500);
-        const fixas = Math.floor(alvoTxt.length * k);
-        tituloEl.textContent = [...alvoTxt].map((c, i) =>
-          i < fixas || c === ' ' ? c : (c === c.toUpperCase() ? LETRAS[Math.random() * 26 | 0].toUpperCase() : LETRAS[Math.random() * 26 | 0])).join('');
-        if (k < 1) requestAnimationFrame(passo);
-      })(t0);
+    /* Nome e subtítulo somem, trocam e aparecem. SOME = tempo para sumir, em ms (igual ao do CSS .hp-legenda.is-trocando) */
+    const SOME = 180, legendaEl = tituloEl.closest('.hp-legenda');
+    let trocaId = 0;
+    function trocarLegenda(titulo, sub) {
+      const escrever = () => { tituloEl.textContent = titulo; subEl.textContent = sub; legendaEl.classList.remove('is-trocando'); };
+      clearTimeout(trocaId);
+      if (calmo.matches || ativo < 0) { escrever(); return; }
+      legendaEl.classList.add('is-trocando');
+      trocaId = setTimeout(escrever, SOME);
     }
     function atualizarLegenda() {
       const i = mod(Math.round(pos));
       if (i === ativo) return;
+      trocarLegenda(projects[i].title, projects[i].meta || projects[i].category || '');
       ativo = i;
-      embaralhar(projects[i].title);
-      subEl.textContent = projects[i].meta || projects[i].category || '';
       posters.forEach((b, j) => {
         b.tabIndex = j === i ? 0 : -1;
         b.setAttribute('aria-hidden', j === i ? 'false' : 'true');
@@ -8694,8 +8691,8 @@ body {
           const antes = pos;
           if (calmo.matches) { pos = alvo; mola = 0; }
           else {
-            mola += (alvo - pos) * 0.022;   // rigidez
-            mola *= 0.80;                   // amortecimento (sem quique)
+            mola += (alvo - pos) * (leve ? 0.05 : 0.022);   // rigidez (no toque, mais rápido)
+            mola *= leve ? 0.68 : 0.80;                   // amortecimento (sem quique)
             pos += mola;
             if (Math.abs(alvo - pos) < 0.0005 && Math.abs(mola) < 0.0005) { pos = alvo; mola = 0; }
           }
@@ -8713,23 +8710,48 @@ body {
     }
 
     /* Arraste (toque e mouse) */
-    palco.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
+    /* No toque: vale a área toda do hall (cartaz e nome), um deslize curto já passa,
+       e o gesto de lado não rola a página. DESLIZE = distância mínima em px. */
+    const DESLIZE = 24;
+    const faixa = palco.closest('.hall-posteres');
+    let base = 0, toqueX = 0, toqueY = 0, eixo = '';
+    const rastro = [];                                          // últimos pontos, para medir a velocidade
+    faixa.addEventListener('touchstart', (e) => {
+      eixo = e.touches.length > 1 ? 'y' : '';
+      toqueX = e.touches[0].clientX; toqueY = e.touches[0].clientY;
+    }, { passive: true });
+    faixa.addEventListener('touchmove', (e) => {
+      if (!eixo) {
+        const dx = Math.abs(e.touches[0].clientX - toqueX), dy = Math.abs(e.touches[0].clientY - toqueY);
+        if (Math.max(dx, dy) < 3) return;
+        eixo = dx > dy * 0.6 ? 'x' : 'y';                       // na dúvida, é o carrossel
+      }
+      if (eixo === 'x' && e.cancelable) e.preventDefault();
+    }, { passive: false });
+
+    faixa.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      if (e.pointerType !== 'touch' && !palco.contains(e.target)) return;
+      base = Math.round(alvo); rastro.length = 0;
       arrastando = true; moveu = false;
       inicioX = ultX = e.clientX; ultT = e.timeStamp; inicioPos = pos; velToque = 0;
       alvoToque = e.target.closest('.hp-poster');
       parado();
     });
-    palco.addEventListener('pointermove', (e) => {
-      if (!arrastando) return;
+    faixa.addEventListener('pointermove', (e) => {
+      if (!arrastando || !e.isPrimary) return;
       const dx = e.clientX - inicioX;
+      const toque = e.pointerType === 'touch';
+      if (toque && !moveu && eixo === 'y') return;
       if (!moveu && Math.abs(dx) > LIMIAR) {
-        moveu = true; palco.classList.add('is-arrastando');
+        moveu = true; if (toque) { inicioX = e.clientX; inicioPos = pos; }   // começa sem pulo
+        palco.classList.add('is-arrastando');
         try { palco.setPointerCapture(e.pointerId); } catch (_) {}
       }
       if (!moveu) return;
       const antes = pos;
-      pos = inicioPos - dx / larguraPasso();
+      if (toque) { rastro.push([e.timeStamp, e.clientX]); if (rastro.length > 6) rastro.shift(); }
+      pos = inicioPos - (e.clientX - inicioX) / larguraPasso();
       const dt = Math.max(1, e.timeStamp - ultT);
       velToque = (e.clientX - ultX) / dt;                       // px/ms
       ultX = e.clientX; ultT = e.timeStamp;
@@ -8739,7 +8761,15 @@ body {
     function soltar(e) {
       if (!arrastando) return;
       arrastando = false; palco.classList.remove('is-arrastando');
-      if (moveu) {
+      if (moveu && e.pointerType === 'touch') {
+        const a = rastro[0], z = rastro[rastro.length - 1];
+        const v = a && e.timeStamp - z[0] < 80 ? (z[1] - a[1]) / Math.max(1, z[0] - a[0]) : 0;   // px/ms
+        const andou = toqueX - z[1];                            // positivo = próximo
+        const lado = Math.abs(v) > 0.25 ? -Math.sign(v) : Math.abs(andou) > DESLIZE ? Math.sign(andou) : 0;
+        const volta = lado && Math.sign(andou) !== lado;        // puxou e devolveu: fica onde estava
+        alvo = !lado || volta ? base : lado > 0 ? Math.max(base + 1, Math.round(pos)) : Math.min(base - 1, Math.round(pos));
+        mola = Math.max(-0.06, Math.min(0.06, -v * 16 / larguraPasso()));
+      } else if (moveu) {
         const lanc = -velToque * 180 / larguraPasso();          // arremesso
         alvo = Math.round(pos + Math.max(-1.5, Math.min(1.5, lanc)));
         mola = (pos - inicioPos) ? Math.max(-0.08, Math.min(0.08, -velToque * 16 / larguraPasso())) : 0;
@@ -8751,8 +8781,8 @@ body {
       alvoToque = null;
       parado();
     }
-    palco.addEventListener('pointerup', soltar);
-    palco.addEventListener('pointercancel', soltar);
+    faixa.addEventListener('pointerup', soltar);
+    faixa.addEventListener('pointercancel', soltar);
     palco.addEventListener('lostpointercapture', soltar);
 
     /* Mouse em cima do card: inclina para o cursor (como os selos) */
