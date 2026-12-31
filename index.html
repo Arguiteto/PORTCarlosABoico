@@ -4503,7 +4503,7 @@ body {
       .project-view .media-block, .lightbox, .drawing-full, .drawings-panel, .revista-livro, .etapas-foto, .hp-palco, .project-index-cover { visibility: hidden !important; }
       .project-view .media-block *, .lightbox *, .drawing-full *, .drawings-panel *, .revista-livro *, .etapas-foto *, .hp-palco *, .project-index-cover * { visibility: hidden !important; }
     }
-    .project-view .vertical-carousel-track { touch-action: pan-y pinch-zoom; }
+    .project-view .vertical-carousel-track { touch-action: pan-y pinch-zoom; transition: none !important; }   /* sem atraso: a foto acompanha o dedo */
     .cartoes-insta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: clamp(28px, 4vw, 44px); }
     .cartoes-insta .chaos-float { margin-top: 0; box-sizing: border-box; }
     .hp-titulo, .hp-sub { transition: opacity .38s ease; }
@@ -4828,162 +4828,199 @@ body {
        copy(montarVersaoTexto()) e aperte Enter. Depois apague o que está entre a linha
        SECTION abaixo e a linha de fechamento dela, e cole no lugar. -->
   <section class="versao-texto" id="versaoTexto" aria-label="Portfólio em texto">
-    <h1>Carlos A. Boico — Portfólio de Arquitetura e Urbanismo</h1>
-    <p>Estudante de Arquitetura e Urbanismo e ilustrador em Campo Grande/MS.</p>
+<h1>Carlos A. Boico — Portfólio de Arquitetura e Urbanismo</h1>
+<p>Estudante de Arquitetura e Urbanismo e ilustrador em Campo Grande/MS.</p>
 
-    <h2>Sobre mim</h2>
-    <p>Tenho 23 anos e curso Arquitetura e Urbanismo, mas minha formação começa muito antes do curso — sou ilustrador profissional há mais de 12 anos, com passagem pelo design gráfico, comunicação visual e detalhamento técnico de projetos. Esse percurso não é periférico: é o que define meu olhar sobre o projeto.</p>
-    <p>Entendo arquitetura como linguagem. O traço não é apenas representação — é argumento. A linha carrega tanto rigor construtivo quanto intenção estética, e foi ilustrando que aprendi isso antes de qualquer teoria.</p>
-    <p>Minha produção se alinha a referências que transitam entre o vernacular e o erudito: a poética brutalista dos anos 70–80, a gramática gráfica do pen-plot, a lógica do paisagismo funcional como sistema, e a arte gráfica de autores que compreendem o espaço como elemento narrativo. Estou montando minha carga intelectual de curso com a mesma atenção que dedico a uma prancha — camada por camada, com rigor e intenção.</p>
+<h2>Sobre mim</h2>
+<p>Tenho 23 anos e curso Arquitetura e Urbanismo, mas minha formação começa muito antes do curso — sou ilustrador profissional há mais de 12 anos, com passagem pelo design gráfico, comunicação visual e detalhamento técnico de projetos. Esse percurso não é periférico: é o que define meu olhar sobre o projeto.</p>
+<p>Entendo arquitetura como linguagem. O traço não é apenas representação — é argumento. A linha carrega tanto rigor construtivo quanto intenção estética, e foi ilustrando que aprendi isso antes de qualquer teoria.</p>
+<p>Minha produção se alinha a referências que transitam entre o vernacular e o erudito: a poética brutalista dos anos 70–80, a gramática gráfica do pen-plot, a lógica do paisagismo funcional como sistema, e a arte gráfica de autores que compreendem o espaço como elemento narrativo. Estou montando minha carga intelectual de curso com a mesma atenção que dedico a uma prancha — camada por camada, com rigor e intenção.</p>
 
-    <h2>Projetos</h2>
-    <article>
-      <h3>Salão Vitalina de Beleza</h3>
-      <p>Interiores · Salão de beleza</p>
-      <p>Projeto de interiores para salão de beleza em 27,94 m², a ser implantado em Lisboa, Portugal. A cliente reside na França e pediu que essa vivência fosse traduzida no ambiente: a composição parte da boiserie nas paredes, presente em todo o projeto, somada a marcenaria clara, metais dourados e estofados em couro. A vegetação — com destaque para a kentia forsteriana — completa o repertório e suaviza o ambiente compacto.</p>
-      <dl>
-        <dt>Área</dt><dd>27,94 m²</dd>
-        <dt>Localização</dt><dd>Lisboa — Portugal</dd>
-        <dt>Tipologia</dt><dd>Salão de beleza</dd>
-        <dt>Referência</dt><dd>Repertório francês, trazido pela cliente</dd>
-        <dt>Etapa</dt><dd>Experiência de projeto em estágio — Campo Grande/MS, 2026</dd>
-        <dt>Autoria</dt><dd>Projeto autoral com auxílio</dd>
-        <dt>Programas</dt><dd>SketchUp, Enscape e Adobe Illustrator</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/vitalina-projeto-final.jpg">Render final do Salão Vitalina de Beleza: balcão branco, poltronas caramelo, lavatórios pretos diante de jardim vertical e espelhos com boiserie</a></li>
-        <li><a href="assets/vitalina-1o-render-cliente.jpg">Primeiro render do Salão Vitalina apresentado à cliente: balcão branco, poltronas claras, lavatórios pretos e parede terracota com arcos dourados</a></li>
-        <li><a href="assets/vitalina-render-conceito.jpg">Render conceito do Salão Vitalina: boiserie branca, lustre dourado, poltronas claras, balcão ripado e lavatórios pretos diante de painéis rosados</a></li>
-        <li><a href="assets/vitalina-render-conceito-angular.jpg">Render conceito do Salão Vitalina em ângulo aberto: janela ampla, parede terracota com arcos dourados, lustre e cadeiras pretas com estrutura dourada</a></li>
-        <li><a href="assets/vitalina-planta-baixa.jpg">Planta baixa do Salão Vitalina de Beleza, com 27,94 m²: banheiros, lavabo, lavatórios, bancadas de corte, espera e recepção</a></li>
-      </ul>
-    </article>
-    <article>
-      <h3>Quarto Residencial</h3>
-      <p>Reforma · Interiores e paisagismo · Quarto e jardim externo</p>
-      <p>Reforma de um quarto de 9,50 m² com paisagismo no recuo externo. Dentro, cada parede tem um papel: a roxa recebe a bancada suspensa de maquiagem e estudo, os espelhos orgânicos e a arara aparente; a azul-marinho marca a cabeceira. A janela de madeira em arco enquadra o jardim criado junto ao muro, com deck em módulos sobre seixos claros e vasos de concreto em um banco contínuo.</p>
-      <dl>
-        <dt>Área</dt><dd>9,50 m²</dd>
-        <dt>Dimensões</dt><dd>Quarto de 3,40 × 2,80 m; jardim de 3,70 × 2,00 m</dd>
-        <dt>Tipologia</dt><dd>Reforma de quarto com paisagismo externo</dd>
-        <dt>Interiores</dt><dd>Parede roxa com bancada suspensa, espelhos orgânicos e arara; cabeceira em azul-marinho</dd>
-        <dt>Paisagismo</dt><dd>Deck em módulos sobre seixos, banco de concreto com vasos e beiral de telha sobre a janela</dd>
-        <dt>Programas</dt><dd>SketchUp e Enscape</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/quarto-maria-paisagismo-externo-1.jpg">Vista ortogonal da fachada do Quarto Residencial: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-1.jpg">Render do Quarto Residencial: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-2.jpg">Render noturno do Quarto Residencial: arandela acesa sobre a cabeceira azul-marinho, almofadas estampadas e a janela de madeira voltada para o jardim</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-3.jpg">Render noturno do Quarto Residencial: arandela acesa na cabeceira azul-marinho, cama com almofadas azuis e brancas e a porta de madeira</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-4.jpg">Render noturno do Quarto Residencial: bancada de maquiagem com espelhos orgânicos que refletem a cama, poltrona clara e baú</a></li>
-        <li><a href="assets/quarto-maria-vista-interna-5.jpg">Render do Quarto Residencial: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo</a></li>
-        <li><a href="assets/quarto-maria-paisagismo-externo-2.jpg">Vista ortogonal do jardim do Quarto Residencial: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco</a></li>
-        <li><a href="assets/quarto-maria-paisagismo-externo-3.jpg">Vista ortogonal em perspectiva do Quarto Residencial: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos</a></li>
-        <li><a href="assets/quarto-maria-vista-ortogonal-reforma.jpg">Vista ortogonal em corte do Quarto Residencial: interior com janela em arco, pendente de rattan, cama, bancada e arara</a></li>
-      </ul>
-    </article>
-    <article>
-      <h3>Quarto de uma Artista</h3>
-      <p>Reforma · Interiores e marcenaria · Reforma de quarto</p>
-      <p>Reforma de um quarto de 7,56 m² para uma artista. A marcenaria amadeirada fica suspensa a 15 cm do chão e concentra guarda-roupa, bancada, nicho de livros e sapateira. A cabeceira em L, de linho verde, acompanha a cama, e as formas orgânicas em verde-sálvia saem da parede da bancada e continuam no teto, dentro do rebaixo de gesso com LED. O projeto foi estudado com porta de correr e com porta de abrir.</p>
-      <dl>
-        <dt>Área</dt><dd>7,56 m²</dd>
-        <dt>Dimensões</dt><dd>2,70 × 2,80 m, com pé-direito de 2,55 m</dd>
-        <dt>Tipologia</dt><dd>Reforma de quarto</dd>
-        <dt>Marcenaria</dt><dd>MDF amadeirado escuro, suspenso a 15 cm do chão, com puxadores vazados</dd>
-        <dt>Cores e tecidos</dt><dd>Creme, verde-sálvia e linho verde</dd>
-        <dt>Iluminação</dt><dd>LED de 4000 K no rebaixo, na cabeceira e no nicho</dd>
-        <dt>Autoria</dt><dd>Projeto 100% autoral</dd>
-        <dt>Programas</dt><dd>SketchUp e D5 Render</dd>
-        <dt>Ano</dt><dd>2026</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/quarto-desenhista-vista-geral.jpg">Render do Quarto de uma Artista: porta com espelho, bancada com tela de desenho diante da pintura orgânica em verde-sálvia, nicho com LED, guarda-roupa amadeirado e janela</a></li>
-        <li><a href="assets/quarto-desenhista-cabeceira.jpg">Render do Quarto de uma Artista: cama com cabeceira em L de linho verde, LED no topo, quadros de botânica e faixa sálvia de canto redondo</a></li>
-        <li><a href="assets/quarto-desenhista-bancada-porta-de-abrir.jpg">Render do Quarto de uma Artista: bancada com tela de desenho, pintura orgânica na parede, sapateira com rodízios e porta de abrir com espelho nas costas</a></li>
-        <li><a href="assets/quarto-desenhista-teto.jpg">Render do Quarto de uma Artista: rebaixo de gesso em curva com LED na borda e manchas em verde-sálvia pintadas no teto</a></li>
-        <li><a href="assets/quarto-desenhista-cama.jpg">Render do Quarto de uma Artista: cama com base preta, cabeceira de linho verde, nicho suspenso e gavetas da marcenaria</a></li>
-        <li><a href="assets/quarto-desenhista-bancada-porta-de-correr.jpg">Render do Quarto de uma Artista com porta de correr: a folha amadeirada passa por trás da bancada e o espelho vai para a parede ao lado</a></li>
-        <li><a href="assets/quarto-desenhista-cama-e-espelho.jpg">Render do Quarto de uma Artista: cama encostada na parede, quadros e o espelho de corpo inteiro que reflete a bancada</a></li>
-        <li><a href="assets/quarto-desenhista-vista-geral-porta-de-correr.jpg">Render do Quarto de uma Artista com porta de correr aberta, bancada, nicho, guarda-roupa e janela</a></li>
-        <li><a href="assets/quarto-desenhista-vista-ortogonal-bancada.jpg">Vista ortogonal do Quarto de uma Artista em corte: porta de correr, bancada com nicho, guarda-roupa, janela e torre com ganchos</a></li>
-        <li><a href="assets/quarto-desenhista-vista-ortogonal-cama.jpg">Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho</a></li>
-        <li><a href="assets/quarto-desenhista-planta.jpg">Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto</a></li>
-        <li><a href="assets/quarto-artista-antes.jpg">Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama</a></li>
-      </ul>
-    </article>
-    <article>
-      <h3>Reforma Unifamiliar</h3>
-      <p>Arquitetura · Em andamento · Reforma residencial</p>
-      <p>Reforma de residência unifamiliar em Campo Grande/MS para uma família de quatro pessoas e seus pets. O projeto parte da arquitetura dos anos 70, com a cozinha em linguagem modernista e muita textura nos acabamentos. A cliente gosta de Art Déco, e o estilo entrou no projeto em arcos, geometrias e detalhes.</p>
-      <dl>
-        <dt>Área</dt><dd>150 m²</dd>
-        <dt>Localização</dt><dd>Campo Grande — MS</dd>
-        <dt>Tipologia</dt><dd>Reforma residencial unifamiliar</dd>
-        <dt>Programa</dt><dd>Família de 4 pessoas + pets</dd>
-        <dt>Conceito</dt><dd>Arquitetura dos anos 70, cozinha modernista e bastante textura</dd>
-        <dt>Referência</dt><dd>Art Déco, trazido pela cliente</dd>
-        <dt>Status</dt><dd>Em andamento</dd>
-        <dt>Ano</dt><dd>2026</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/capa-reforma-unifamiliar.svg">Capa ilustrada do projeto Reforma Unifamiliar: fachada de casa com porta em arco, janela redonda e painel de ripas</a></li>
-      </ul>
-    </article>
-    <article>
-      <h3>Interiores Dopamine</h3>
-      <p>Interiores · Em andamento · Interiores residencial</p>
-      <p>Projeto de interiores residencial em Campo Grande/MS guiado pelo dopamine color. O projeto usa cores vivas e alegres, em espaços livres de circulação e com a luz natural como protagonista.</p>
-      <dl>
-        <dt>Área</dt><dd>40 m²</dd>
-        <dt>Localização</dt><dd>Campo Grande — MS</dd>
-        <dt>Tipologia</dt><dd>Interiores residencial</dd>
-        <dt>Conceito</dt><dd>Dopamine color</dd>
-        <dt>Diretrizes</dt><dd>Espaços livres e bastante iluminação natural</dd>
-        <dt>Status</dt><dd>Em andamento</dd>
-        <dt>Ano</dt><dd>2026</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/capa-interiores.svg">Capa ilustrada do projeto Interiores Dopamine: sala cor-de-rosa com janela, sofá azul, tapete amarelo e porta verde em arco</a></li>
-      </ul>
-    </article>
-    <article>
-      <h3>Paisagismo Residencial</h3>
-      <p>Paisagismo · Em andamento · Área externa</p>
-      <p>Paisagismo residencial em Campo Grande/MS que mantém parte da vegetação existente no terreno e acrescenta um canteiro e trepadeiras. A ideia é somar ao que o lugar já tem, e não recomeçar do zero.</p>
-      <dl>
-        <dt>Área</dt><dd>70 m²</dd>
-        <dt>Localização</dt><dd>Campo Grande — MS</dd>
-        <dt>Tipologia</dt><dd>Paisagismo residencial</dd>
-        <dt>Conceito</dt><dd>Preservar a vegetação existente no local</dd>
-        <dt>Intervenções</dt><dd>Novo canteiro e trepadeiras</dd>
-        <dt>Status</dt><dd>Em andamento</dd>
-        <dt>Ano</dt><dd>2026</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/capa-paisagismo.svg">Capa ilustrada do projeto Paisagismo Residencial: árvore existente, canteiro com flores e treliça com trepadeira</a></li>
-      </ul>
-    </article>
-    <article>
-      <h3>Móveis Planejados</h3>
-      <p>Mobiliário · Em andamento · Studio criativo 3D</p>
-      <p>Construção de móveis planejados para um studio criativo 3D, com marcenaria pensada para a rotina de produção e exposição das peças.</p>
-      <dl>
-        <dt>Tipologia</dt><dd>Móveis planejados</dd>
-        <dt>Cliente</dt><dd>Studio criativo 3D</dd>
-        <dt>Escopo</dt><dd>Projeto e construção do mobiliário</dd>
-        <dt>Status</dt><dd>Em andamento</dd>
-        <dt>Ano</dt><dd>2026</dd>
-      </dl>
-      <ul>
-        <li><a href="assets/capa-moveis-planejados.svg">Capa ilustrada do projeto Móveis Planejados: estante de nichos com gaveteiro e bancada com impressora 3D</a></li>
-      </ul>
-    </article>
+<h2>Projetos</h2>
+<article>
+  <h3>Salão Vitalina de Beleza</h3>
+  <p>Interiores · Salão de beleza</p>
+  <p>Projeto de interiores para salão de beleza em 27,94 m², a ser implantado em Lisboa, Portugal. A cliente reside na França e pediu que essa vivência fosse traduzida no ambiente: a composição parte da boiserie nas paredes, presente em todo o projeto, somada a marcenaria clara, metais dourados e estofados em couro. A vegetação — com destaque para a kentia forsteriana — completa o repertório e suaviza o ambiente compacto.</p>
+  <dl>
+    <dt>Área</dt><dd>27,94 m²</dd>
+    <dt>Localização</dt><dd>Lisboa — Portugal</dd>
+    <dt>Tipologia</dt><dd>Salão de beleza</dd>
+    <dt>Referência</dt><dd>Repertório francês, trazido pela cliente</dd>
+    <dt>Etapa</dt><dd>Experiência de projeto em estágio — Campo Grande/MS, 2026</dd>
+    <dt>Autoria</dt><dd>Projeto autoral com auxílio</dd>
+    <dt>Programas</dt><dd>SketchUp, Enscape e Adobe Illustrator</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/vitalina-projeto-final.jpg">Render final do Salão Vitalina de Beleza: balcão branco, poltronas caramelo, lavatórios pretos diante de jardim vertical e espelhos com boiserie</a></li>
+    <li><a href="assets/vitalina-1o-render-cliente.jpg">Primeiro render do Salão Vitalina apresentado à cliente: balcão branco, poltronas claras, lavatórios pretos e parede terracota com arcos dourados</a></li>
+    <li><a href="assets/vitalina-render-conceito.jpg">Render conceito do Salão Vitalina: boiserie branca, lustre dourado, poltronas claras, balcão ripado e lavatórios pretos diante de painéis rosados</a></li>
+    <li><a href="assets/vitalina-render-conceito-angular.jpg">Render conceito do Salão Vitalina em ângulo aberto: janela ampla, parede terracota com arcos dourados, lustre e cadeiras pretas com estrutura dourada</a></li>
+    <li><a href="assets/vitalina-planta-baixa.jpg">Planta baixa do Salão Vitalina de Beleza, com 27,94 m²: banheiros, lavabo, lavatórios, bancadas de corte, espera e recepção</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Quarto Residencial</h3>
+  <p>Reforma · Interiores e paisagismo · Quarto e jardim externo</p>
+  <p>Reforma de um quarto de 9,50 m² com paisagismo no recuo externo. Dentro, cada parede tem um papel: a roxa recebe a bancada suspensa de maquiagem e estudo, os espelhos orgânicos e a arara aparente; a azul-marinho marca a cabeceira. A janela de madeira em arco enquadra o jardim criado junto ao muro, com deck em módulos sobre seixos claros e vasos de concreto em um banco contínuo.</p>
+  <dl>
+    <dt>Área</dt><dd>9,50 m²</dd>
+    <dt>Dimensões</dt><dd>Quarto de 3,40 × 2,80 m; jardim de 3,70 × 2,00 m</dd>
+    <dt>Tipologia</dt><dd>Reforma de quarto com paisagismo externo</dd>
+    <dt>Interiores</dt><dd>Parede roxa com bancada suspensa, espelhos orgânicos e arara; cabeceira em azul-marinho</dd>
+    <dt>Paisagismo</dt><dd>Deck em módulos sobre seixos, banco de concreto com vasos e beiral de telha sobre a janela</dd>
+    <dt>Programas</dt><dd>SketchUp e Enscape</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/quarto-maria-paisagismo-externo-1.jpg">Vista ortogonal da fachada do Quarto Residencial: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco</a></li>
+    <li><a href="assets/quarto-maria-vista-interna-1.jpg">Render do Quarto Residencial: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco</a></li>
+    <li><a href="assets/quarto-maria-vista-interna-2.jpg">Render noturno do Quarto Residencial: arandela acesa sobre a cabeceira azul-marinho, almofadas estampadas e a janela de madeira voltada para o jardim</a></li>
+    <li><a href="assets/quarto-maria-vista-interna-3.jpg">Render noturno do Quarto Residencial: arandela acesa na cabeceira azul-marinho, cama com almofadas azuis e brancas e a porta de madeira</a></li>
+    <li><a href="assets/quarto-maria-vista-interna-4.jpg">Render noturno do Quarto Residencial: bancada de maquiagem com espelhos orgânicos que refletem a cama, poltrona clara e baú</a></li>
+    <li><a href="assets/quarto-maria-vista-interna-5.jpg">Render do Quarto Residencial: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo</a></li>
+    <li><a href="assets/quarto-maria-paisagismo-externo-2.jpg">Vista ortogonal do jardim do Quarto Residencial: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco</a></li>
+    <li><a href="assets/quarto-maria-paisagismo-externo-3.jpg">Vista ortogonal em perspectiva do Quarto Residencial: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos</a></li>
+    <li><a href="assets/quarto-maria-vista-ortogonal-reforma.jpg">Vista ortogonal em corte do Quarto Residencial: interior com janela em arco, pendente de rattan, cama, bancada e arara</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Quarto de uma Artista</h3>
+  <p>Reforma · Interiores e marcenaria · Reforma de quarto</p>
+  <p>Reforma de um quarto de 7,56 m² para uma artista. A marcenaria amadeirada fica suspensa a 15 cm do chão e concentra guarda-roupa, bancada, nicho de livros e sapateira. A cabeceira em L, de linho verde, acompanha a cama, e as formas orgânicas em verde-sálvia saem da parede da bancada e continuam no teto, dentro do rebaixo de gesso com LED. O projeto foi estudado com porta de correr e com porta de abrir.</p>
+  <dl>
+    <dt>Área</dt><dd>7,56 m²</dd>
+    <dt>Dimensões</dt><dd>2,70 × 2,80 m, com pé-direito de 2,55 m</dd>
+    <dt>Tipologia</dt><dd>Reforma de quarto</dd>
+    <dt>Marcenaria</dt><dd>MDF amadeirado escuro, suspenso a 15 cm do chão, com puxadores vazados</dd>
+    <dt>Cores e tecidos</dt><dd>Creme, verde-sálvia e linho verde</dd>
+    <dt>Iluminação</dt><dd>LED de 4000 K no rebaixo, na cabeceira e no nicho</dd>
+    <dt>Autoria</dt><dd>Projeto 100% autoral</dd>
+    <dt>Programas</dt><dd>SketchUp e D5 Render</dd>
+    <dt>Ano</dt><dd>2026</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/quarto-desenhista-vista-geral.jpg">Render do Quarto de uma Artista: porta com espelho, bancada com tela de desenho diante da pintura orgânica em verde-sálvia, nicho com LED, guarda-roupa amadeirado e janela</a></li>
+    <li><a href="assets/quarto-desenhista-cabeceira.jpg">Render do Quarto de uma Artista: cama com cabeceira em L de linho verde, LED no topo, quadros de botânica e faixa sálvia de canto redondo</a></li>
+    <li><a href="assets/quarto-desenhista-bancada-porta-de-abrir.jpg">Render do Quarto de uma Artista: bancada com tela de desenho, pintura orgânica na parede, sapateira com rodízios e porta de abrir com espelho nas costas</a></li>
+    <li><a href="assets/quarto-desenhista-teto.jpg">Render do Quarto de uma Artista: rebaixo de gesso em curva com LED na borda e manchas em verde-sálvia pintadas no teto</a></li>
+    <li><a href="assets/quarto-desenhista-cama.jpg">Render do Quarto de uma Artista: cama com base preta, cabeceira de linho verde, nicho suspenso e gavetas da marcenaria</a></li>
+    <li><a href="assets/quarto-desenhista-bancada-porta-de-correr.jpg">Render do Quarto de uma Artista com porta de correr: a folha amadeirada passa por trás da bancada e o espelho vai para a parede ao lado</a></li>
+    <li><a href="assets/quarto-desenhista-cama-e-espelho.jpg">Render do Quarto de uma Artista: cama encostada na parede, quadros e o espelho de corpo inteiro que reflete a bancada</a></li>
+    <li><a href="assets/quarto-desenhista-vista-geral-porta-de-correr.jpg">Render do Quarto de uma Artista com porta de correr aberta, bancada, nicho, guarda-roupa e janela</a></li>
+    <li><a href="assets/quarto-desenhista-vista-ortogonal-bancada.jpg">Vista ortogonal do Quarto de uma Artista em corte: porta de correr, bancada com nicho, guarda-roupa, janela e torre com ganchos</a></li>
+    <li><a href="assets/quarto-desenhista-vista-ortogonal-cama.jpg">Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho</a></li>
+    <li><a href="assets/quarto-desenhista-planta.jpg">Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto</a></li>
+    <li><a href="assets/quarto-artista-antes.jpg">Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Quarto Terracota</h3>
+  <p>Reforma · Interiores · Reforma de quarto</p>
+  <p>Reforma de um quarto feminino, comprido e estreito, em que o piso de cerâmica vermelha ficou e deu o tom do projeto. A meia parede em verde-sálvia percorre o ambiente e acalma o terracota. A cama fica centralizada sob a janela, entre duas mesinhas suspensas, e a bancada em L segue até a porta, com lugar para maquiagem e estudo. Banco estofado, sapateira e um espelho orgânico completam o percurso.</p>
+  <dl>
+    <dt>Tipologia</dt><dd>Reforma de quarto</dd>
+    <dt>Mobiliário</dt><dd>Bancada em L até a porta, banco estofado, cômoda, sapateira e mesinhas suspensas</dd>
+    <dt>Cores e materiais</dt><dd>Terracota, verde-sálvia, linho claro e madeira natural</dd>
+    <dt>Iluminação</dt><dd>Luz neutra de 4000 K: globo na viga, luminária de mesa e espelho com aro de luz</dd>
+    <dt>Autoria</dt><dd>Projeto 100% autoral</dd>
+    <dt>Programas</dt><dd>SketchUp e D5 Render</dd>
+    <dt>Ano</dt><dd>2026</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/quarto-terracota-cama.jpg">Render do Quarto Terracota: cama clara com manta terracota sob a janela, piso de cerâmica vermelha, meia parede sálvia, cômoda com vaso e três quadros</a></li>
+    <li><a href="assets/quarto-terracota-mesa.jpg">Render do Quarto Terracota: bancada em L de madeira até o batente da porta, cadeira sálvia, espelho orgânico, banquinho com pantufas e forro de madeira</a></li>
+    <li><a href="assets/quarto-terracota-cabeceira.jpg">Render do Quarto Terracota: cabeceira de linho claro com almofadas sálvia, mesinhas suspensas, dois quadros e a janela com vista para árvores</a></li>
+    <li><a href="assets/quarto-terracota-canto.jpg">Render do Quarto Terracota: canto da bancada com maquiagem, luminária acesa, espelho redondo com aro de luz e grade de fotos na parede</a></li>
+    <li><a href="assets/quarto-terracota-porta.jpg">Render do Quarto Terracota: banco estofado em verde-sálvia com almofadas, cômoda branca, porta cinza e bancada de madeira</a></li>
+    <li><a href="assets/quarto-terracota-vista-bancada.jpg">Vista ortogonal do Quarto Terracota em corte: porta cinza, bancada em L, espelhos, banco com sapatos embaixo, sapateira, cômoda e cama</a></li>
+    <li><a href="assets/quarto-terracota-vista-cama.jpg">Vista ortogonal do Quarto Terracota em corte: cama sob a janela, cômoda, banco estofado em sálvia e bancada em L</a></li>
+    <li><a href="assets/quarto-terracota-planta.jpg">Planta humanizada do Quarto Terracota, de 2,40 × 6,00 m: bancada em L junto à porta, bancos dos dois lados, tapete no centro e cama sob a janela</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Reforma Unifamiliar</h3>
+  <p>Arquitetura · Em andamento · Reforma residencial</p>
+  <p>Reforma de residência unifamiliar em Campo Grande/MS para uma família de quatro pessoas e seus pets. O projeto parte da arquitetura dos anos 70, com a cozinha em linguagem modernista e muita textura nos acabamentos. A cliente gosta de Art Déco, e o estilo entrou no projeto em arcos, geometrias e detalhes.</p>
+  <dl>
+    <dt>Área</dt><dd>150 m²</dd>
+    <dt>Localização</dt><dd>Campo Grande — MS</dd>
+    <dt>Tipologia</dt><dd>Reforma residencial unifamiliar</dd>
+    <dt>Programa</dt><dd>Família de 4 pessoas + pets</dd>
+    <dt>Conceito</dt><dd>Arquitetura dos anos 70, cozinha modernista e bastante textura</dd>
+    <dt>Referência</dt><dd>Art Déco, trazido pela cliente</dd>
+    <dt>Status</dt><dd>Em andamento</dd>
+    <dt>Ano</dt><dd>2026</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/capa-reforma-unifamiliar.svg">Capa ilustrada do projeto Reforma Unifamiliar: fachada de casa com porta em arco, janela redonda e painel de ripas</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Interiores Dopamine</h3>
+  <p>Interiores · Em andamento · Interiores residencial</p>
+  <p>Projeto de interiores residencial em Campo Grande/MS guiado pelo dopamine color. O projeto usa cores vivas e alegres, em espaços livres de circulação e com a luz natural como protagonista.</p>
+  <dl>
+    <dt>Área</dt><dd>40 m²</dd>
+    <dt>Localização</dt><dd>Campo Grande — MS</dd>
+    <dt>Tipologia</dt><dd>Interiores residencial</dd>
+    <dt>Conceito</dt><dd>Dopamine color</dd>
+    <dt>Diretrizes</dt><dd>Espaços livres e bastante iluminação natural</dd>
+    <dt>Status</dt><dd>Em andamento</dd>
+    <dt>Ano</dt><dd>2026</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/capa-interiores.svg">Capa ilustrada do projeto Interiores Dopamine: sala cor-de-rosa com janela, sofá azul, tapete amarelo e porta verde em arco</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Paisagismo Residencial</h3>
+  <p>Paisagismo · Em andamento · Área externa</p>
+  <p>Paisagismo residencial em Campo Grande/MS que mantém parte da vegetação existente no terreno e acrescenta um canteiro e trepadeiras. A ideia é somar ao que o lugar já tem, e não recomeçar do zero.</p>
+  <dl>
+    <dt>Área</dt><dd>70 m²</dd>
+    <dt>Localização</dt><dd>Campo Grande — MS</dd>
+    <dt>Tipologia</dt><dd>Paisagismo residencial</dd>
+    <dt>Conceito</dt><dd>Preservar a vegetação existente no local</dd>
+    <dt>Intervenções</dt><dd>Novo canteiro e trepadeiras</dd>
+    <dt>Status</dt><dd>Em andamento</dd>
+    <dt>Ano</dt><dd>2026</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/capa-paisagismo.svg">Capa ilustrada do projeto Paisagismo Residencial: árvore existente, canteiro com flores e treliça com trepadeira</a></li>
+  </ul>
+</article>
+<article>
+  <h3>Móveis Planejados</h3>
+  <p>Mobiliário · Em andamento · Studio criativo 3D</p>
+  <p>Construção de móveis planejados para um studio criativo 3D, com marcenaria pensada para a rotina de produção e exposição das peças.</p>
+  <dl>
+    <dt>Tipologia</dt><dd>Móveis planejados</dd>
+    <dt>Cliente</dt><dd>Studio criativo 3D</dd>
+    <dt>Escopo</dt><dd>Projeto e construção do mobiliário</dd>
+    <dt>Status</dt><dd>Em andamento</dd>
+    <dt>Ano</dt><dd>2026</dd>
+  </dl>
+  <ul>
+    <li><a href="assets/capa-moveis-planejados.svg">Capa ilustrada do projeto Móveis Planejados: estante de nichos com gaveteiro e bancada com impressora 3D</a></li>
+  </ul>
+</article>
 
-    <h2>Contato</h2>
-    <p><a href="https://wa.me/message/DAOAAENEEHYBA1">Consultoria de interiores pelo WhatsApp</a></p>
-    <p><a href="mailto:carlos.arquitetocg@hotmail.com">carlos.arquitetocg@hotmail.com</a></p>
-    <p><a href="https://www.instagram.com/arg_boicostar/">Instagram @arg_boicostar</a></p>
+<h2>Habilidades</h2>
+<ul>
+  <li>SketchUp / Layout: Uso diário</li>
+  <li>AutoCAD: Projeto executivo</li>
+  <li>Revit: Intermediário</li>
+  <li>Archicad: Básico</li>
+  <li>Chaos Render: Intermediário</li>
+  <li>D5 Render: Básico</li>
+  <li>Blender: Básico</li>
+  <li>CorelDraw: Intermediário</li>
+  <li>Pacote Office: Uso diário</li>
+</ul>
+
+<h2>Contato</h2>
+<p><a href="https://wa.me/message/DAOAAENEEHYBA1">Consultoria de interiores pelo WhatsApp</a></p>
+<p><a href="mailto:carlos.arquitetocg@hotmail.com">carlos.arquitetocg@hotmail.com</a></p>
+<p><a href="https://www.instagram.com/arg_boicostar/">Instagram @arg_boicostar</a></p>
   </section>
 
   <!-- ── PÁGINAS INTERNAS DO MENU: SOBRE MIM / PROJETOS / CONTATO ── -->
@@ -5566,7 +5603,7 @@ body {
         // de cada imagem aqui: 0 = a primeira, 1 = a segunda... Mudou a ordem, confira a revista.
         // "foco" (opcional) diz qual ponto da foto fica à mostra quando ela é cortada na revista.
         images: [
-          /* 0 */ { title: 'Vista Ortogonal da reforma Paisagismo externo', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-1.jpg',
+          /* 0 */ { title: 'Vista Ortogonal da reforma Paisagismo externo', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-1.jpg', quadro: 'assets/quarto-maria-quadro-externo-1.jpg', quadroFundo: '#F4F7FE',
             alt: 'Vista ortogonal da fachada do Quarto Residencial: parede de tijolo aparente, janela de madeira em arco sob beiral de telha cerâmica e cinco vasos de concreto sobre um banco' },
           /* 1 */ { title: 'Vista interna 1', type: 'Render', src: 'assets/quarto-maria-vista-interna-1.jpg',
             alt: 'Render do Quarto Residencial: parede roxa com bancada suspensa de madeira, dois espelhos orgânicos, arara com roupas e janela de madeira em arco' },
@@ -5580,9 +5617,9 @@ body {
             alt: 'Render do Quarto Residencial: janela de madeira em arco vista de dentro, com o muro de tijolo e as plantas do jardim ao fundo' },
           /* 6 */ { title: 'Vista Ortogonal da reforma Paisagismo externo 2', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-2.jpg',
             alt: 'Vista ortogonal do jardim do Quarto Residencial: módulos de deck de madeira sobre seixos brancos e vasos de concreto com folhagens sobre um banco' },
-          /* 7 */ { title: 'Vista Ortogonal da reforma Paisagismo externo 3', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-3.jpg',
+          /* 7 */ { title: 'Vista Ortogonal da reforma Paisagismo externo 3', type: 'Render', src: 'assets/quarto-maria-paisagismo-externo-3.jpg', quadro: 'assets/quarto-maria-quadro-externo-3.jpg', quadroFundo: '#F4F7FE',
             alt: 'Vista ortogonal em perspectiva do Quarto Residencial: volume de tijolo aparente com telhado cerâmico, beiral sobre a janela e jardim com vasos' },
-          /* 8 */ { title: 'Vista Ortogonal da Reforma', type: 'Render', src: 'assets/quarto-maria-vista-ortogonal-reforma.jpg',
+          /* 8 */ { title: 'Vista Ortogonal da Reforma', type: 'Render', src: 'assets/quarto-maria-vista-ortogonal-reforma.jpg', quadro: 'assets/quarto-maria-quadro-reforma.jpg', quadroFundo: '#F4F7FE',
             alt: 'Vista ortogonal em corte do Quarto Residencial: interior com janela em arco, pendente de rattan, cama, bancada e arara' }
         ],
         // DESENHOS: a planta baixa e as vistas ortogonais abrem inteiras, sem corte, no painel
@@ -5711,11 +5748,11 @@ body {
             alt: 'Render do Quarto de uma Artista: cama encostada na parede, quadros e o espelho de corpo inteiro que reflete a bancada' },
           /* 7 */ { title: 'Vista geral com porta de correr', type: 'Render', src: 'assets/quarto-desenhista-vista-geral-porta-de-correr.jpg', foco: '44% 50%',
             alt: 'Render do Quarto de uma Artista com porta de correr aberta, bancada, nicho, guarda-roupa e janela' },
-          /* 8 */ { title: 'Vista ortogonal da bancada', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-bancada.jpg', bg: '#F4EFE8',
+          /* 8 */ { title: 'Vista ortogonal da bancada', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-bancada.jpg', quadro: 'assets/quarto-desenhista-quadro-bancada.jpg', bg: '#F4EFE8',
             alt: 'Vista ortogonal do Quarto de uma Artista em corte: porta de correr, bancada com nicho, guarda-roupa, janela e torre com ganchos' },
-          /* 9 */ { title: 'Vista ortogonal da cama', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', bg: '#F4EFE8',
+          /* 9 */ { title: 'Vista ortogonal da cama', type: 'Vista ortogonal', src: 'assets/quarto-desenhista-vista-ortogonal-cama.jpg', quadro: 'assets/quarto-desenhista-quadro-cama.jpg', bg: '#F4EFE8',
             alt: 'Vista ortogonal do Quarto de uma Artista em corte: cama com cabeceira em L, quadros, nicho e espelho' },
-          /* 10 */ { title: 'Planta humanizada', type: 'Planta', src: 'assets/quarto-desenhista-planta.jpg', bg: '#F4EFE8',
+          /* 10 */ { title: 'Planta humanizada', type: 'Planta', src: 'assets/quarto-desenhista-planta.jpg', quadro: 'assets/quarto-desenhista-quadro-planta.jpg', bg: '#F4EFE8',
             alt: 'Planta humanizada do Quarto de uma Artista, de 2,70 × 2,80 m: cama junto à parede, bancada e guarda-roupa do lado oposto' },
           /* 11 */ { title: 'Antes', type: 'Levantamento em 3D', src: 'assets/quarto-artista-antes.jpg',
             alt: 'Quarto antes da reforma, no mesmo ângulo do render: paredes lisas, porta de abrir, janela de alumínio com grade, piso branco e só a cama' }
@@ -5782,7 +5819,89 @@ body {
           ]
         }
       },
-      // PROJETO 04 — Reforma Unifamiliar (em andamento)
+      // PROJETO 04 — Quarto Terracota (reforma de quarto)
+      {
+        id: 'quarto-terracota',
+        title: 'Quarto Terracota',
+        apelido: 'terracota',
+        meta: 'Reforma · Interiores',
+        category: 'Reforma de quarto',
+        coverClass: 'art-9',
+        // CAPA: recorte em pé do render da cama.
+        src: 'assets/quarto-terracota-capa.jpg',
+        cartaz: { titulo: 'Projeto 100% autoral' },
+        // MODELO 3D: gavetas, sapateira, baú da cama e porta abrem com um toque.
+        modelo3d: 'viewer3d-quarto-terracota.html',
+        modelo3dPosicao: 'lado',
+        description: 'Reforma de um quarto feminino, comprido e estreito, em que o piso de cerâmica vermelha ficou e deu o tom do projeto. A meia parede em verde-sálvia percorre o ambiente e acalma o terracota. A cama fica centralizada sob a janela, entre duas mesinhas suspensas, e a bancada em L segue até a porta, com lugar para maquiagem e estudo. Banco estofado, sapateira e um espelho orgânico completam o percurso.',
+        info: {
+          'Tipologia': 'Reforma de quarto',
+          'Mobiliário': 'Bancada em L até a porta, banco estofado, cômoda, sapateira e mesinhas suspensas',
+          'Cores e materiais': 'Terracota, verde-sálvia, linho claro e madeira natural',
+          'Iluminação': 'Luz neutra de 4000 K: globo na viga, luminária de mesa e espelho com aro de luz',
+          'Autoria': 'Projeto 100% autoral',
+          'Programas': 'SketchUp e D5 Render',
+          'Ano': '2026'
+        },
+        images: [
+          /* 0 */ { title: 'Cama e janela', type: 'Render', src: 'assets/quarto-terracota-cama.jpg', foco: '51% 50%',
+            alt: 'Render do Quarto Terracota: cama clara com manta terracota sob a janela, piso de cerâmica vermelha, meia parede sálvia, cômoda com vaso e três quadros' },
+          /* 1 */ { title: 'Bancada até a porta', type: 'Render', src: 'assets/quarto-terracota-mesa.jpg', foco: '58% 50%',
+            alt: 'Render do Quarto Terracota: bancada em L de madeira até o batente da porta, cadeira sálvia, espelho orgânico, banquinho com pantufas e forro de madeira' },
+          /* 2 */ { title: 'Cabeceira', type: 'Render', src: 'assets/quarto-terracota-cabeceira.jpg',
+            alt: 'Render do Quarto Terracota: cabeceira de linho claro com almofadas sálvia, mesinhas suspensas, dois quadros e a janela com vista para árvores' },
+          /* 3 */ { title: 'Canto da maquiagem', type: 'Render', src: 'assets/quarto-terracota-canto.jpg', foco: '45% 50%',
+            alt: 'Render do Quarto Terracota: canto da bancada com maquiagem, luminária acesa, espelho redondo com aro de luz e grade de fotos na parede' },
+          /* 4 */ { title: 'Banco e porta', type: 'Render', src: 'assets/quarto-terracota-porta.jpg', foco: '40% 50%',
+            alt: 'Render do Quarto Terracota: banco estofado em verde-sálvia com almofadas, cômoda branca, porta cinza e bancada de madeira' },
+          /* 5 */ { title: 'Vista ortogonal da bancada', type: 'Vista ortogonal', src: 'assets/quarto-terracota-vista-bancada.jpg', quadro: 'assets/quarto-terracota-quadro-bancada.jpg', bg: '#F4EFE8',
+            alt: 'Vista ortogonal do Quarto Terracota em corte: porta cinza, bancada em L, espelhos, banco com sapatos embaixo, sapateira, cômoda e cama' },
+          /* 6 */ { title: 'Vista ortogonal da cama', type: 'Vista ortogonal', src: 'assets/quarto-terracota-vista-cama.jpg', quadro: 'assets/quarto-terracota-quadro-cama.jpg', bg: '#F4EFE8',
+            alt: 'Vista ortogonal do Quarto Terracota em corte: cama sob a janela, cômoda, banco estofado em sálvia e bancada em L' },
+          /* 7 */ { title: 'Planta humanizada', type: 'Planta', src: 'assets/quarto-terracota-planta.jpg', quadro: 'assets/quarto-terracota-quadro-planta.jpg', bg: '#F4EFE8',
+            alt: 'Planta humanizada do Quarto Terracota, de 2,40 × 6,00 m: bancada em L junto à porta, bancos dos dois lados, tapete no centro e cama sob a janela' }
+        ],
+        // DESENHOS: abrem inteiros no painel "Desenhos"; em seguida entram as fotos.
+        drawings: [
+          { title: 'Planta humanizada', src: 'assets/quarto-terracota-planta.jpg', bg: '#F4EFE8' },
+          { title: 'Vista ortogonal da bancada', src: 'assets/quarto-terracota-vista-bancada.jpg', bg: '#F4EFE8' },
+          { title: 'Vista ortogonal da cama', src: 'assets/quarto-terracota-vista-cama.jpg', bg: '#F4EFE8' }
+        ],
+        // REVISTA: os tipos de página estão explicados no Quarto Residencial.
+        revista: {
+          titulo: 'Quarto Terracota, página a página',
+          edicao: 'Nº 08 · 2026',
+          selos: [
+            { imagem: 'assets/selo-tijolo.webp', titulo: 'Terracota' },
+            { imagem: 'assets/selo-linho.webp', titulo: 'Linho' },
+            { imagem: 'assets/selo-madeira.webp', titulo: 'Madeira' },
+            { imagem: 'assets/selo-quadro.webp', titulo: 'Quadro' }
+          ],
+          paginas: [
+            /* pág. 1 */ { tipo: 'capa', foto: 3, imagem: 'assets/quarto-terracota-capa-foto.jpg', foco: '50% 0%', chamada: 'Reforma e interiores. Projeto 100% autoral.' },
+            /* pág. 2 */ { tipo: 'colagem', fotos: [1, 3, 4, 2], legenda: false },
+            /* pág. 3 */ { tipo: 'texto',
+              kicker: 'O projeto',
+              titulo: 'O piso ficou e deu o tom',
+              olho: 'Reforma de um quarto comprido e estreito, em que a cerâmica vermelha virou ponto de partida.',
+              texto: [
+                'Em vez de esconder o piso, o projeto parte dele. A meia parede em verde-sálvia corre pelo quarto e equilibra o vermelho; linho claro e madeira natural fazem a passagem entre os dois.',
+                'Os móveis encostam nas paredes e deixam o meio livre. A cama fica centralizada sob a janela, entre duas mesinhas suspensas.'
+              ],
+              ficha: ['Tipologia', 'Mobiliário', 'Cores e materiais', 'Autoria', 'Programas'] },
+            /* págs. 4 e 5 */ { tipo: 'dupla', foto: 0,
+              kicker: 'A cama',
+              texto: 'A cama olha para o quarto inteiro. A manta traz para o tecido a cor do piso, e a base abre como baú.' },
+            /* pág. 6 */ { tipo: 'foto-texto', foto: 3,
+              kicker: 'A bancada',
+              titulo: 'De uma parede à porta',
+              texto: ['A cliente pediu a mesa no tamanho completo, até a porta. A bancada em L ganhou lugar para maquiagem e estudo, com espelho de aro de luz e tampo de vidro.'] },
+            /* pág. 7 */ { tipo: 'pranchas', fotos: [7, 5], kicker: 'Planta e vista ortogonal', fundo: '#F4EFE8' },
+            /* pág. 8 */ { tipo: 'contracapa' }
+          ]
+        }
+      },
+      // PROJETO 05 — Reforma Unifamiliar (em andamento)
       // andamento: true coloca a fita vermelha "EM ANDAMENTO" na capa.
       // Quando o projeto terminar, apague essa linha e troque a capa.
       {
@@ -5859,7 +5978,7 @@ body {
           ]
         }
       },
-      // PROJETO 05 — Interiores (em andamento)
+      // PROJETO 06 — Interiores (em andamento)
       {
         id: 'interiores-dopamine',
         title: 'Interiores Dopamine',
@@ -5901,7 +6020,7 @@ body {
           ]
         }
       },
-      // PROJETO 06 — Paisagismo (em andamento)
+      // PROJETO 07 — Paisagismo (em andamento)
       {
         id: 'paisagismo-residencial',
         title: 'Paisagismo Residencial',
@@ -5957,7 +6076,7 @@ body {
           ]
         }
       },
-      // PROJETO 07 — Móveis planejados (em andamento)
+      // PROJETO 08 — Móveis planejados (em andamento)
       {
         id: 'moveis-planejados-studio-3d',
         title: 'Móveis Planejados',
@@ -6870,9 +6989,11 @@ body {
 
       projectPhotoTrack.innerHTML = carouselImages.map((image, index) => {
         const realIndex = index % currentProject.images.length;
+        // "quadro": versão em pé e justa da vista, só para o carrossel; ampliar abre o "src".
+        const fundo = image.quadroFundo || image.bg;
         return `
-          <button class="media-block ${mediaClass(image)} ${image.src ? 'has-real-image' : ''} ${image.fit === 'contain' ? 'is-fit-contain' : ''} ${image.capa ? 'is-capa' : ''}" type="button" data-photo-index="${realIndex}" aria-label="Abrir ${image.title}" style="${image.src ? (image.bg ? 'background:' + image.bg + ';' : '') : mediaStyle(image)}">
-            ${image.src ? `<img class="project-cover-img media-img" src="${image.src}" alt="${index < currentProject.images.length ? escTexto(textoAlt(image, currentProject)) : ''}" loading="eager" decoding="async" style="${image.bg ? 'background:' + image.bg + ';' : ''}">` : ''}
+          <button class="media-block ${mediaClass(image)} ${image.src ? 'has-real-image' : ''} ${image.quadro || image.fit === 'contain' ? 'is-fit-contain' : ''} ${image.capa ? 'is-capa' : ''}" type="button" data-photo-index="${realIndex}" aria-label="Abrir ${image.title}" style="${image.src ? (fundo ? 'background:' + fundo + ';' : '') : mediaStyle(image)}">
+            ${image.src ? `<img class="project-cover-img media-img" src="${image.quadro || image.src}" alt="${index < currentProject.images.length ? escTexto(textoAlt(image, currentProject)) : ''}" loading="eager" decoding="async" style="${fundo ? 'background:' + fundo + ';' : ''}">` : ''}
             ${fitaAndamento(currentProject)}
             <span class="media-block-label">
               <strong>${image.title}</strong>
@@ -7061,12 +7182,12 @@ body {
       projectPhotoTrack.classList.remove('is-auto-scrolling');
     }
 
-    function restartAutoCarousel() {
+    function restartAutoCarousel(espera) {
       stopAutoCarousel();
       projectAutoRestartTimer = window.setTimeout(() => {
         projectAutoRestartTimer = null;
         startAutoCarousel();
-      }, 700);
+      }, typeof espera === 'number' ? espera : 700);
     }
 
     // ── 10. PAINÉIS DE INFOS E DESENHOS ───────────────────
@@ -7608,7 +7729,7 @@ body {
           usar(fotos);
           add(`<div class="rv rv-colagem">
             <div class="rv-grade tem-${fotos.length}">${fotos.map((indice, i) => rvFoto(project, indice, { tarja: (pagina.etiquetas || [])[i] })).join('')}</div>
-            ${pagina.etiquetas ? '' : `<p class="rv-legenda">${rvLegendaColagem(project, fotos)}</p>`}
+            ${pagina.etiquetas || pagina.legenda === false ? '' : `<p class="rv-legenda">${rvLegendaColagem(project, fotos)}</p>`}
             ${rvFolio(project, numero, nomeRevista)}
           </div>`);
           return;
@@ -8374,75 +8495,97 @@ body {
       openPhotoViewer(Number(media.dataset.photoIndex));
     });
 
-    // No celular: as fotos passam com o dedo e, ao soltar, voltam a andar sozinhas de onde pararam.
-    let dedo = null, fimDoDedo = 0;
+    // ARRASTAR AS FOTOS (dedo e mouse), igual ao carrossel do início: um deslize curto já passa, a foto
+    // sempre para inteira no meio e o giro automático só volta depois de um descanso.
+    const FOTO_DESLIZE = 24, FOTO_DESCANSO = 6000, FOTO_DESCANSO_MOUSE = 2500;   // px, ms, ms
+    let dedo = null, fimDoDedo = 0, eixoFoto = '', fotoAlvo = null;
     const irParaX = (x) => {
       const volta = getProjectLoopDistance() || 1;
       projectAutoX = ((x % volta) + volta) % volta;
       applyProjectTrackTransform(projectAutoX);
     };
+    // Posição que deixa a foto k no meio da faixa (k pode passar do fim ou ser negativo: a volta é infinita).
+    const xDaFoto = (k) => {
+      const n = currentProject.images.length, i = ((k % n) + n) % n;
+      const foto = projectPhotoTrack.querySelectorAll('.media-block')[i];
+      return foto.offsetLeft + foto.offsetWidth / 2 - projectPhotoTrack.parentElement.clientWidth / 2 + Math.floor(k / n) * getProjectLoopDistance();
+    };
+    const fotoEm = (x) => {
+      const n = currentProject.images.length; let melhor = 0, dist = Infinity;
+      for (let k = -n; k < 2 * n; k++) { const d = Math.abs(xDaFoto(k) - x); if (d < dist) { dist = d; melhor = k; } }
+      return melhor;
+    };
+    const eixoDoGesto = (x, y) => {
+      if (eixoFoto || !dedo) return;
+      const dx = Math.abs(x - dedo.px), dy = Math.abs(y - dedo.py);
+      if (Math.max(dx, dy) >= 3) eixoFoto = !dedo.toque || dx > dy * .6 ? 'x' : 'y';   // na dúvida, é o carrossel
+    };
     projectPhotoTrack.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'touch' || !e.isPrimary || currentProject.images.length < 2) return;
+      if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || currentProject.images.length < 2) return;
+      // Outro deslize antes de a foto assentar: conta a partir da foto para onde ela ia.
+      const base = fotoAlvo ? fotoAlvo.k : fotoEm(projectAutoX);
+      const x = fotoAlvo ? fotoAlvo.x : projectAutoX;
+      fotoAlvo = null; eixoFoto = '';
       stopAutoCarousel();
-      dedo = { id: e.pointerId, x0: e.clientX, y0: e.clientY, ini: projectAutoX, ux: e.clientX, ut: e.timeStamp, v: 0, moveu: false };
+      dedo = { id: e.pointerId, toque: e.pointerType === 'touch', px: e.clientX, py: e.clientY, x0: e.clientX, x, ini: x, base, pico: 0, rastro: [], moveu: false };
     });
     projectPhotoTrack.addEventListener('pointermove', (e) => {
       if (!dedo || e.pointerId !== dedo.id) return;
+      eixoDoGesto(e.clientX, e.clientY);
       if (!dedo.moveu) {
-        if (Math.abs(e.clientX - dedo.x0) < 5) return;
+        if (eixoFoto !== 'x' || Math.abs(e.clientX - dedo.px) < 5) return;
         dedo.moveu = true; dedo.x0 = e.clientX;
         try { projectPhotoTrack.setPointerCapture(e.pointerId); } catch (_) {}
       }
-      const dt = Math.max(1, e.timeStamp - dedo.ut);
-      dedo.v = dedo.v * .6 + (e.clientX - dedo.ux) / dt * .4;
-      dedo.ux = e.clientX; dedo.ut = e.timeStamp;
-      irParaX(dedo.ini - (e.clientX - dedo.x0));
+      const andou = e.clientX - dedo.px;
+      if (Math.abs(andou) > Math.abs(dedo.pico)) dedo.pico = andou;
+      dedo.rastro.push([e.timeStamp, e.clientX]); if (dedo.rastro.length > 6) dedo.rastro.shift();
+      dedo.x = dedo.ini - (e.clientX - dedo.x0);
+      irParaX(dedo.x);
     });
+    const assentarFoto = (de, k, descanso) => {
+      const meuEmbalo = projectEmbalo, ate = xDaFoto(k), t0 = performance.now(), D = 380;
+      fotoAlvo = { k, x: de };
+      (function anda(agora) {
+        if (meuEmbalo !== projectEmbalo || !fotoAlvo) return;
+        if (!projectPage.classList.contains('is-active')) { fotoAlvo = null; return; }
+        const u = Math.max(0, Math.min(1, (agora - t0) / D));
+        fotoAlvo.x = de + (ate - de) * (1 - Math.pow(1 - u, 3));
+        irParaX(fotoAlvo.x);
+        if (u < 1) { requestAnimationFrame(anda); return; }
+        const n = currentProject.images.length;
+        fotoAlvo = null; currentPhotoIndex = ((k % n) + n) % n; updateProjectDotsOnly();
+        restartAutoCarousel(descanso);
+      })(t0);
+    };
     const soltarDedo = (e) => {
       if (!dedo || e.pointerId !== dedo.id) return;
       const d = dedo; dedo = null;
       if (!d.moveu) { restartAutoCarousel(); return; }
       fimDoDedo = performance.now();
-      let v = e.timeStamp - d.ut > 90 ? 0 : Math.max(-2.5, Math.min(2.5, d.v)), ant = performance.now();
-      const meuEmbalo = projectEmbalo;
-      (function desliza(agora) {                                // embalo depois de soltar
-        if (meuEmbalo !== projectEmbalo || !projectPage.classList.contains('is-active')) return;
-        const dt = Math.max(0, Math.min(40, agora - ant)); ant = agora;
-        irParaX(projectAutoX - v * dt); v *= Math.exp(-dt / 260);
-        if (Math.abs(v) > .03) requestAnimationFrame(desliza); else restartAutoCarousel();
-      })(ant);
+      const a = d.rastro[0], z = d.rastro[d.rastro.length - 1];
+      const v = e.timeStamp - z[0] < 80 ? (z[1] - a[1]) / Math.max(1, z[0] - a[0]) : 0;   // px/ms
+      const andou = d.px - z[1];                                // positivo = próxima
+      const devolveu = Math.abs(andou) < Math.abs(d.pico) * .5; // puxou e trouxe de volta: fica na mesma
+      const lado = !devolveu && Math.abs(andou) > (Math.abs(v) > .25 ? 10 : FOTO_DESLIZE) ? Math.sign(andou) : 0;
+      const perto = fotoEm(d.x);
+      const k = !lado ? d.base : lado > 0 ? Math.max(d.base + 1, perto) : Math.min(d.base - 1, perto);
+      assentarFoto(d.x, k, d.toque ? FOTO_DESCANSO : FOTO_DESCANSO_MOUSE);
     };
     projectPhotoTrack.addEventListener('pointerup', soltarDedo);
     projectPhotoTrack.addEventListener('pointercancel', soltarDedo);
-    projectPhotoTrack.addEventListener('click', (e) => {        // passar o dedo não abre a foto
+    // Só quando a própria faixa perde o dedo: o aviso que sobe da foto (o toque passando dela para a faixa) não é soltar.
+    projectPhotoTrack.addEventListener('lostpointercapture', (e) => { if (e.target === projectPhotoTrack) soltarDedo(e); });
+    projectPhotoTrack.addEventListener('dragstart', (e) => e.preventDefault());
+    projectPhotoTrack.addEventListener('click', (e) => {        // arrastar não abre a foto
       if (performance.now() - fimDoDedo < 350) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
-    let eixoFoto = '';
-    projectPhotoTrack.addEventListener('touchstart', () => { eixoFoto = ''; }, { passive: true });
-    projectPhotoTrack.addEventListener('touchmove', (e) => {
+    projectPhotoTrack.addEventListener('touchmove', (e) => {    // gesto de lado não rola a página
       if (!dedo || e.touches.length > 1) return;
-      const dx = Math.abs(e.touches[0].clientX - dedo.x0), dy = Math.abs(e.touches[0].clientY - dedo.y0);
-      if (!eixoFoto && Math.max(dx, dy) >= 3) eixoFoto = dedo.moveu || dx > dy * .6 ? 'x' : 'y';
+      eixoDoGesto(e.touches[0].clientX, e.touches[0].clientY);
       if (eixoFoto === 'x' && e.cancelable) e.preventDefault();
     }, { passive: false });
 
-    projectPhotoTrack.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') return;
-      projectAutoPaused = true;
-      projectPhotoTrack.classList.add('is-paused');
-      stopAutoCarousel();
-    });
-
-    projectPhotoTrack.addEventListener('pointerup', (e) => {
-      if (e.pointerType === 'touch') return;
-      projectPhotoTrack.classList.remove('is-paused');
-      restartAutoCarousel();
-    });
-    projectPhotoTrack.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'touch') return;
-      projectPhotoTrack.classList.remove('is-paused');
-      restartAutoCarousel();
-    });
     projectPhotoTrack.addEventListener('wheel', () => {
       projectAutoPaused = true;
       stopAutoCarousel();

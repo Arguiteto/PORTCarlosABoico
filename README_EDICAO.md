@@ -110,7 +110,7 @@ title: 'Salão Vitalina de Beleza',
 apelido: 'vitalina',
 ```
 
-- Com isso o link do projeto fica `.../#vitalina`. Os apelidos de hoje: `vitalina`, `quarto`, `artista`, `reforma`, `dopamine`, `paisagismo` e `moveis`.
+- Com isso o link do projeto fica `.../#vitalina`. Os apelidos de hoje: `vitalina`, `quarto`, `artista`, `terracota`, `reforma`, `dopamine`, `paisagismo` e `moveis`.
 - O endereço comprido, gerado a partir do título (`#salao-vitalina-de-beleza`), continua abrindo o projeto. Links já enviados não quebram.
 - Use só letras minúsculas, sem acento e sem espaço. Não repita apelido entre projetos e não use `inicio`, `sobre`, `projetos`, `contato` nem `processo`. Se repetir, o projeto fica com o endereço comprido e o Console (F12) mostra um aviso.
 - Projeto sem a linha `apelido` usa o endereço comprido.
@@ -187,7 +187,7 @@ revista: {
 ### Tipos de página
 
 - `capa`: foto, nome da revista ("Caderno de Projetos") e título do projeto. `titulo` e `kicker` são opcionais; sem eles, entram o nome e a categoria do projeto. Com `imagem: 'assets/arquivo.jpg'`, a capa mostra esse arquivo no lugar da foto (a `foto` continua sendo a que amplia no celular), e `foco` escolhe o ponto que fica à mostra.
-- `colagem`: uma foto larga em cima e três embaixo (duas empilhadas à esquerda, uma em pé à direita). A ordem em `fotos` é: larga, esquerda de cima, esquerda de baixo, em pé. Aceita de 1 a 4 fotos. A legenda com os nomes é montada sozinha.
+- `colagem`: uma foto larga em cima e três embaixo (duas empilhadas à esquerda, uma em pé à direita). A ordem em `fotos` é: larga, esquerda de cima, esquerda de baixo, em pé. Aceita de 1 a 4 fotos. A legenda com os nomes é montada sozinha; `legenda: false` tira a legenda dessa página.
 - `texto`: `kicker` (linha pequena), `titulo`, `olho` (frase de abertura em itálico), `texto` (parágrafos) e `ficha`. Sem a linha `texto`, entra a descrição do projeto. Em `ficha`, liste as linhas de `info` que entram (`['Área', 'Tipologia']`) ou use `true` para todas.
 - `dupla`: uma foto atravessando as duas páginas, com um quadro de texto (`kicker` e `texto`). Precisa cair em **página par** (a da esquerda); fora disso vira página de foto inteira. No celular aparece como uma página só.
 - `colagem` com duas fotos serve para antes e depois; `etiquetas: ['Antes', 'Com o projeto']` escreve em cima de cada foto e tira a legenda de baixo.
@@ -305,6 +305,8 @@ modelo3dPosicao: 'lado',
   - `'abaixo'`: quadro abaixo do carrossel de fotos.
   - `'acima'`: quadro acima do carrossel de fotos.
 - Hoje as linhas estão nos projetos "Salão Vitalina de Beleza" e "Quarto Maria". Para tirar o quadro, apague as duas linhas. Para usar em outro projeto, mova as duas linhas para o bloco dele.
+- `viewer3d-quarto-terracota.html` é o visualizador do Quarto Terracota. Nele, a cena com `abrir: true` (Cama) abre gavetas, sapateira, baú e porta; as outras cenas fecham.
+- **Vista ou planta deitada no carrossel:** a linha `quadro: 'assets/arquivo.jpg'` na imagem mostra uma versão em pé (1400 × 1667 px) só no carrossel, sem corte. O `src` continua valendo na ampliação, em Desenhos e na revista. `quadroFundo` é a cor de fundo dela; sem essa linha, vale o `bg`.
 - O tamanho do quadro fica no CSS do `index.html`, no bloco "07B. MODELO 3D". Na posição `'lado'`, ele repete as medidas das fotos do carrossel; se mudar o tamanho das fotos, repita as medidas ali. Nas posições `'abaixo'` e `'acima'`, o tamanho está em `.modelo3d-box` (`width` e `height`).
 - O modelo do Salão Vitalina fica em `assets/vitalina-modelo.glb` (já aliviado para a web). O caminho está na linha `modelo` do `CONFIG`. Se esse arquivo faltar, o visualizador mostra uma casa de teste e o aviso "Modelo de teste".
 
