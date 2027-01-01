@@ -217,6 +217,14 @@ revista: {
 - O visual fica no CSS "07C. REVISTA DO PROJETO" e a montagem no JavaScript "12D. REVISTA DO PROJETO".
 - Em navegador muito antigo (sem as medidas `cqw`), a seção e o botão não aparecem; o resto do site funciona igual.
 
+### Abertura da revista (pasta com cordão)
+
+- Quando a revista aparece na tela, uma pasta fechada desenrola o cordão, abre e entrega a revista. Toca uma vez a cada entrada no projeto; clique, toque ou seta adianta.
+- **Cor:** linha `corPasta` no bloco `revista` de cada projeto. Cores das abas: vermelho `#ff0011`, verde `#74a57f`, azul `#496ddb`, amarelo `#ffc72e`. Sem a linha, a pasta é vermelha.
+- **Logo e ritmo:** no bloco 12E do `index.html`, `ABERTURA_ACABAMENTO` (`'liso'` é o atual) e `ABERTURA_RITMO` (1 = normal).
+- **Desligar:** `ABERTURA_LIGADA = false`.
+- As folhas que saem da pasta são as plantas e vistas ortogonais da lista `images` do projeto.
+
 ## Foto da página Sobre mim
 
 - Arquivo: `assets/foto-sobre.jpg`, recortado na mesma proporção do quadro do site (1 : 1,08).

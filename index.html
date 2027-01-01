@@ -2515,6 +2515,48 @@
       .rv-foto img, .revista-canto { transition: none; }
     }
 
+    /* ── 07D. ABERTURA DA REVISTA: pasta de papel com cordão ──
+       Quando a revista aparece na tela, uma pasta fechada desenrola o cordão, abre as duas
+       abas, solta os desenhos e entrega a revista no lugar de sempre. Os movimentos ficam no
+       JavaScript (bloco 12E). --u = 1% da largura da capa. */
+    .revista-mesa.em-abertura { overflow-x: clip; }
+    .em-abertura .revista-selos, .em-abertura .revista-carimbo { opacity: 0 !important; }
+    .em-abertura .revista-folha:not(:first-child) .revista-pagina,
+    .em-abertura .revista-folha:first-child .verso { opacity: var(--ab-resto, 0); }
+    .ab-pasta { position: absolute; pointer-events: none; }
+    .ab-fundo { z-index: 1; }
+    .ab-frente { z-index: 3; pointer-events: auto; cursor: pointer; }
+    .ab-papel {
+      background-color: var(--ab-claro);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .12 0 0 0 0 .11 .3 .3 0 0 -.24'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"), linear-gradient(180deg, var(--ab-luz1), var(--ab-claro) 45%, var(--ab-medio));
+    }
+    .ab-bandeja {
+      position: absolute; inset: 0;
+      box-shadow: -2px 2px 0 var(--ab-lado), -4px 4px 0 var(--ab-lado), -6px 6px 0 var(--ab-fundo), -16px 26px 40px -6px rgba(40, 30, 20, .45);
+    }
+    .ab-bandeja::after { content: ""; position: absolute; inset: calc(var(--u) * 1.6); background: var(--ab-fundo); box-shadow: inset 0 0 calc(var(--u) * 3) rgba(0, 0, 0, .3); }
+    .ab-aba { position: absolute; top: 0; height: 100%; }
+    .ab-aba.esq { left: 0; width: 68%; transform-origin: 0 50%; z-index: 3; }
+    .ab-aba.dir { right: 0; width: 32%; transform-origin: 100% 50%; z-index: 2; }
+    .ab-face { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+    .ab-aba.esq .ab-face.fora { box-shadow: inset -1px 0 0 var(--ab-lado), inset 1px 1px 0 rgba(255, 255, 255, .16); }
+    .ab-luz { position: absolute; inset: 0; background: #12110f; opacity: 0; pointer-events: none; }
+    .ab-edicao, .ab-titulo { position: absolute; margin: 0; color: var(--ab-tinta); font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    .ab-edicao { right: calc(var(--u) * 2.6); bottom: calc(var(--u) * 6.6); font-size: max(9px, calc(var(--u) * 2.5)); line-height: 1.2; text-align: right; font-family: Arial, Helvetica, sans-serif; letter-spacing: .04em; }
+    .ab-titulo { left: calc(var(--u) * 5); bottom: calc(var(--u) * 5); font-size: calc(var(--u) * var(--letra, 10)); line-height: 1.02; letter-spacing: -.035em; }
+    /* Marca d'água: a logo no mesmo tom da pasta. A segunda camada é o que
+       acende quando o reflexo passa. */
+    .ab-marca { position: absolute; top: 0; height: 100%; pointer-events: none; }
+    .esq .ab-marca { left: 0; width: 100%; }
+    .dir .ab-marca { left: 0; width: 100%; }
+    .ab-marca.acende {
+      -webkit-mask: linear-gradient(105deg, rgba(0, 0, 0, var(--ab-min, 0)) 38%, #000 50%, rgba(0, 0, 0, var(--ab-min, 0)) 62%) var(--ab-x, 0) 0 / calc(var(--u) * 300) 100% no-repeat;
+      mask: linear-gradient(105deg, rgba(0, 0, 0, var(--ab-min, 0)) 38%, #000 50%, rgba(0, 0, 0, var(--ab-min, 0)) 62%) var(--ab-x, 0) 0 / calc(var(--u) * 300) 100% no-repeat;
+    }
+    .ab-cordao { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+    .ab-folha { position: absolute; inset: 0; margin: auto; width: calc(var(--u) * 92); height: min(100% - var(--u) * 8, var(--u) * 125); z-index: 1; background: #fbf9f5; display: grid; place-items: center; overflow: hidden; }
+    .ab-folha img { width: 90%; height: 90%; object-fit: contain; mix-blend-mode: multiply; }
+
     /* Navegador antigo, sem as medidas "cqw": a revista não aparece (o resto do site não muda). */
     @supports not (width: 1cqw) {
       .revista { display: none !important; }
@@ -5525,6 +5567,7 @@ body {
         // Os tipos de página e o que cada um aceita estão explicados no bloco do Quarto Residencial
         // e no README_EDICAO.md. Para tirar a revista deste projeto, apague o bloco inteiro.
         revista: {
+          corPasta: '#ffc72e',   // pasta que abre sozinha: amarelo
           titulo: 'Salão Vitalina, página a página',
           edicao: 'Nº 01 · 2026',
           // LACRES no canto da capa (o primeiro também aparece com a revista aberta).
@@ -5647,6 +5690,7 @@ body {
         // Página que aponta para foto que não existe é pulada. Projeto com "andamento: true" não mostra a revista.
         // Para tirar a revista deste projeto, apague o bloco "revista" inteiro.
         revista: {
+          corPasta: '#496ddb',   // pasta que abre sozinha: azul
           titulo: 'Quarto Residencial, página a página',
           edicao: 'Nº 02 · 2026',
           // SELOS nas laterais da revista (só no computador): imagem + título.
@@ -5781,6 +5825,7 @@ body {
         ],
         // REVISTA: os tipos de página estão explicados no Quarto Residencial, logo acima.
         revista: {
+          corPasta: '#74a57f',   // pasta que abre sozinha: verde
           titulo: 'Quarto de uma Artista, página a página',
           edicao: 'Nº 07 · 2026',
           selos: [
@@ -5869,6 +5914,7 @@ body {
         ],
         // REVISTA: os tipos de página estão explicados no Quarto Residencial.
         revista: {
+          corPasta: '#ff0011',   // pasta que abre sozinha: vermelho
           titulo: 'Quarto Terracota, página a página',
           edicao: 'Nº 08 · 2026',
           selos: [
@@ -7820,6 +7866,7 @@ body {
         if (montagem.fotos >= REVISTA_MINIMO_DE_FOTOS) paginas = montagem.paginas;
       }
       const tem = paginas.length > 0;
+      encerrarAbertura();
       revistaGeracao += 1;
       revistaOcupada = false;
       revistaVirando = -1;
@@ -7900,6 +7947,7 @@ body {
       revistaLivro.scrollLeft = 0;
       atualizarRevista();
       conferirRevista();
+      prepararAbertura();   // pasta com cordão (bloco 12E)
     }
 
     // Páginas que existem no celular (a segunda metade da página dupla só existe no computador).
@@ -8208,6 +8256,7 @@ body {
     // direcao: 1 = próxima página, -1 = página anterior.
     function folhearRevista(direcao) {
       if (!revistaFolhas.length) return;
+      if (abertura) { adiantarAbertura(); return; }   // seta durante a abertura: só adianta
 
       if (revistaTela.matches) {
         const paginas = paginasRevistaCelular();
@@ -8287,6 +8336,368 @@ body {
       const completar = event.type !== 'pointercancel' &&
         (avanco > 0.5 || (a.direcao > 0 && a.velocidade < -0.35) || (a.direcao < 0 && a.velocidade > 0.35));
       concluirVirada(a.indice, a.direcao, a.angulo, completar, false);
+    }
+
+    // ── 12E. ABERTURA DA REVISTA (pasta com cordão) ───────
+    // Toca sozinha quando a revista aparece na tela, uma vez a cada entrada no projeto.
+    // Clique na pasta, seta ou tecla adianta. Quem pede "menos movimento" no aparelho vê a
+    // revista direto. Para desligar: ABERTURA_LIGADA = false. Mais lenta ou mais rápida:
+    // ABERTURA_RITMO (1 = normal, .8 = mais lenta, 1.2 = mais rápida).
+    // Os desenhos que saem da pasta são as plantas e vistas da lista "images" do projeto.
+    const ABERTURA_LIGADA = true;
+    const ABERTURA_RITMO = 1;
+    // Cor da pasta: linha "corPasta" no bloco revista de cada projeto. Sem essa linha, vale esta aqui.
+    // Cores das abas: Projetos #ff0011, Sobre mim #74a57f, Contato #496ddb, Habilidades #ffc72e.
+    const ABERTURA_COR = '#ff0011';
+    const ABERTURA_ACABAMENTO = 'liso';   // logo: 'liso', 'verniz', 'relevo', 'metal', 'contorno' ou 'glitter'
+    const ABERTURA_FIM = 6.4;   // segundos
+    let abertura = null;
+
+    // Cordão: enrolado em oito nos dois botões (medidas em % da largura da capa, y a partir do meio).
+    const AB_CORDAO = (() => {
+      const E = 58.5, D = 78, r = 2.6, a = Math.acos(2 * r / (D - E)), pontos = [];
+      let x, y, ang = null;
+      const por = (nx, ny, teta) => {
+        if (ang !== null) { while (teta - ang > Math.PI) teta -= 2 * Math.PI; while (teta - ang < -Math.PI) teta += 2 * Math.PI; }
+        ang = teta; x = nx; y = ny; pontos.push([nx, ny, teta]);
+      };
+      const PASSO = .5;
+      const arco = (cx, de, ate) => {
+        const s = Math.sign(ate - de), n = Math.ceil(Math.abs(ate - de) * r / PASSO);
+        for (let i = 0; i <= n; i++) { const f = de + (ate - de) * i / n; por(cx + r * Math.cos(f), r * Math.sin(f), Math.atan2(s * Math.cos(f), -s * Math.sin(f))); }
+      };
+      const reta = (nx, ny) => {
+        const ox = x, oy = y, dist = Math.hypot(nx - ox, ny - oy), n = Math.ceil(dist / PASSO), t = Math.atan2(ny - oy, nx - ox);
+        for (let i = 1; i < n; i++) por(ox + (nx - ox) * i / n, oy + (ny - oy) * i / n, t);
+      };
+      const P = Math.PI;
+      for (let volta = 0; volta < 2; volta++) {
+        arco(E, a, 2 * P - a);
+        reta(D + r * Math.cos(P - a), r * Math.sin(P - a));
+        arco(D, P - a, volta ? 0 : a - P);
+        if (!volta) reta(E + r * Math.cos(a), r * Math.sin(a));
+      }
+      return { pontos, passo: PASSO, sobra: 16 };   // sobra = pontos da ponta solta
+    })();
+
+    function abCaminho(solto, repouso, balanco, u, meio) {
+      const { pontos, passo, sobra } = AB_CORDAO;
+      const ultimo = pontos.length - 1;
+      const i0 = Math.max(3, Math.min(ultimo, Math.round(ultimo - solto * (ultimo - 3))));
+      const total = ultimo - i0 + sobra;
+      const ponto = (x, y) => (x * u).toFixed(1) + ' ' + (meio + y * u).toFixed(1);
+      let d = 'M' + ponto(pontos[0][0], pontos[0][1]);
+      for (let i = 1; i <= i0; i++) d += 'L' + ponto(pontos[i][0], pontos[i][1]);
+      let [x, y, t0] = pontos[i0];
+      for (let k = 1; k <= total; k++) {
+        const atraso = pontos[Math.min(ultimo, Math.round(i0 + k * .24))][2];       // a ponta chega atrasada
+        const curva = t0 + (4.15 + balanco) * k / total;                              // repouso: um "C" aberto
+        const t = atraso + (curva - atraso) * repouso;
+        x += Math.cos(t) * passo; y += Math.sin(t) * passo;
+        if (k % 2 === 0 || k === total) d += 'L' + ponto(x, y);
+      }
+      return d;
+    }
+
+    // Mistura a cor da pasta com branco (p > 0) ou preto (p < 0).
+    function abTom(p) {
+      const cor = (currentProject.revista && currentProject.revista.corPasta) || ABERTURA_COR;
+      const n = parseInt(cor.slice(1), 16), alvo = p > 0 ? 255 : 0, q = Math.abs(p);
+      return [n >> 16, n >> 8 & 255, n & 255].map((v) => Math.round(v + (alvo - v) * q));
+    }
+
+    // Cor clara (o amarelo): letra e cordão escuros, como na aba.
+    const abClara = () => { const [r, g, b] = abTom(0); return r * .3 + g * .59 + b * .11 > 175; };
+
+    // Logo no acabamento escolhido, desenhada uma vez por tamanho e repartida entre as duas abas.
+    function abGlitter() {
+      const a = abertura;
+      if (!a || !a.W || !a.logo.naturalWidth || a.marcaW === a.W + 'x' + a.H) return;
+      a.marcaW = a.W + 'x' + a.H;
+      const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(a.W * dpr), H = Math.round(a.H * dpr);
+      const lw = W * .88, lh = lw * 840 / 1430, lx = W * .24, ly = H - W * .52;   // grande, embaixo, atrás do nome; o B some na borda
+      let semente = 7;
+      const sorte = () => (semente = semente * 16807 % 2147483647) / 2147483647;
+      const [escuro, medio, claro] = (abClara() ? [-.3, -.2, .1] : [-.58, -.42, -.1]).map(abTom);   // no amarelo a letra é escura: logo mais suave
+      const camada = (acende) => {
+        const tela = document.createElement('canvas'); tela.width = W; tela.height = H;
+        const g = tela.getContext('2d');
+        if (ABERTURA_ACABAMENTO !== 'glitter') {
+          // logo pintada com uma cor ou degradê, deslocada dx, dy
+          const pinta = (cor, dx = 0, dy = 0) => {
+            const p = document.createElement('canvas'); p.width = W; p.height = H;
+            const k = p.getContext('2d');
+            k.drawImage(a.logo, lx + dx, ly + dy, lw, lh);
+            k.globalCompositeOperation = 'source-in';
+            k.fillStyle = cor; k.fillRect(0, 0, W, H);
+            g.drawImage(p, 0, 0);
+          };
+          const vaza = () => { g.globalCompositeOperation = 'destination-out'; g.drawImage(a.logo, lx, ly, lw, lh); g.globalCompositeOperation = 'source-over'; };
+          const faixas = (lista) => {
+            const d = g.createLinearGradient(lx, ly, lx + lw, ly + lh * 1.1);
+            lista.forEach(([p, cor]) => d.addColorStop(p, cor)); return d;
+          };
+          const e = Math.max(1, W / 420);
+          if (ABERTURA_ACABAMENTO === 'liso') {
+            if (!acende) pinta(`rgb(${abTom(abClara() ? -.2 : -.4)})`);   // um tom só, sem brilho
+          } else if (ABERTURA_ACABAMENTO === 'relevo') {
+            if (acende) { pinta('rgba(255,255,255,.5)', -e * .8, -e * .8); vaza(); }
+            else {
+              pinta('rgba(0,0,0,.22)', e * 2.6, e * 2.8); pinta('rgba(0,0,0,.5)', e * 1.3, e * 1.4);
+              pinta(`rgba(${abTom(.55)},.75)`, -e, -e); vaza(); pinta('rgba(255,255,255,.05)');
+            }
+          } else if (ABERTURA_ACABAMENTO === 'contorno') {
+            const cor = acende ? `rgb(${abTom(.25)})` : `rgb(${abTom(-.5)})`;
+            for (let k = 0; k < 16; k++) pinta(cor, e * 1.1 * Math.cos(k * Math.PI / 8), e * 1.1 * Math.sin(k * Math.PI / 8));
+            vaza();
+          } else if (ABERTURA_ACABAMENTO === 'metal') {
+            const [s, m, l, b] = [-.58, -.42, -.27, -.1].map((p) => `rgb(${abTom(p)})`);
+            if (!acende) pinta('rgba(0,0,0,.35)', e, e);
+            pinta(acende ? 'rgba(255,255,255,.22)' : faixas([[0, m], [.14, b], [.26, l], [.4, s], [.52, m], [.62, b], [.72, l], [.86, s], [1, l]]));
+          } else {   // verniz: mais escuro que o papel, com reflexo de luz na metade de cima
+            if (acende) pinta(`rgba(${abTom(-.08)},.75)`);
+            else {
+              pinta('rgba(255,255,255,.16)', -e * .6, -e * .6); pinta(`rgb(${abTom(-.46)})`);
+              pinta(faixas([[0, 'rgba(255,255,255,.13)'], [.3, 'rgba(255,255,255,.07)'], [.42, 'rgba(255,255,255,.03)'], [.425, 'rgba(255,255,255,0)'], [.7, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,.09)']]));
+            }
+          }
+          return tela;
+        }
+        const grao = Math.max(1, Math.round(1.1 * dpr));
+        if (!acende) { g.fillStyle = `rgb(${medio})`; g.fillRect(lx, ly, lw, lh); }
+        for (let y = ly; y < ly + lh; y += grao) for (let x = lx; x < lx + lw; x += grao) {
+          const s = sorte();
+          if (acende ? s > .9 : s > .35) {
+            const cor = acende ? abTom(.25) : (s > .86 ? claro : s > .62 ? escuro : medio);
+            g.fillStyle = `rgba(${cor}, ${acende ? .5 + sorte() * .5 : .35 + sorte() * .6})`;
+            g.fillRect(x, y, grao, grao);
+          }
+        }
+        g.globalCompositeOperation = 'destination-in';
+        g.drawImage(a.logo, lx, ly, lw, lh);
+        g.globalCompositeOperation = 'source-over';
+        if (acende) [[.06, .5, 1], [.2, .27, .7], [.3, .86, .8], [.49, .13, .9], [.62, .34, .7], [.94, .45, .8], [.8, .88, 1], [.64, .72, .6]].forEach(([fx, fy, f]) => {
+          const x = lx + lw * fx, y = ly + lh * fy, R = W * .026 * f;       // estrelinhas de quatro pontas
+          const halo = g.createRadialGradient(x, y, 0, x, y, R * .8);
+          halo.addColorStop(0, 'rgba(255,255,255,.75)'); halo.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = halo; g.beginPath(); g.arc(x, y, R * .8, 0, 7); g.fill();
+          g.fillStyle = '#fff'; g.beginPath();
+          for (let k = 0; k < 8; k++) { const r = k % 2 ? R * .09 : R, w = k * Math.PI / 4; g.lineTo(x + r * Math.sin(w), y - r * Math.cos(w)); }
+          g.fill();
+        });
+        return tela;
+      };
+      [camada(false), camada(true)].forEach((tela, c) => {
+        [[a.esq, 0, Math.round(W * .68)], [a.dir, Math.round(W * .68), W - Math.round(W * .68)]].forEach(([aba, x, w]) => {
+          const alvo = aba.fora.querySelectorAll('.ab-marca')[c];
+          alvo.width = w; alvo.height = H;
+          alvo.getContext('2d').drawImage(tela, -x, 0);
+        });
+      });
+    }
+
+    function abMedir() {
+      const a = abertura;
+      const capa = revistaFolhas[0] && revistaFolhas[0].querySelector('.revista-pagina.frente');
+      if (!a || !capa) return false;
+      // offset* não muda com a escala da animação; o deslocamento da capa fechada (-25%) entra à parte.
+      const celular = revistaTela.matches;
+      const W = capa.offsetWidth, H = capa.offsetHeight;
+      if (!W || !H) return false;
+      const px = celular ? capa.offsetLeft - revistaLivro.scrollLeft : revistaLivro.offsetWidth * .25;
+      const py = celular ? capa.offsetTop : 0;
+      a.W = W; a.H = H; a.u = W / 100;
+      [a.fundo, a.frente].forEach((el) => {
+        el.style.left = revistaLivro.offsetLeft + px + 'px';
+        el.style.top = revistaLivro.offsetTop + py + 'px';
+        el.style.width = W + 'px';
+        el.style.height = H + 'px';
+        el.style.setProperty('--u', a.u + 'px');
+      });
+      revistaLivro.style.transformOrigin = celular ? (px + W / 2) + 'px ' + (py + H / 2) + 'px' : '';
+      a.svg.setAttribute('width', W); a.svg.setAttribute('height', H);
+      a.svg.querySelectorAll('[data-x]').forEach((g) => g.setAttribute('transform', `translate(${g.dataset.x * a.u} ${H / 2}) scale(${a.u})`));
+      a.botaoDir.setAttribute('width', W * .32); a.botaoDir.setAttribute('height', H);
+      a.botaoDir.firstElementChild.setAttribute('transform', `translate(${10 * a.u} ${H / 2}) scale(${a.u})`);
+      // O nome diminui até a última linha não encostar no número da revista.
+      const nome = a.frente.querySelector('.ab-titulo'), numero = a.frente.querySelector('.ab-edicao');
+      if (numero && !a.t) {
+        const linha = document.createRange(); linha.selectNodeContents(nome);
+        for (let l = a.letra; l >= 6; l -= .25) {
+          nome.style.setProperty('--letra', l);
+          const linhas = linha.getClientRects();
+          if (linhas[linhas.length - 1].right < numero.getBoundingClientRect().left - 3 * a.u) break;
+        }
+      }
+      abGlitter();
+      return true;
+    }
+
+    // Desenha a abertura no segundo t. Tudo sai daqui: por isso dá para adiantar sem quebrar.
+    function abPose(t) {
+      const a = abertura;
+      const faixa = (de, ate) => Math.max(0, Math.min(1, (t - de) / (ate - de)));
+      const suave = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const chega = (p) => 1 - Math.pow(1 - p, 3);
+      const meia = (p) => p * p * (3 - 2 * p);
+      const u = a.u;
+
+      // 0. o reflexo atravessa a logo
+      const reflexo = -190 + 170 * Math.min(1.2, t / 1.7);
+      a.esq.el.style.setProperty('--ab-x', reflexo * u + 'px');
+      a.dir.el.style.setProperty('--ab-x', (reflexo - 68) * u + 'px');
+      t = Math.max(0, t - .4);
+
+      // 1. o cordão se desenrola e descansa em "C"
+      const solto = meia(faixa(.6, 2.25));
+      const repouso = meia(faixa(1.95, 2.6));
+      const balanco = t > 2.4 ? .55 * Math.exp(-(t - 2.4) * 3.2) * Math.sin((t - 2.4) * 9) : 0;
+      const caminho = abCaminho(solto, repouso, balanco, u, a.H / 2);
+      a.fios.forEach((fio) => fio.setAttribute('d', caminho));
+      a.botaoCopia.style.display = t < 2.45 ? '' : 'none';
+
+      // 2. as abas abrem: primeiro a estreita, depois a larga
+      const girar = (aba, p, sentido) => {
+        const g = suave(p) * 180, alto = Math.sin(g * Math.PI / 180), frente = g < 90;
+        aba.el.style.transform = `perspective(${a.W * 3.6}px) rotateY(${sentido * g}deg)`;
+        aba.fora.style.visibility = frente ? '' : 'hidden';
+        aba.dentro.style.visibility = frente ? 'hidden' : '';
+        aba.luz.forEach((l) => { l.style.opacity = alto * .42; });
+        aba.el.style.boxShadow = p > 0 ? `0 ${10 * alto + 5}px ${26 * alto + 10}px rgba(40, 30, 20, ${.16 + .2 * alto})` : '';
+      };
+      girar(a.dir, faixa(2.5, 3.3), 1);
+      girar(a.esq, faixa(2.85, 3.85), -1);
+
+      // 3. os desenhos saem, um para cada lado
+      a.folhas.forEach((el, i) => {
+        const p = suave(faixa(3.7 + i * .38, 4.5 + i * .38)), alto = Math.sin(p * Math.PI);
+        const lado = i % 2 ? 1 : -1;
+        el.style.transform = `translate(${lado * 103 * u * p}px, ${(lado * 12 - 14 * alto) * u * (p ? 1 : 0)}px) rotate(${lado * 7 * p}deg) scale(${1 + .07 * alto})`;
+        el.style.zIndex = p > 0 ? 10 + i : 1;
+        el.style.boxShadow = `0 ${(1 + 6 * alto) * u}px ${(1.5 + 9 * alto) * u}px rgba(40, 30, 20, ${p ? .3 : .12})`;
+      });
+
+      // 4. a revista sobe e pousa; a pasta vai embora por baixo
+      const depois = a.folhas.length ? 3.75 + a.folhas.length * .38 : 3.75;
+      const sobe = faixa(depois, depois + 1.15);
+      revistaLivro.style.zIndex = sobe > 0 ? 4 : '';   // passa por cima dos desenhos
+      revistaLivro.style.scale = String(.915 + .085 * chega(sobe) + .045 * Math.sin(Math.PI * sobe));
+      const some = faixa(depois + .35, depois + 1.3), desce = some * some;
+      [a.fundo, a.frente].forEach((el) => {
+        el.style.transform = `translateY(${desce * 34 * u}px) scale(${1 - .05 * desce})`;
+        el.style.opacity = 1 - meia(some);
+      });
+      a.mesa.style.setProperty('--ab-resto', meia(faixa(depois + .8, depois + 1.4)));
+    }
+
+    function encerrarAbertura() {
+      const a = abertura;
+      if (!a) return;
+      abertura = null;
+      cancelAnimationFrame(a.quadro);
+      a.vigia.disconnect();
+      a.tamanho.disconnect();
+      a.fundo.remove();
+      a.frente.remove();
+      a.mesa.classList.remove('em-abertura');
+      a.mesa.style.removeProperty('--ab-resto');
+      revistaLivro.style.scale = '';
+      revistaLivro.style.zIndex = '';
+      revistaLivro.style.transformOrigin = '';
+      if (revistaFolhas.length) posicionarSelosRevista(revistaTela.matches);
+    }
+
+    function adiantarAbertura() {
+      if (!abertura) return;
+      abertura.ritmo = 5;
+      if (!abertura.tocando) tocarAbertura();
+    }
+
+    function tocarAbertura() {
+      const a = abertura;
+      if (!a || a.tocando) return;
+      a.tocando = true;
+      let antes = null;
+      const passo = (agora) => {
+        if (abertura !== a) return;
+        a.t += Math.min(.05, antes === null ? 0 : (agora - antes) / 1000) * a.ritmo;
+        antes = agora;
+        if (a.t >= ABERTURA_FIM) { encerrarAbertura(); return; }
+        if (a.u) abPose(a.t);
+        a.quadro = requestAnimationFrame(passo);
+      };
+      a.quadro = requestAnimationFrame(passo);
+    }
+
+    function prepararAbertura() {
+      encerrarAbertura();
+      if (!ABERTURA_LIGADA || revistaSemMovimento.matches || !revistaFolhas.length || !('IntersectionObserver' in window)) return;
+      const revista = currentProject.revista;
+      const mesa = revistaLivro.parentElement;
+      const palavras = currentProject.title.split(' ');
+      const letra = Math.min(11, 104 / Math.max(...palavras.map((p) => p.length)));
+      const desenhos = (currentProject.images || []).filter((i) => i.src && /planta|ortogonal|isom|desenho|corte|eleva/i.test((i.type || '') + ' ' + (i.title || '')))
+        .sort((x, y) => /planta/i.test(y.title) - /planta/i.test(x.title)).slice(0, 2);
+      const tinta = `rgb(${abTom(-.8)})`, metal = `rgb(${abTom(.7)})`, fio = abClara() ? tinta : '#fff';
+      const botao = `<circle r="5" cy=".5" cx="-.3" fill="#000" opacity=".22"/><circle r="4.7" fill="${tinta}"/><circle r="4.2" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".3"/><circle r="1.15" fill="${metal}"/><circle r=".6" fill="${tinta}"/>`;
+
+      const fundo = document.createElement('div');
+      fundo.className = 'ab-pasta ab-fundo';
+      fundo.innerHTML = '<div class="ab-bandeja ab-papel"></div>';
+      const frente = document.createElement('div');
+      frente.className = 'ab-pasta ab-frente';
+      [fundo, frente].forEach((el) => el.setAttribute('aria-hidden', 'true'));
+      frente.innerHTML =
+        desenhos.map((d) => `<div class="ab-folha"><img src="${d.quadro || d.src}" alt="" draggable="false"></div>`).reverse().join('') +
+        `<div class="ab-aba dir"><div class="ab-face dentro ab-papel"><div class="ab-luz"></div></div>
+          <div class="ab-face fora ab-papel"><canvas class="ab-marca"></canvas><canvas class="ab-marca acende"></canvas><svg class="ab-cordao"><g>${botao}</g></svg><div class="ab-luz"></div></div></div>
+        <div class="ab-aba esq"><div class="ab-face dentro ab-papel"><div class="ab-luz"></div></div>
+          <div class="ab-face fora ab-papel"><canvas class="ab-marca"></canvas><canvas class="ab-marca acende"></canvas>
+          ${revista.edicao ? `<p class="ab-edicao">${escTexto(revista.edicao).replace(' · ', '<br>')}</p>` : ''}
+          <p class="ab-titulo" style="--letra:${letra.toFixed(2)}">${escTexto(currentProject.title)}</p>
+          <svg class="ab-cordao ab-fio" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#000" stroke-opacity=".16" stroke-width="5" transform="translate(-5 9)"/>
+            <path stroke="#000" stroke-opacity=".24" stroke-width="2.5" transform="translate(-4 7)"/>
+            <path stroke="${fio}" stroke-width="2"/>
+            <g data-x="58.5">${botao}</g><g data-x="78" class="ab-copia">${botao}</g></svg>
+          <div class="ab-luz"></div></div></div>`;
+      [['luz1', .07], ['claro', 0], ['medio', -.1], ['lado', -.3], ['fundo', -.5], ['tinta', abClara() ? -.85 : 1]].forEach(([n, p]) => {
+        [fundo, frente].forEach((el) => el.style.setProperty('--ab-' + n, `rgb(${abTom(p)})`));
+      });
+      frente.style.setProperty('--ab-min', ABERTURA_ACABAMENTO === 'glitter' ? .22 : 0);
+      mesa.append(fundo, frente);
+      mesa.classList.add('em-abertura');
+
+      const aba = (nomeAba) => {
+        const el = frente.querySelector('.ab-aba.' + nomeAba);
+        return { el, fora: el.querySelector('.fora'), dentro: el.querySelector('.dentro'), luz: el.querySelectorAll('.ab-luz') };
+      };
+      const svg = frente.querySelector('.ab-fio');
+      const a = abertura = { mesa, fundo, frente, svg, esq: aba('esq'), dir: aba('dir'), t: 0, ritmo: ABERTURA_RITMO, tocando: false,
+        fios: svg.querySelectorAll('path'), botaoCopia: svg.querySelector('.ab-copia'), botaoDir: frente.querySelector('.dir .ab-cordao'),
+        folhas: Array.from(frente.querySelectorAll('.ab-folha')).reverse() };   // a de cima sai primeiro
+      a.letra = letra;
+      a.logo = new Image();
+      a.logo.onload = () => { if (abertura === a) abGlitter(); };
+      a.logo.src = 'assets/logo.svg';
+      frente.addEventListener('click', adiantarAbertura);
+      a.tamanho = new ResizeObserver(() => { if (abertura === a && abMedir()) abPose(a.t); });
+      a.tamanho.observe(revistaLivro);
+      // Começa quando a pasta está bem à vista (metade dela, ou metade da tela em celular baixo).
+      a.vigia = new IntersectionObserver((entradas) => {
+        const e = entradas[entradas.length - 1];
+        if (abertura !== a || !e.isIntersecting || !a.u) return;
+        if (e.intersectionRatio < .5 && e.intersectionRect.height < window.innerHeight * .5) return;
+        a.vigia.disconnect();
+        const foto = revistaLivro.querySelector('.rv-capa img:not(.rv-capa-logo)');
+        const imagens = [foto, ...frente.querySelectorAll('.ab-folha img')].filter(Boolean);
+        imagens.forEach((i) => { i.loading = 'eager'; });
+        // espera as imagens, no máximo 1,5 s
+        Promise.race([Promise.all(imagens.map((i) => i.decode().catch(() => {}))), new Promise((ok) => setTimeout(ok, 1500))])
+          .then(() => { if (abertura === a) tocarAbertura(); });
+      }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] });
+      a.vigia.observe(fundo);
+      if (abMedir()) abPose(0);
     }
 
     // As setas ← → do teclado viram a página quando a revista está na tela.
